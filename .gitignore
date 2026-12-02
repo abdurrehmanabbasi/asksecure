@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Generated runtime workspaces & temp files
+workspaces/
+*.db
+*.sqlite
+*.sqlite3
+
+# Large / sensitive local outputs (keep sample summaries)
+results/raw_runs/

@@ -1,0 +1,22 @@
+# Core Orchestration & LLM Backends
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pydantic>=2.7.0
+
+# Web App Stack (Generated MVPs & Evaluation)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+jinja2>=3.1.4
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+# Verification & Security Scanning
+pytest>=8.0.0
+bandit>=1.7.9
+semgrep>=1.85.0; sys_platform != "win32"
+pip-audit>=2.7.3
+
+# CLI & Exhibition GUI
+streamlit>=1.38.0
+rich>=13.7.0
+pandas>=2.2.0
