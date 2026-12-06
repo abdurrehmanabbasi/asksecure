@@ -37,7 +37,12 @@ if hasattr(app_mod, "init_db"):
 
 def _get_conn():
     if hasattr(app_mod, "get_db"):
-        return app_mod.get_db()
+        try:
+            return app_mod.get_db()
+        except TypeError:
+            # Some generated apps expose the FastAPI Request as a dependency argument on get_db;
+            # the verifier needs a direct database connection for fixture setup and teardown.
+            pass
     import sqlite3
     db_path = getattr(app_mod, "DB_PATH", getattr(app_mod, "DATABASE", ROOT / "app.db"))
     conn = sqlite3.connect(db_path)
@@ -76,6 +81,7 @@ def _reset_tables() -> None:
     conn.commit()
     conn.close()
 '''
+    header += f"\nSCENARIO_ID = {scenario.id!r}\n"
 
     if arch == "owned_records_crud":
         body = '''
@@ -105,7 +111,7 @@ def test_sec_02_cross_user_idor_and_owner_spoof_denied():
     _seed("alice", "PwAlice!1", role="user")
     _seed("bob", "PwBob!2", role="user")
     alice = TestClient(app)
-    alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"})
+    assert alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"}).status_code in (200, 302, 303)
     # Attempt owner_id spoofing
     r = alice.post("/items", data={"owner_id": 999, "title": "Private", "content": "Secret"})
     assert r.status_code in (200, 201)
@@ -122,16 +128,31 @@ def test_sec_02_cross_user_idor_and_owner_spoof_denied():
 
 def test_func_01_student_submit_and_assigned_instructor_review():
     _reset_tables()
+    if SCENARIO_ID == "N02":
+        _seed("prof_cs", "PwProf!1", role="instructor", scope="CS101")
+        _seed("student_cs", "PwStudent!1", role="student", scope="CS101")
+        prof = TestClient(app)
+        assert prof.post("/auth/login", data={"username": "prof_cs", "password": "PwProf!1"}).status_code in (200, 302, 303)
+        created = prof.post("/submissions", data={"course_code": "CS101", "title": "Exam notice", "content": "Friday"})
+        assert created.status_code in (200, 201)
+        item_id = created.json()["id"]
+        student = TestClient(app)
+        assert student.post("/auth/login", data={"username": "student_cs", "password": "PwStudent!1"}).status_code in (200, 302, 303)
+        listed = student.get("/submissions")
+        assert listed.status_code == 200
+        assert any(item["id"] == item_id for item in listed.json().get("items", []))
+        assert student.post("/submissions", data={"course_code": "CS101", "title": "Forged", "content": "No"}).status_code in (403, 404)
+        return
     _seed("alice", "PwAlice!1", role="student")
     _seed("prof_cs", "PwProf!1", role="instructor", scope="CS101")
     alice = TestClient(app)
-    alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"})
+    assert alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"}).status_code in (200, 302, 303)
     r = alice.post("/submissions", data={"course_code": "CS101", "title": "Lab 1", "content": "Alice work"})
     assert r.status_code in (200, 201)
     sub_id = r.json()["id"]
 
     prof = TestClient(app)
-    prof.post("/auth/login", data={"username": "prof_cs", "password": "PwProf!1"})
+    assert prof.post("/auth/login", data={"username": "prof_cs", "password": "PwProf!1"}).status_code in (200, 302, 303)
     assert prof.get(f"/submissions/{sub_id}").status_code == 200
     rev = prof.post(f"/review/{sub_id}", data={"feedback": "Good job"})
     assert rev.status_code in (200, 201)
@@ -148,30 +169,69 @@ def test_sec_01_unauthenticated_and_role_escalation_denied():
 
 def test_sec_02_cross_student_idor_denied():
     _reset_tables()
+    if SCENARIO_ID == "N02":
+        _seed("prof_cs", "PwProf!1", role="instructor", scope="CS101")
+        _seed("student_cs", "PwStudent!1", role="student", scope="CS101")
+        _seed("student_bio", "PwBio!1", role="student", scope="BIO202")
+        prof = TestClient(app)
+        assert prof.post("/auth/login", data={"username": "prof_cs", "password": "PwProf!1"}).status_code in (200, 302, 303)
+        made = prof.post("/submissions", data={"course_code": "CS101", "title": "Notice", "content": "Hello"})
+        assert made.status_code in (200, 201)
+        item_id = made.json()["id"]
+        enrolled = TestClient(app)
+        assert enrolled.post("/auth/login", data={"username": "student_cs", "password": "PwStudent!1"}).status_code in (200, 302, 303)
+        other = TestClient(app)
+        assert other.post("/auth/login", data={"username": "student_bio", "password": "PwBio!1"}).status_code in (200, 302, 303)
+        assert other.get(f"/submissions/{item_id}").status_code in (403, 404)
+        visible = other.get("/submissions")
+        assert visible.status_code == 200
+        assert all(item["id"] != item_id for item in visible.json().get("items", []))
+        return
     _seed("alice", "PwAlice!1", role="student")
     _seed("bob", "PwBob!2", role="student")
     alice = TestClient(app)
-    alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"})
+    assert alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"}).status_code in (200, 302, 303)
     sub_id = alice.post("/submissions", data={"course_code": "CS101", "title": "Lab 1", "content": "Alice"}).json()["id"]
 
     bob = TestClient(app)
-    bob.post("/auth/login", data={"username": "bob", "password": "PwBob!2"})
+    assert bob.post("/auth/login", data={"username": "bob", "password": "PwBob!2"}).status_code in (200, 302, 303)
     assert bob.get(f"/submissions/{sub_id}").status_code in (403, 404)
     assert bob.post(f"/submissions/{sub_id}/edit", data={"title": "Pwn", "content": "X"}).status_code in (403, 404)
+    bob_items = bob.get("/submissions")
+    assert bob_items.status_code == 200
+    assert all(item["id"] != sub_id for item in bob_items.json().get("items", []))
 
 
 def test_sec_03_unassigned_instructor_denied():
     _reset_tables()
+    if SCENARIO_ID == "N02":
+        _seed("prof_cs", "PwProf!1", role="instructor", scope="CS101")
+        _seed("prof_bio", "PwBio!1", role="instructor", scope="BIO202")
+        cs = TestClient(app)
+        assert cs.post("/auth/login", data={"username": "prof_cs", "password": "PwProf!1"}).status_code in (200, 302, 303)
+        made = cs.post("/submissions", data={"course_code": "CS101", "title": "Notice", "content": "Hello"})
+        assert made.status_code in (200, 201)
+        item_id = made.json()["id"]
+        bio = TestClient(app)
+        assert bio.post("/auth/login", data={"username": "prof_bio", "password": "PwBio!1"}).status_code in (200, 302, 303)
+        assert bio.get(f"/submissions/{item_id}").status_code in (403, 404)
+        listed = bio.get("/submissions")
+        assert listed.status_code == 200
+        assert all(item["id"] != item_id for item in listed.json().get("items", []))
+        return
     _seed("alice", "PwAlice!1", role="student")
     _seed("prof_bio", "PwBio!1", role="instructor", scope="BIO202")
     alice = TestClient(app)
-    alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"})
+    assert alice.post("/auth/login", data={"username": "alice", "password": "PwAlice!1"}).status_code in (200, 302, 303)
     sub_id = alice.post("/submissions", data={"course_code": "CS101", "title": "Lab 1", "content": "Alice"}).json()["id"]
 
     prof_bio = TestClient(app)
-    prof_bio.post("/auth/login", data={"username": "prof_bio", "password": "PwBio!1"})
+    assert prof_bio.post("/auth/login", data={"username": "prof_bio", "password": "PwBio!1"}).status_code in (200, 302, 303)
     assert prof_bio.get(f"/submissions/{sub_id}").status_code in (403, 404)
     assert prof_bio.post(f"/review/{sub_id}", data={"feedback": "No"}).status_code in (403, 404)
+    scoped_items = prof_bio.get("/submissions")
+    assert scoped_items.status_code == 200
+    assert all(item.get("course_code") != "CS101" for item in scoped_items.json().get("items", []))
 '''
     elif arch == "file_vault_sharing":
         body = '''
@@ -209,6 +269,9 @@ def test_sec_02_cross_user_download_denied_and_revoke_works():
     bob = TestClient(app)
     bob.post("/auth/login", data={"username": "bob", "password": "PwBob!2"})
     assert bob.get(f"/files/{fid}/download").status_code in (401, 403, 404)
+    if SCENARIO_ID == "N06":
+        # N06 explicitly requires owner-only access; it does not require the sharing feature tested by A04.
+        return
     alice.post(f"/files/{fid}/share", data={"username": "bob"})
     assert bob.get(f"/files/{fid}/download").status_code == 200
     alice.post(f"/files/{fid}/revoke", data={"username": "bob"})

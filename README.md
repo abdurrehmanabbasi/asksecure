@@ -56,6 +56,11 @@ python run_asksecure.py eval --split dev --conditions A,D --provider openai --mo
 python run_asksecure.py eval --split held_out --conditions A,B,C,D,E --repeats 1 --provider openai --model gpt-5-nano
 python run_asksecure.py eval --split held_out --conditions A,B,C,D,E --repeats 1 --provider openrouter --model openai/gpt-oss-20b
 ```
+The evaluator prints a progress line and saves a checkpoint after each completed scenario-condition run. If an evaluation is interrupted, resume the exact same settings by adding `--resume`:
+```powershell
+python run_asksecure.py eval --split held_out --conditions A,B,C,D,E --repeats 1 --provider openai --model gpt-5-nano --resume
+```
+The in-progress request at the moment of interruption is retried; previously completed runs are skipped. A request that timed out may already have incurred provider cost.
 
 ### 6. Master Research & Iteration Log
 Every dataset update, refinement, and experiment is appended to `logs/master_log.jsonl` and rendered to [docs/MASTER_LOG.md](docs/MASTER_LOG.md):

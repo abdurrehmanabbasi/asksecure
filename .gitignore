@@ -22,3 +22,5 @@ workspaces/
 
 # Large / sensitive local outputs (keep sample summaries)
 results/raw_runs/
+results/*.checkpoint.json
+results/*.checkpoint.json.tmp

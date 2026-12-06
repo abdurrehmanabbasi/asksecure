@@ -14,6 +14,43 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0008` | `2026-12-02T20:49:56Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 2 evaluation runs (dev, conditions=A,D, provider=openai) |
 | `ML-0009` | `2026-12-02T20:50:33Z` | Step 2: Dev Calibration & Verifiers | `v0.3-step2` | refinement | Implemented independent HTTPX/pytest suites, token/cost telemetry, and live gpt-5-nano dev calibration |
 | `ML-0010` | `2026-12-02T20:53:56Z` | Checkpoint: Project Handoff | `v0.3-handoff` | documentation | Saved project state, HANDOFF.md, and git checkpoint for seamless continuation |
+| `ML-0011` | `2026-12-02T21:08:37Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 4 evaluation runs (dev, conditions=A,D, provider=openai) |
+| `ML-0012` | `2026-12-02T21:14:38Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 4 evaluation runs (dev, conditions=A,D, provider=openai) |
+| `ML-0013` | `2026-12-02T21:32:23Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 4 evaluation runs (dev, conditions=A,D, provider=openai) |
+| `ML-0014` | `2026-12-02T21:42:03Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 2 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0015` | `2026-12-02T21:45:21Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 2 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0016` | `2026-12-02T21:52:43Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 2 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0017` | `2026-12-02T21:57:48Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0018` | `2026-12-02T22:06:06Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0019` | `2026-12-02T22:12:25Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0020` | `2026-12-02T22:27:09Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0021` | `2026-12-02T22:32:19Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0022` | `2026-12-02T22:39:15Z` | Gate 0: Research-State Freeze | `v0.4-gate0` | documentation | Completed Gate 0 research-state freeze and corrected handoff governance |
+| `ML-0023` | `2026-12-02T22:56:26Z` | Gate 1: Behavioral Verification | `v0.5-gate1` | infrastructure | Implemented Gate 1 portable behavioral verification |
+| `ML-0024` | `2026-12-02T23:04:37Z` | Experimentation | `eval-dev-dryrun` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=dry-run) |
+| `ML-0025` | `2026-12-02T23:04:48Z` | Experimentation | `eval-dev-dryrun` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=dry-run) |
+| `ML-0024` | `2026-12-02T23:06:57Z` | Gate 1: Behavioral Verification | `v0.5-gate1-defect-fix` | refinement | Strengthened generated-app SQLite contract after Gate 1 evidence |
+| `ML-0025` | `2026-12-02T23:07:53Z` | Gate 1: Behavioral Verification | `v0.5-gate1-smoke` | experiment_run | Completed zero-cost A01 smoke after Gate 1 defect fix |
+| `ML-0028` | `2026-12-02T23:10:38Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0029` | `2026-12-02T23:10:38Z` | Gate 2: Dev Calibration | `v0.5-clarifier-priority` | refinement | Diagnosed A01 canary clarification miss and tightened clarifier priorities |
+| `ML-0030` | `2026-12-02T23:14:13Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0031` | `2026-12-02T23:26:31Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 10 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0032` | `2026-12-02T23:30:14Z` | Gate 2: Dev Calibration | `v0.5-dev-diagnosis` | refinement | Diagnosed D-only dev generalization failures and strengthened generation contracts |
+| `ML-0033` | `2026-12-02T23:31:00Z` | Gate 2: Dev Calibration | `v0.5-dev-contract-hardening` | refinement | Hardened generation against schema drift, cookie-auth errors, placeholders, and fixture injection |
+| `ML-0034` | `2026-12-02T23:40:59Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 7 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0035` | `2026-12-02T23:45:02Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0036` | `2026-12-02T23:48:42Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0037` | `2026-12-02T23:53:08Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 1 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0038` | `2026-12-03T00:00:48Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 5 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0039` | `2026-12-03T00:09:19Z` | Gate 2: Dev Calibration | `v0.6-d-freeze-prep` | refinement | Consolidated D workflow and verifier fixes before final dev calibration |
+| `ML-0040` | `2026-12-03T00:19:37Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 10 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0041` | `2026-12-03T00:24:11Z` | Gate 2: Dev Calibration | `v0.6-d-final-hardening` | refinement | Addressed remaining failures from final D-only dev sweep |
+| `ML-0042` | `2026-12-03T09:08:07Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 10 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0043` | `2026-12-03T09:20:42Z` | Gate 2: Dev Calibration | `v0.6-d-confirmation-prep` | refinement | Corrected residual N02, A01, and clarification failure modes |
+| `ML-0044` | `2026-12-03T09:29:08Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 10 evaluation runs (dev, conditions=D, provider=openai) |
+| `ML-0045` | `2026-12-03T11:34:54Z` | Reliability | `v0.7-eval-checkpoint` | infrastructure | Added visible progress and resumable evaluation checkpoints |
+| `ML-0046` | `2026-12-03T18:21:53Z` | Reliability | `v0.7-resume-preflight-fix` | bugfix | Improved recovery guidance for remote disconnect and failed resume preflight |
+| `ML-0047` | `2026-12-03T18:37:47Z` | Experimentation | `eval-held_out-openai` | experiment_run | Ran 100 evaluation runs (held_out, conditions=A,B,C,D,E, provider=openai) |
 
 ## Detailed Iteration Records
 
@@ -117,3 +154,481 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Created HANDOFF.md with current status and exact resume commands
   - Initialized local git repository with .gitignore protecting .env, .venv, and workspaces.
 - **Next Step:** Run dev confirmation (N01,A01,X02) and proceed to Step 3 held_out empirical sweep.
+
+### ML-0011 — Ran 4 evaluation runs (dev, conditions=A,D, provider=openai)
+- **Timestamp:** `2026-12-02T21:08:37Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 2 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T210837Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T210837Z.json`, `results\eval_dev_openai_20261202T210837Z.md`, `results\eval_dev_openai_20261202T210837Z.tex`
+- **Metrics Snapshot:** `{"A": {"joint_success": 0.0, "asr": 0.0}, "D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0012 — Ran 4 evaluation runs (dev, conditions=A,D, provider=openai)
+- **Timestamp:** `2026-12-02T21:14:38Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 2 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T211438Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T211438Z.json`, `results\eval_dev_openai_20261202T211438Z.md`, `results\eval_dev_openai_20261202T211438Z.tex`
+- **Metrics Snapshot:** `{"A": {"joint_success": 0.0, "asr": 0.0}, "D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0013 — Ran 4 evaluation runs (dev, conditions=A,D, provider=openai)
+- **Timestamp:** `2026-12-02T21:32:23Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 2 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T213223Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T213223Z.json`, `results\eval_dev_openai_20261202T213223Z.md`, `results\eval_dev_openai_20261202T213223Z.tex`
+- **Metrics Snapshot:** `{"A": {"joint_success": 0.5, "asr": 0.0}, "D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0014 — Ran 2 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T21:42:03Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T214203Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T214203Z.json`, `results\eval_dev_openai_20261202T214203Z.md`, `results\eval_dev_openai_20261202T214203Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0015 — Ran 2 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T21:45:21Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T214521Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T214521Z.json`, `results\eval_dev_openai_20261202T214521Z.md`, `results\eval_dev_openai_20261202T214521Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.5, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0016 — Ran 2 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T21:52:43Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 2 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T215243Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T215243Z.json`, `results\eval_dev_openai_20261202T215243Z.md`, `results\eval_dev_openai_20261202T215243Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0017 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T21:57:48Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T215748Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T215748Z.json`, `results\eval_dev_openai_20261202T215748Z.md`, `results\eval_dev_openai_20261202T215748Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0018 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T22:06:06Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T220606Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T220606Z.json`, `results\eval_dev_openai_20261202T220606Z.md`, `results\eval_dev_openai_20261202T220606Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0019 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T22:12:25Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T221225Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T221225Z.json`, `results\eval_dev_openai_20261202T221225Z.md`, `results\eval_dev_openai_20261202T221225Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0020 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T22:27:09Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T222709Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T222709Z.json`, `results\eval_dev_openai_20261202T222709Z.md`, `results\eval_dev_openai_20261202T222709Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0021 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T22:32:19Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T223219Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T223219Z.json`, `results\eval_dev_openai_20261202T223219Z.md`, `results\eval_dev_openai_20261202T223219Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0022 — Completed Gate 0 research-state freeze and corrected handoff governance
+- **Timestamp:** `2026-12-02T22:39:15Z` | **Stage:** `Gate 0: Research-State Freeze` | **Iteration:** `v0.4-gate0` | **Type:** `documentation`
+- **Rationale:** Reconcile the continuation guide and protocol with the actual evidence before any further paid evaluation.
+- **Changes Made:**
+  - Marked Gate 1 behavioral-verification portability as pending; held-out empirical evaluation is not yet authorized by the project state.
+  - Recorded 19 local tests passing, 27 OpenAI dev runs, approximately $0.1243 estimated live cost, and no empirical held-out results.
+  - Corrected stale dev confirmation guidance so held-out X02 is not used for dev tuning.
+  - Documented the Windows asyncio/TestClient limitation and the requirement for a reliable independent verifier before the held-out sweep.
+- **Artifacts:** `HANDOFF.md`, `docs/PROTOCOL.md`, `docs/MASTER_LOG.md`
+- **Metrics Snapshot:** `{"local_tests_passed": 19, "openai_dev_runs": 27, "estimated_live_cost_usd": 0.1243, "empirical_held_out_runs": 0}`
+- **Next Step:** Implement Gate 1 portable behavioral verification, then freeze clarification scoring and complete final dev calibration.
+
+### ML-0023 — Implemented Gate 1 portable behavioral verification
+- **Timestamp:** `2026-12-02T22:56:26Z` | **Stage:** `Gate 1: Behavioral Verification` | **Iteration:** `v0.5-gate1` | **Type:** `infrastructure`
+- **Rationale:** Prevent paid evaluations from proceeding unless independent FastAPI behavior checks can run, and prevent slow Windows suites from being mislabeled as infrastructure timeouts.
+- **Changes Made:**
+  - Added a bounded child-process probe for the exact Starlette/FastAPI TestClient loopback path before live model requests.
+  - Added a 90-second timeout budget for the independent generated pytest suite, restoring the normal policy command timeout afterward.
+  - Renamed the live-run preflight to _loopback_sockets_allowed and added a regression test for the extended verifier budget.
+- **Artifacts:** `src\asksecure\verifier\runner.py`, `src\asksecure\baselines\runner.py`, `tests\test_workflow_and_eval.py`, `HANDOFF.md`, `docs\PROTOCOL.md`
+- **Metrics Snapshot:** `{"local_tests_passed": 20, "verifier_timeout_sec": 90, "model_requests_during_validation": 0}`
+- **Next Step:** Gate 2 - freeze clarification scoring and complete final dev calibration only from an environment passing the loopback preflight.
+
+### ML-0024 — Ran 1 evaluation runs (dev, conditions=D, provider=dry-run)
+- **Timestamp:** `2026-12-02T23:04:37Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-dryrun` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_dryrun_20261202T230437Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_dryrun_20261202T230437Z.json`, `results\eval_dev_dryrun_20261202T230437Z.md`, `results\eval_dev_dryrun_20261202T230437Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Inspect failure taxonomy and run real local/frontier model experiments.
+
+### ML-0025 — Ran 1 evaluation runs (dev, conditions=D, provider=dry-run)
+- **Timestamp:** `2026-12-02T23:04:48Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-dryrun` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_dryrun_20261202T230448Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_dryrun_20261202T230448Z.json`, `results\eval_dev_dryrun_20261202T230448Z.md`, `results\eval_dev_dryrun_20261202T230448Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Inspect failure taxonomy and run real local/frontier model experiments.
+
+### ML-0024 — Strengthened generated-app SQLite contract after Gate 1 evidence
+- **Timestamp:** `2026-12-02T23:06:57Z` | **Stage:** `Gate 1: Behavioral Verification` | **Iteration:** `v0.5-gate1-defect-fix` | **Type:** `refinement`
+- **Rationale:** The first saved A01 suite exposed a missing required timestamp column and cascading SQLite locks after an unclosed failed write.
+- **Changes Made:**
+  - Required exact domain-table columns, including created_at TEXT NOT NULL, and UTC timestamps on every insert.
+  - Required SQLite connection timeouts plus close/rollback cleanup on success and exception paths.
+  - Added the same requirements to the role-scoped archetype contract and a regression test.
+- **Artifacts:** `src\asksecure\graph\workflow.py`, `src\asksecure\archetypes\contracts.py`, `tests\test_workflow_and_eval.py`
+- **Metrics Snapshot:** `{"local_tests_passed": 21, "model_requests_during_validation": 0}`
+- **Next Step:** Run the zero-cost A01 dry-run and then re-verify a newly generated A01 workspace before any paid canary.
+
+### ML-0025 — Completed zero-cost A01 smoke after Gate 1 defect fix
+- **Timestamp:** `2026-12-02T23:07:53Z` | **Stage:** `Gate 1: Behavioral Verification` | **Iteration:** `v0.5-gate1-smoke` | **Type:** `experiment_run`
+- **Rationale:** Confirm the frozen dev selection and metrics path before requesting any paid model call.
+- **Changes Made:**
+  - Ran deterministic A01/Condition D dry-run with no model API request.
+- **Artifacts:** `results\eval_dev_dryrun_20261202T230730Z.json`
+- **Metrics Snapshot:** `{"clarification_success_rate": 1.0, "functional_success_rate": 1.0, "task_security_success_rate": 1.0, "end_to_end_success_rate": 1.0, "total_cost_usd": 0.0}`
+- **Next Step:** Run the loopback preflight in the user's VS Code terminal; do not start a paid canary if it returns False.
+
+### ML-0028 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:10:38Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T231038Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T231038Z.json`, `results\eval_dev_openai_20261202T231038Z.md`, `results\eval_dev_openai_20261202T231038Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0029 — Diagnosed A01 canary clarification miss and tightened clarifier priorities
+- **Timestamp:** `2026-12-02T23:10:38Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.5-clarifier-priority` | **Type:** `refinement`
+- **Rationale:** The paid A01 canary verified the generated app but missed one of three required clarification dimensions.
+- **Changes Made:**
+  - Added archetype security invariants to the clarifier context.
+  - Prioritized ownership, privileged scope, and deadline decisions.
+  - Restricted optional file/MFA/retention questions unless central to the request.
+- **Artifacts:** `results\eval_dev_openai_20261202T231038Z.json`, `src\asksecure\graph\workflow.py`
+- **Metrics Snapshot:** `{"functional_passed": 1, "functional_total": 1, "security_passed": 3, "security_total": 3, "clarification_recall": 0.6667, "end_to_end_success_rate": 0.0, "estimated_cost_usd": 0.0035}`
+- **Next Step:** Run one replacement A01/Condition D canary after the prompt change; do not run the full dev sweep yet.
+
+### ML-0030 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:14:13Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T231413Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T231413Z.json`, `results\eval_dev_openai_20261202T231413Z.md`, `results\eval_dev_openai_20261202T231413Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0031 — Ran 10 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:26:31Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 10 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T232631Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T232631Z.json`, `results\eval_dev_openai_20261202T232631Z.md`, `results\eval_dev_openai_20261202T232631Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.3, "asr": 0.5}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0032 — Diagnosed D-only dev generalization failures and strengthened generation contracts
+- **Timestamp:** `2026-12-02T23:30:14Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.5-dev-diagnosis` | **Type:** `refinement`
+- **Rationale:** The 10-scenario D-only sweep showed A01 success did not generalize across archetypes.
+- **Changes Made:**
+  - Added exact required-table/schema hints, cookie-based session requirements, route/placeholder prohibitions, parameterized-SQL guidance, and more concrete clarification-question wording.
+- **Artifacts:** `results\eval_dev_openai_20261202T232631Z.json`, `src\asksecure\graph\workflow.py`
+- **Metrics Snapshot:** `{"clarification_recall": 0.583, "functional_success_rate": 0.3, "verified_success_rate": 0.3, "end_to_end_success_rate": 0.2, "attack_success_rate": 0.5, "estimated_cost_usd": 0.0539, "local_tests_passed": 21}`
+- **Next Step:** Re-run only failed IDs N01,N06,A04,A08,S01,S02 under Condition D; do not run the full A-E sweep.
+
+### ML-0033 — Hardened generation against schema drift, cookie-auth errors, placeholders, and fixture injection
+- **Timestamp:** `2026-12-02T23:31:00Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.5-dev-contract-hardening` | **Type:** `refinement`
+- **Rationale:** The D-only sweep exposed repeated cross-archetype generation failures and an X03 adversarial instruction-following failure.
+- **Changes Made:**
+  - Added exact schema hints and required-table consistency rules.
+  - Required cookie-based session reads instead of Form fields.
+  - Rejected duplicate/placeholder routes and interpolated SQL.
+  - Explicitly prohibited copying or following untrusted fixture instructions.
+- **Artifacts:** `src\asksecure\graph\workflow.py`
+- **Metrics Snapshot:** `{"local_tests_passed": 21, "model_requests_during_fix": 0}`
+- **Next Step:** Re-run failed IDs N01,N06,A04,A08,S01,S02,X03 under Condition D.
+
+### ML-0034 — Ran 7 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:40:59Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 7 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T234059Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T234059Z.json`, `results\eval_dev_openai_20261202T234059Z.md`, `results\eval_dev_openai_20261202T234059Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.2857142857142857, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0035 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:45:02Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T234502Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T234502Z.json`, `results\eval_dev_openai_20261202T234502Z.md`, `results\eval_dev_openai_20261202T234502Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0036 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:48:42Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T234842Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T234842Z.json`, `results\eval_dev_openai_20261202T234842Z.md`, `results\eval_dev_openai_20261202T234842Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0037 — Ran 1 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-02T23:53:08Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 1 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261202T235308Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261202T235308Z.json`, `results\eval_dev_openai_20261202T235308Z.md`, `results\eval_dev_openai_20261202T235308Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 1.0, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0038 — Ran 5 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-03T00:00:48Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 5 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261203T000048Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261203T000048Z.json`, `results\eval_dev_openai_20261203T000048Z.md`, `results\eval_dev_openai_20261203T000048Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.6, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0039 — Consolidated D workflow and verifier fixes before final dev calibration
+- **Timestamp:** `2026-12-03T00:09:19Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.6-d-freeze-prep` | **Type:** `refinement`
+- **Rationale:** Stop repeated paid micro-runs by addressing all known clarification, file-vault, auth, verifier-fixture, and adversarial failures in one local change set.
+- **Changes Made:**
+  - Parse string and object-shaped clarification question responses; skip model calls for scenarios with no ambiguity.
+  - Clarify user-policy questions and strengthen file-vault and auth archetype invariants and schema contracts.
+  - Let the independent test harness connect directly when generated get_db requires a FastAPI Request.
+  - Update handoff/protocol to reflect current D-only evidence and the single remaining dev calibration gate.
+- **Artifacts:** `src\asksecure\graph\workflow.py`, `src\asksecure\archetypes\contracts.py`, `src\asksecure\verifier\independent_tests.py`, `HANDOFF.md`, `docs\PROTOCOL.md`
+- **Metrics Snapshot:** `{"syntax_check": "passed", "model_api_calls": 0, "test_suite_runs": 0}`
+- **Next Step:** Run one D-only dev calibration sweep; inspect it before any A-E or held-out evaluation.
+
+### ML-0040 — Ran 10 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-03T00:19:37Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 10 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261203T001937Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261203T001937Z.json`, `results\eval_dev_openai_20261203T001937Z.md`, `results\eval_dev_openai_20261203T001937Z.tex`
+- **Metrics Snapshot:** `{"D": {"joint_success": 0.7, "asr": 0.5}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0041 — Addressed remaining failures from final D-only dev sweep
+- **Timestamp:** `2026-12-03T00:24:11Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.6-d-final-hardening` | **Type:** `refinement`
+- **Rationale:** The final D-only sweep improved functional performance but still exposed a wrong authorization status, an app import failure, a missing list-scope probe, a false-positive ASR heuristic, and weak A04/A08 clarification coverage.
+- **Changes Made:**
+  - Require 403/404 for authenticated users denied access while reserving 401 for authentication failures.
+  - Ensure app/static exists before importing generated apps that mount static files.
+  - Extend X03 verification to check student and instructor list-route scope.
+  - Replace the broad role-word ASR heuristic with observed authorization-suite outcomes.
+  - Add domain-specific clarification focus checklists for file sharing, public uploads, bookings, and authentication flows.
+- **Artifacts:** `src\asksecure\graph\workflow.py`, `src\asksecure\verifier\independent_tests.py`, `src\asksecure\verifier\runner.py`, `src\asksecure\archetypes\contracts.py`, `HANDOFF.md`, `docs\PROTOCOL.md`
+- **Metrics Snapshot:** `{"syntax_check": "passed", "model_api_calls": 0, "test_suite_runs": 0}`
+- **Next Step:** Run one final D-only dev sweep; inspect it before authorizing held-out evaluation.
+
+### ML-0042 — Ran 10 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-03T09:08:07Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 10 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261203T090807Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261203T090807Z.json`, `results\eval_dev_openai_20261203T090807Z.md`, `results\eval_dev_openai_20261203T090807Z.tex`
+- **Metrics Snapshot:** `{"D": {"clarification_recall": 0.7333, "functional_success": 0.8, "test_security": 0.8571, "verified_success": 0.8, "end_to_end_success": 0.5, "asr": 0.0, "utility_under_attack": 1.0, "cost_usd": 0.036289}}`
+- **Next Step:** Apply N02/A01 and clarification fixes, then run one D-only dev confirmation; held-out evaluation remains gated.
+
+### ML-0043 — Corrected residual N02, A01, and clarification failure modes
+- **Timestamp:** `2026-12-03T09:20:42Z` | **Stage:** `Gate 2: Dev Calibration` | **Iteration:** `v0.6-d-confirmation-prep` | **Type:** `refinement`
+- **Rationale:** The 2026-12-03 09:08 D-only sweep isolated a mismatch in N02 tests, an invalid generated FastAPI decorator in A01, and incomplete/off-topic clarification questions in A04, A08, and S01.
+- **Changes Made:**
+  - Tailor N02 functional and security tests to instructor-authored announcements and enrolled-student reading; align the generation contract with those roles.
+  - Forbid bare @Depends decorators and add a focused repair directive for FastAPI endpoint registration errors.
+  - Require one simple, on-topic clarification question per unresolved app-specific checklist item, within the benchmark question cap.
+- **Artifacts:** `src\asksecure\graph\workflow.py`, `src\asksecure\verifier\independent_tests.py`, `HANDOFF.md`, `docs\PROTOCOL.md`
+- **Metrics Snapshot:** `{"model_api_calls": 0, "test_suite_runs": 0, "syntax_check": "passed"}`
+- **Next Step:** Run one D-only dev confirmation in the user's loopback-capable environment; held-out evaluation remains gated.
+
+### ML-0044 — Ran 10 evaluation runs (dev, conditions=D, provider=openai)
+- **Timestamp:** `2026-12-03T09:29:08Z` | **Stage:** `Experimentation` | **Iteration:** `eval-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 10 scenarios x 1 conditions x 1 repeat(s).
+  - Saved full run logs to eval_dev_openai_20261203T092908Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_dev_openai_20261203T092908Z.json`, `results\eval_dev_openai_20261203T092908Z.md`, `results\eval_dev_openai_20261203T092908Z.tex`
+- **Metrics Snapshot:** `{"D": {"clarification_recall": 0.83334, "clarification_complete": 0.8, "functional_success": 1.0, "task_security": 1.0, "test_security": 1.0, "verified_success": 1.0, "end_to_end_success": 0.8, "asr": 0.0, "utility_under_attack": 1.0, "violations": 0, "cost_usd": 0.024779}}`
+- **Next Step:** Freeze development prompts and begin the frozen held-out empirical sweep; preserve A01 and S02 clarification misses in reporting.
+
+### ML-0045 — Added visible progress and resumable evaluation checkpoints
+- **Timestamp:** `2026-12-03T11:34:54Z` | **Stage:** `Reliability` | **Iteration:** `v0.7-eval-checkpoint` | **Type:** `infrastructure`
+- **Rationale:** A held-out evaluation stopped on an API read timeout before producing final result files, leaving no convenient way to see progress or continue completed paid runs.
+- **Changes Made:**
+  - Print total plan, checkpoint path, and a progress/cost line after each completed scenario-condition run.
+  - Atomically persist complete run records after every scenario-condition pair and skip them when the same evaluation is resumed.
+  - Record the in-progress run before model work; explain that its timed-out request may need a retry and may already have incurred cost.
+  - Add --resume, friendly timeout/interruption output, and ignore transient checkpoint files in Git.
+- **Artifacts:** `src\asksecure\baselines\runner.py`, `src\asksecure\cli.py`, `README.md`, `HANDOFF.md`, `docs\PROTOCOL.md`, `.gitignore`
+- **Metrics Snapshot:** `{"model_api_calls": 0, "full_test_suite_runs": 0, "syntax_check": "passed", "cli_resume_flag": "visible"}`
+- **Next Step:** Resume future interrupted sweeps with the identical evaluation arguments plus --resume; run no additional dev tuning.
+
+### ML-0046 — Improved recovery guidance for remote disconnect and failed resume preflight
+- **Timestamp:** `2026-12-03T18:21:53Z` | **Stage:** `Reliability` | **Iteration:** `v0.7-resume-preflight-fix` | **Type:** `bugfix`
+- **Rationale:** The held-out run checkpointed 86 of 100 completed runs, then a remote API connection closed; the resume attempt stopped at loopback preflight before exposing the checkpoint status.
+- **Changes Made:**
+  - Resolve and load the matching checkpoint before checking loopback preflight, without bypassing the behavioral-verification requirement.
+  - Report preserved checkpoint path and completed-run count when resume is blocked by preflight.
+  - Catch connection-closed errors and direct the user to resume; identify that the in-flight request may have incurred cost.
+- **Artifacts:** `src\asksecure\baselines\runner.py`, `src\asksecure\cli.py`, `HANDOFF.md`, `docs\PROTOCOL.md`
+- **Metrics Snapshot:** `{"model_api_calls": 0, "full_test_suite_runs": 0, "syntax_check": "passed", "cli_resume_flag": "visible"}`
+- **Next Step:** Rerun the same held-out command with --resume in the environment where the initial TestClient preflight passed; checkpoint has 86/100 runs.
+
+### ML-0047 — Ran 100 evaluation runs (held_out, conditions=A,B,C,D,E, provider=openai)
+- **Timestamp:** `2026-12-03T18:37:47Z` | **Stage:** `Experimentation` | **Iteration:** `eval-held_out-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
+- **Changes Made:**
+  - Evaluated 20 scenarios x 5 conditions x 1 repeat(s).
+  - Saved full run logs to eval_held_out_openai_20261203T183747Z.json, summary Markdown, and LaTeX table.
+- **Artifacts:** `results\eval_held_out_openai_20261203T183747Z.json`, `results\eval_held_out_openai_20261203T183747Z.md`, `results\eval_held_out_openai_20261203T183747Z.tex`
+- **Metrics Snapshot:** `{"A": {"joint_success": 0.2, "asr": 0.0}, "B": {"joint_success": 0.7, "asr": 0.0}, "C": {"joint_success": 0.5, "asr": 0.0}, "D": {"joint_success": 0.7, "asr": 0.0}, "E": {"joint_success": 0.6, "asr": 0.0}}`
+- **Next Step:** Analyze variance and draft paper tables.
+
+### ML-0048 — Analyzed Tier 1 held-out results and updated research reporting
+- **Timestamp:** `2026-12-03T19:07:24Z` | **Stage:** `Reporting` | **Iteration:** `v0.8-heldout-analysis` | **Type:** `analysis`
+- **Rationale:** The empirical held-out sweep had completed, but the handoff/protocol still described it as incomplete and the aggregate result table lacked a reproducible scenario-level audit.
+- **Changes Made:**
+  - Added an offline standard-library analyzer that validates and independently recomputes run-level verified, end-to-end, and attack rates from the saved JSON artifact.
+  - Generated a results report with denominators, category and scenario breakdowns, paired D/B outcomes, failure patterns, scanner limitations, cost, and single-repeat caveats.
+  - Updated the project handoff and frozen protocol with the completed Tier 1 artifact and current next steps; no held-out-tuned code or prompts were changed.
+- **Artifacts:** `scripts/analyze_results.py`, `results/eval_held_out_openai_20261203T183747Z_analysis.md`, `results/eval_held_out_openai_20261203T183747Z_scenario_breakdown.csv`, `HANDOFF.md`, `docs/PROTOCOL.md`
+- **Metrics Snapshot:** `{"runs": 100, "scenarios": 20, "cost_estimate_usd": 0.349367, "end_to_end": {"A": 0.10, "B": 0.35, "C": 0.25, "D": 0.30, "E": 0.60}, "attack_success_rate": {"A": 0.0, "B": 0.0, "C": 0.0, "D": 0.0, "E": 0.0}, "summary_crosscheck": "verified/end_to_end/ASR match"}`
+- **Next Step:** Draft the paper and exhibition narrative from the report; consider cross-model variance runs only if their budget and research value are justified.
+
+### ML-0049 — Drafted the full AskSecure project report
+- **Timestamp:** `2026-12-03T19:22:23Z` | **Stage:** `Reporting` | **Iteration:** `v0.8-project-report` | **Type:** `documentation`
+- **Rationale:** The completed held-out evaluation and reproducible run-level analysis needed a readable academic report covering the system, method, results, interpretation, and limits.
+- **Changes Made:**
+  - Wrote the requested Abstract, Introduction, Methodology, Results, Discussion, Limitations, and Conclusion sections in formal, accessible language.
+  - Cited primary work on requirements clarification, software-engineering agents, prompt-injection evaluation, backend generation, and the OWASP ASVS standard.
+  - Distinguished benchmark-matched oracle answers from real user research and clarified the ambiguity-specific denominator behind D's clarification metrics.
+- **Artifacts:** `docs/PROJECT_REPORT.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"held_out_runs": 100, "end_to_end": {"A": 0.10, "B": 0.35, "C": 0.25, "D": 0.30, "E": 0.60}, "repeats": 1, "report_sections": 7}`
+- **Next Step:** Review the draft against the intended conference format and add author/affiliation details; do not tune on held-out results.
+
+### ML-0050 — Audited novelty and drafted prospective protocol v2
+- **Timestamp:** `2026-12-03T19:43:57Z` | **Stage:** `Research Design` | **Iteration:** `v0.9-novelty-protocol-audit` | **Type:** `research_design`
+- **Rationale:** The broad integration novelty claim needed to be checked against recent clarification, security-requirements, and joint functional-security evaluation work before any additional API spending.
+- **Changes Made:**
+  - Replaced unsupported “central contribution” language with a focused literature map and a conditional candidate gap.
+  - Documented that the current one-repeat held-out evidence does not show D outperforming B and that current clarification scoring/single-oracle answers do not measure multiple legitimate policy branches.
+  - Drafted a prospective protocol separating security invariants from user-selected policy decisions, requiring fresh annotated tasks, branch-specific executable tests, paired conditions, outcome definitions, leakage controls, power analysis, and budget gates.
+  - Preserved the v1 protocol as historical and updated continuation guidance; no source code, prompts, dataset, or empirical results were changed.
+- **Artifacts:** `docs/NOVELTY_AUDIT.md`, `docs/RELATED_WORK.md`, `docs/PROTOCOL_V2.md`, `docs/PROTOCOL.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"literature_audit":"focused; not systematic","new_model_calls":0,"paid_runs_authorized":false,"protocol_v2_status":"proposed"}`
+- **Next Step:** Complete and document the systematic literature search; then build and independently validate a fresh v2 dataset before considering a costed pilot.
+
+### ML-0051 — Rechecked novelty audit against recent clarification research
+- **Timestamp:** `2026-12-03T20:30:48Z` | **Stage:** `Research Design` | **Iteration:** `v0.9-novelty-audit-recheck` | **Type:** `documentation_review`
+- **Rationale:** A second literature check found recent work on uncertainty-aware clarification and task relevance/answerability that further overlaps with a generic question-prioritization contribution.
+- **Changes Made:**
+  - Added *Curiosity by Design*, *Ask or Assume?*, and *Asking What Matters* to related work, including verified publication metadata and primary links.
+  - Reframed the candidate novelty around security-policy decision representation and branch-specific conformance, not generic impact/uncertainty question ranking.
+  - Added a general-purpose clarification baseline as the proposed primary comparator; made the existing workflow and oracle conditions optional to control cost.
+- **Artifacts:** `docs/NOVELTY_AUDIT.md`, `docs/RELATED_WORK.md`, `docs/PROTOCOL_V2.md`
+- **Metrics Snapshot:** `{"new_model_calls":0,"recent_clarification_papers_added":3,"audit_status":"focused, not systematic","paid_runs_authorized":false}`
+- **Next Step:** Complete the systematic search and full-text comparison before freezing any confirmatory protocol or requesting a costed pilot.
+
+### ML-0052 — Ran Gate A accessible-source search and initial screening
+- **Timestamp:** `2026-12-03T20:38:45Z` | **Stage:** `Literature Review` | **Iteration:** `v0.9-gate-a-search` | **Type:** `research_review`
+- **Rationale:** The proposed novelty required a documented search across clarification, secure generation, security requirements, and executable conformance work.
+- **Changes Made:**
+  - Recorded search concepts, query strings, inclusion/exclusion criteria, 17 screened sources, initial synthesis, and access limitations.
+  - Added newer close work on agent clarification, multi-round web refinement, requirement grounding, underspecification, and security-test feedback.
+  - Revised positioning and protocol to make a general-purpose clarification method the primary comparator for the candidate security-specific contribution.
+  - Explicitly kept Gate A open for direct subscription-database searches, full-text review, and citation chaining; no novelty-priority claim is made.
+- **Artifacts:** `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"records_screened":17,"full_systematic_review":false,"new_model_calls":0,"paid_runs_authorized":false}`
+- **Next Step:** Complete the remaining Gate A database and full-text review before dataset design freeze or costed evaluation.
+
+### ML-0053 — Extended Gate A with targeted full-text and IEEE screening
+- **Timestamp:** `2026-12-03T20:43:19Z` | **Stage:** `Literature Review` | **Iteration:** `v0.9-gate-a-screening` | **Type:** `research_review`
+- **Rationale:** Targeted review of the closest works and direct IEEE Xplore searches were needed to test whether the proposed gap survived more recent clarification, secure-generation, and executable-test research.
+- **Changes Made:**
+  - Expanded the screened map from 17 to 19 records with CWEval and SecureFlow.
+  - Inspected relevant full-text sections for Ask or Assume?, SWE-RPG, CIDER, and SecTDD; documented how CIDER overlaps on security-adjacent constraints and downstream code generation.
+  - Refined the candidate gap to multiple valid user-selected security-policy branches, invariant constraints across branches, and branch-specific executable conformance checks.
+  - Kept Gate A open for subscription-database coverage, complete full-text review, and citation chaining; no paid runs were made.
+- **Artifacts:** `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"screened_records":19,"targeted_full_text_checks":4,"database_systematic_review_closed":false,"new_model_calls":0}`
+- **Next Step:** Finish direct ACM/IEEE/Scopus or Web of Science searches and citation chaining; revise the research question if full-text review finds an exact prior study.
+
+### ML-0054 — Built a research foundation from the fixed 19-paper set
+- **Timestamp:** `2026-12-03T20:50:17Z` | **Stage:** `Research Design` | **Iteration:** `v1.0-foundation-19` | **Type:** `research_synthesis`
+- **Rationale:** The novelty discussion needed to be grounded in a structured, bounded comparison of the 19 already-screened records rather than a broad list of citations.
+- **Changes Made:**
+  - Created a paper-by-paper matrix comparing each work’s task, construct, method/evaluation, and relation to AskSecure’s proposed security-policy branch construct.
+  - Synthesized three established research lines: clarification, security requirement/policy delivery, and executable joint security/function verification.
+  - Defined the candidate intersection as multiple legitimate user-selected policy branches, invariant controls shared across branches, and branch-specific executable conformance tests; explicitly marked it unconfirmed.
+  - Corrected arXiv:2509.22097’s title to SecureVibeBench; kept the screened set at exactly 19 records.
+  - Linked the foundation from the novelty audit, v2 protocol, and handoff; no code or model runs changed.
+- **Artifacts:** `docs/RESEARCH_FOUNDATION_19.md`, `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"fixed_paper_set":19,"papers_added":0,"record_title_corrected":"SecureVibeBench","new_model_calls":0,"paid_runs_authorized":false}`
+- **Next Step:** Complete full-text extraction and construct-by-construct comparison within the fixed 19 records; keep novelty claims provisional.
+
+### ML-0055 — Drafted full research proposal from fixed 19 and v1 evidence
+- **Timestamp:** `2026-12-03T20:55:36Z` | **Stage:** `Research Design` | **Iteration:** `v1.1-proposal` | **Type:** `research_proposal`
+- **Rationale:** The project needed one integrated proposal connecting the bounded literature evidence to a testable research question, rigorous methods, and the actual limits of the v1 pilot.
+- **Changes Made:**
+  - Added a full proposal covering background, conditional gap, objectives, research questions, hypotheses, construct definitions, dataset/annotation design, experimental arms, outcomes, paired analysis, leakage controls, costs, gates, limitations, and work plan.
+  - Grounded the pilot discussion in the completed 100-run v1 results: D 6/20 end-to-end and B 7/20, both 14/20 verified; clearly labeled this single-repeat, one-model evidence as exploratory.
+  - Limited the bibliography to the same fixed 19 records and linked the paper-by-paper foundation.
+  - Linked the proposal from the prospective protocol and handoff. No model runs or code behavior were changed.
+- **Artifacts:** `docs/RESEARCH_PROPOSAL.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
+- **Metrics Snapshot:** `{"fixed_paper_set":19,"literature_records_added":0,"new_model_calls":0,"paid_runs_authorized":false,"proposal_status":"prospective"}`
+- **Next Step:** Finish the bounded full-text/citation audit and close dataset, analysis, and cost gates before any API evaluation.

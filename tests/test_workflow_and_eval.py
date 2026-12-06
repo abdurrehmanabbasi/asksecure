@@ -6,16 +6,25 @@ import ast
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from asksecure.baselines.runner import ExperimentRunner
 from asksecure.benchmark import load_scenarios, match_oracle_answers
-from asksecure.graph.workflow import AskSecureWorkflow, _parse_json_file_map
+from asksecure.graph.workflow import (
+    AskSecureWorkflow,
+    _normalize_generated_content,
+    _parse_json_file_map,
+    _pytest_timed_out,
+    _repair_directives,
+)
 from asksecure.llm.client import LLMClient, _is_fixed_temperature_model
 from asksecure.master_log import MasterLog
 from asksecure.preview_server import evaluate_submission_access
+from asksecure.schemas import VerificationReport
+from asksecure.verifier.runner import IndependentVerifier
 from asksecure.verifier.static_scan import run_builtin_ast_scan
 
 
@@ -33,6 +42,61 @@ class TestAskSecurePipeline(unittest.TestCase):
         self.assertEqual(recall, 1.0)
         self.assertEqual(prec, 1.0)
         self.assertEqual(len(qa), 3)
+
+    def test_benchmark_rejects_ids_outside_requested_split(self) -> None:
+        with self.assertRaisesRegex(ValueError, "X02"):
+            load_scenarios(split="dev", ids=["N01", "X02"])
+
+    def test_oracle_matching_does_not_reuse_one_ambiguity(self) -> None:
+        a01 = next(s for s in load_scenarios() if s.id == "A01")
+        qa, recall, precision = match_oracle_answers(
+            a01,
+            [a01.expected_clarification_questions[0], a01.expected_clarification_questions[0]],
+        )
+        self.assertEqual(len(qa), 1)
+        self.assertAlmostEqual(recall, 1 / len(a01.ambiguities_to_resolve), places=3)
+        self.assertEqual(precision, 0.5)
+
+    def test_file_map_parser_normalizes_literal_newlines_in_python(self) -> None:
+        source = r"import os\nfrom pathlib import Path\napp = object()\n"
+        normalized = _normalize_generated_content("app/main.py", source)
+        self.assertEqual(normalized.splitlines(), ["import os", "from pathlib import Path", "app = object()"])
+        self.assertEqual(_normalize_generated_content("app/main.py", "value = r'\\n'\n"), "value = r'\\n'\n")
+
+    def test_verification_timeout_is_not_retried_as_a_model_repair(self) -> None:
+        report = VerificationReport(
+            functional_passed=0,
+            functional_total=0,
+            security_passed=0,
+            security_total=1,
+            test_details=[{"kind": "error", "name": "pytest_execution", "error": "timed out after 30 seconds"}],
+        )
+        self.assertTrue(_pytest_timed_out(report))
+
+    def test_independent_verifier_allows_slow_windows_behavioral_suite(self) -> None:
+        self.assertGreaterEqual(IndependentVerifier.verification_timeout_sec, 90)
+
+    def test_generation_contract_requires_timestamp_and_sqlite_cleanup(self) -> None:
+        from asksecure.archetypes.contracts import ARCHETYPE_CONTRACTS
+
+        contract = ARCHETYPE_CONTRACTS["role_scoped_portal"]
+        self.assertIn("created_at TEXT NOT NULL", contract.api_contract_prompt)
+        self.assertIn("close/rollback", contract.api_contract_prompt)
+
+    def test_repair_directives_translate_schema_and_auth_failures(self) -> None:
+        report = VerificationReport(
+            functional_passed=0,
+            functional_total=1,
+            security_passed=0,
+            security_total=1,
+            test_details=[
+                {"kind": "error", "error": "sqlite3.OperationalError: no such column: grantee_username"},
+                {"kind": "error", "error": "AssertionError: assert 401 in (403, 404)"},
+            ],
+        )
+        directives = " ".join(_repair_directives(report))
+        self.assertIn("Schema drift", directives)
+        self.assertIn("Authorization status", directives)
 
     def test_workflow_a01_baseline_vs_asksecure_and_x02(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -108,6 +172,16 @@ class TestAskSecurePipeline(unittest.TestCase):
             self.assertEqual(len(results), 6)
             self.assertTrue(out_json.exists())
             self.assertLess(summary["A"]["joint_success_rate"], summary["D"]["joint_success_rate"])
+            self.assertLess(summary["A"]["end_to_end_success_rate"], summary["D"]["end_to_end_success_rate"])
+            self.assertEqual(summary["D"]["clarification_success_rate"], 1.0)
+
+    def test_live_evaluation_stops_before_model_use_without_loopback_sockets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "asksecure.baselines.runner._loopback_sockets_allowed", return_value=False
+        ):
+            runner = ExperimentRunner(provider="openai", results_dir=Path(tmp))
+            with self.assertRaisesRegex(RuntimeError, "before any model requests"):
+                runner.run_experiment(split="dev", scenario_ids=["A01"], conditions=("D",))
 
     def test_openai_and_openrouter_client_defaults(self) -> None:
         c_openai = LLMClient(provider="openai", api_key="test-key")

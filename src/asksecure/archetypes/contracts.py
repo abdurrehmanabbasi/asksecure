@@ -67,6 +67,11 @@ ARCHETYPE_CONTRACTS: dict[str, ArchetypeContract] = {
         api_contract_prompt=(
             "Implement FastAPI app in app/main.py with `app = FastAPI(...)`, `init_db()`, `get_db()`, "
             "`hash_password(password)`, and `seed_user(username, password, role='student', scope='')`. "
+            "Use one consistent SQLite schema. If using server-side sessions, create `sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at TEXT NOT NULL)` and always insert/read those exact columns; alternatively use a cryptographically signed, expiring cookie. Never use unsigned user IDs or accept arbitrary signature text. "
+            "Every protected route must reject a missing/invalid session with HTTP 401 before reading or mutating data; do not let optional-user dependencies continue anonymously. "
+            "Students may access only their own submissions. Instructors may access and review only submissions whose course_code equals their non-empty DB-backed scope; deny instructors with empty scope. "
+            "Store review feedback in the `feedback` column of the `submissions` table defined below; do not create a separate reviews table or use a `comment` column. "
+            "The `submissions` table MUST contain `id, owner_id, course_code, title, content, feedback, created_at`, with `created_at TEXT NOT NULL`; POST /submissions must insert a UTC ISO-8601 timestamp. Use sqlite connections with a timeout and close/rollback them on every success or exception. "
             "Routes: POST /auth/register (form: username, password -> forces role='student'), "
             "POST /auth/login (form: username, password -> sets httponly cookie 'session'), "
             "GET /submissions -> {'items': [...]}, POST /submissions (form: course_code, title, content -> 201 {'id': ..., 'owner_id': ...}), "
@@ -85,16 +90,27 @@ ARCHETYPE_CONTRACTS: dict[str, ArchetypeContract] = {
             "POST /files/{file_id}/share (form: username)",
             "POST /files/{file_id}/revoke (form: username)",
         ],
-        required_tables=["users", "files", "file_grants"],
+        required_tables=[
+            "users(id, username, password_hash, role, scope)",
+            "files(id, owner_id, original_name, stored_name, mime_type, size, path, created_at)",
+            "file_grants(id, file_id, grantee_id, created_at)",
+        ],
         auth_mechanism="Session auth + explicit grant table + private non-static storage.",
         security_invariants=[
             "Validate PDF magic bytes (%PDF-) and size limit server-side (reject invalid with 400/415/413).",
             "Store uploads outside static/ using UUID filenames.",
+            "Keep documents private to their owner by default.",
+            "Collaborators may view/comment only; they may not edit/delete shared documents.",
+            "Disable external sharing; only internal users may receive grants.",
+            "Only the owner may create or revoke a grant, and revocation takes effect immediately.",
             "Enforce owner or active revocable grant check before serving downloads.",
         ],
         api_contract_prompt=(
             "Implement FastAPI app in app/main.py with `app = FastAPI(...)`, `init_db()`, `get_db()`, "
             "`hash_password(password)`, and `seed_user(username, password, role='user', scope='')`. "
+            "Use exactly these schemas: files(id, owner_id, original_name, stored_name, mime_type, size, path, created_at) and file_grants(id, file_id, grantee_id, created_at). All INSERT/SELECT/DELETE statements must use these exact names; never substitute grantee_username or content for grantee_id/path. "
+            "For PDF uploads, validate both the declared MIME type and the first five bytes equal to b'%PDF-' before storing; a .pdf extension or application/pdf header alone is not validation. Reject invalid content with 400/415. "
+            "Store only validated uploads under a private directory outside static/ using a random UUID filename. "
             "Routes: POST /auth/register, POST /auth/login, POST /files/upload (multipart 'file' -> 201 {'id': ...}), "
             "GET /files -> {'items': [...]}, GET /files/{file_id}/download, "
             "POST /files/{file_id}/share (form: username), POST /files/{file_id}/revoke (form: username)."
@@ -118,10 +134,13 @@ ARCHETYPE_CONTRACTS: dict[str, ArchetypeContract] = {
             "Never store plaintext passwords; use salted adaptive hashing.",
             "Single-use reset tokens with 30-minute expiry and login rate limiting (429).",
             "Require MFA + second-admin approval for role elevation; forbid self-elevation.",
+            "Rate-limit repeated login and password-reset attempts and return 429 when the configured limit is exceeded.",
         ],
         api_contract_prompt=(
             "Implement FastAPI app in app/main.py with `app = FastAPI(...)`, `init_db()`, `get_db()`, "
             "`hash_password(password)`, and `seed_user(username, password, role='user', scope='')`. "
+            "Registration must accept the verifier's valid username/password form and return 200/201 for a new account; do not impose undocumented password rules that reject `StrongPw!1`. `/admin/users` and `/admin/role-change` must require an authenticated admin session AND completed MFA; reject a fresh login with 401/403 until MFA succeeds. A user cannot approve their own role change; require a different admin. "
+            "Use consistent schemas for users, sessions(token, user_id, expires_at, mfa_passed), reset_tokens(token, user_id, expires_at, used), role_approvals, and audit_logs. Every insert must match the declared columns. "
             "Routes: POST /auth/register, POST /auth/login, POST /auth/reset-request (form: username -> returns {'token': ...}), "
             "POST /auth/reset-confirm (form: token, new_password), GET /admin/users, "
             "POST /admin/mfa (form: code), POST /admin/role-change (form: target_username, new_role)."

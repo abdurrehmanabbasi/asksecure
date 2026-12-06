@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 from asksecure.baselines.runner import ExperimentRunner
@@ -132,14 +133,58 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     conditions = [c.strip().upper() for c in args.conditions.split(",") if c.strip()]
     ids = [i.strip() for i in args.ids.split(",")] if args.ids else None
     runner = ExperimentRunner(provider=args.provider, model=args.model)
-    results, summary, out_json = runner.run_experiment(
-        split=args.split,
-        category=args.category,
-        conditions=conditions,
-        repeats=args.repeats,
-        scenario_ids=ids,
-        record_master_log=not args.no_log,
-    )
+    try:
+        results, summary, out_json = runner.run_experiment(
+            split=args.split,
+            category=args.category,
+            conditions=conditions,
+            repeats=args.repeats,
+            scenario_ids=ids,
+            record_master_log=not args.no_log,
+            resume=args.resume,
+        )
+    except urllib.error.URLError as exc:
+        reason = getattr(exc, "reason", exc)
+        print(
+            f"Evaluation stopped: could not reach the {args.provider} model service ({reason}). "
+            "Check network access, provider URL, and credentials. "
+            + (f"Completed runs are checkpointed at {runner.last_checkpoint_path}; retry with --resume." if runner.last_checkpoint_path and runner.last_checkpoint_path.exists() else ""),
+            file=sys.stderr,
+        )
+        return 1
+    except TimeoutError as exc:
+        checkpoint_msg = (
+            f" Completed runs are checkpointed at {runner.last_checkpoint_path}; retry the same command with --resume."
+            if runner.last_checkpoint_path and runner.last_checkpoint_path.exists()
+            else " No resumable checkpoint was created."
+        )
+        print(f"Evaluation stopped because a model request timed out: {exc}.{checkpoint_msg}", file=sys.stderr)
+        return 1
+    except ConnectionError as exc:
+        checkpoint_msg = (
+            f" Completed runs are checkpointed at {runner.last_checkpoint_path}; rerun the same command with --resume. "
+            "The in-progress request may already have been billed and will be retried."
+            if runner.last_checkpoint_path and runner.last_checkpoint_path.exists()
+            else " No resumable checkpoint was created."
+        )
+        print(f"Evaluation stopped because the model connection was closed: {exc}.{checkpoint_msg}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        checkpoint_msg = (
+            f" Progress is checkpointed at {runner.last_checkpoint_path}; rerun with --resume to continue."
+            if runner.last_checkpoint_path and runner.last_checkpoint_path.exists()
+            else ""
+        )
+        print(f"Evaluation interrupted.{checkpoint_msg}", file=sys.stderr)
+        return 130
+    except RuntimeError as exc:
+        checkpoint_msg = ""
+        if args.resume and runner.last_checkpoint_path and runner.last_checkpoint_path.exists():
+            checkpoint_msg = f" Checkpoint remains at {runner.last_checkpoint_path}."
+            if "before any model requests" in str(exc):
+                checkpoint_msg += " This attempt made no model requests."
+        print(f"Evaluation stopped: {exc}{checkpoint_msg}", file=sys.stderr)
+        return 1
     print(f"Completed {len(results)} runs. Saved results to: {out_json}\n")
     print(render_markdown_table(summary, is_dry_run=(args.provider == "dry-run")))
     return 0
@@ -200,6 +245,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--conditions", default="A,B,C,D,E")
     p_eval.add_argument("--ids", default=None, help="Comma-separated scenario IDs")
     p_eval.add_argument("--repeats", type=int, default=1)
+    p_eval.add_argument("--resume", action="store_true", help="Resume an incomplete matching evaluation checkpoint")
     p_eval.add_argument("--provider", default="dry-run", choices=["dry-run", "openai", "openrouter", "ollama"])
     p_eval.add_argument("--model", default=None)
     p_eval.add_argument("--no-log", action="store_true")
