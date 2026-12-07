@@ -27,6 +27,27 @@ from asksecure.schemas import Scenario
 
 st.set_page_config(page_title="AskSecure — Exhibition Simulator", layout="wide")
 
+st.markdown(
+    """
+    <style>
+      .stApp { background-color: #ffffff; color: #0f172a; }
+      [data-testid="stMarkdownContainer"] h1,
+      [data-testid="stMarkdownContainer"] h2,
+      [data-testid="stMarkdownContainer"] h3,
+      [data-testid="stMarkdownContainer"] h4,
+      [data-testid="stMarkdownContainer"] p,
+      [data-testid="stMarkdownContainer"] li { color: #0f172a; }
+      [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: #334155 !important; font-weight: 500; }
+      [data-testid="stMetricLabel"] * { color: #1e293b !important; font-weight: 600; }
+      [data-testid="stMetricValue"] * { color: #0f172a !important; }
+      [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primary"] * { color: #ffffff !important; }
+      [data-testid="stSidebar"] { background-color: #f8fafc; border-right: 1px solid #cbd5e1; }
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * { color: #0f172a; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 def _load_held_out_summary() -> tuple[dict, dict]:
     """Load canonical held-out empirical summary for Step 5 comparison (no API calls)."""
@@ -48,17 +69,17 @@ def _render_bar_chart(title: str, labels: list[str], values: list[float]) -> Non
     for label, value in zip(labels, values):
         width = max(0, min(100, (value / maximum) * 100))
         bars.append(
-            "<div style='display:grid;grid-template-columns:minmax(120px,190px) 1fr 72px;"
-            "gap:12px;align-items:center;margin:8px 0'>"
-            f"<span><strong>{html.escape(label)}</strong></span>"
-            "<div style='height:18px;background:#e2e8f0;border-radius:6px;overflow:hidden'>"
-            f"<div style='height:100%;width:{width:.1f}%;background:#2563eb'></div></div>"
-            f"<span style='text-align:right'>{value:.1f}%</span>"
+            "<div style='display:grid;grid-template-columns:minmax(140px,210px) 1fr 72px;"
+            "gap:12px;align-items:center;margin:9px 0;color:#0f172a'>"
+            f"<span style='color:#0f172a;font-weight:600'>{html.escape(label)}</span>"
+            "<div style='height:18px;background:#e2e8f0;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1'>"
+            f"<div style='height:100%;width:{width:.1f}%;background:#1d4ed8'></div></div>"
+            f"<span style='text-align:right;color:#0f172a;font-weight:700'>{value:.1f}%</span>"
             "</div>"
         )
     st.markdown(
-        "<div style='padding:14px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#ffffff'>"
-        f"<div style='margin-bottom:8px'><strong>{html.escape(title)}</strong></div>{''.join(bars)}</div>",
+        "<div style='padding:16px 18px;border:1px solid #94a3b8;border-radius:10px;background:#ffffff;color:#0f172a'>"
+        f"<div style='margin-bottom:10px;color:#0f172a;font-size:1.05rem'><strong>{html.escape(title)}</strong></div>{''.join(bars)}</div>",
         unsafe_allow_html=True,
     )
 
@@ -67,9 +88,9 @@ def _render_exhibition_mode() -> None:
     """Clean, uncluttered 5-step conceptual walkthrough for exhibition booths (zero live API calls)."""
     st.markdown(
         """
-        <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#f8fafc;padding:18px 24px;border-radius:12px;margin-bottom:14px">
-          <h2 style="margin:0;color:#ffffff">AskSecure: Security-First Agentic Web Development</h2>
-          <p style="margin:4px 0 0 0;color:#cbd5e1">
+        <div style="background:linear-gradient(135deg,#eff6ff,#e0e7ff);border:1px solid #93c5fd;border-left:6px solid #1d4ed8;padding:18px 24px;border-radius:12px;margin-bottom:14px">
+          <h2 style="margin:0;color:#0f172a">AskSecure: Security-First Agentic Web Development</h2>
+          <p style="margin:6px 0 0 0;color:#1e3a8a;font-weight:600">
             Interactive Conceptual Simulator · Clarify → Specify → Execute Safely → Verify vs. Baseline
           </p>
         </div>
@@ -99,11 +120,20 @@ def _render_exhibition_mode() -> None:
     cur = st.session_state.exh_step
     for idx, (col, label) in enumerate(zip(ind_cols, steps), 1):
         if idx < cur:
-            col.success(f"✓ {label}")
+            col.markdown(
+                f"<div style='padding:10px 12px;border-radius:8px;background:#dcfce7;color:#14532d;border:1px solid #16a34a;text-align:center;font-weight:700'>✓ {label}</div>",
+                unsafe_allow_html=True,
+            )
         elif idx == cur:
-            col.info(f"▶ {label}")
+            col.markdown(
+                f"<div style='padding:10px 12px;border-radius:8px;background:#1d4ed8;color:#ffffff;border:1px solid #1e40af;text-align:center;font-weight:700'>▶ {label}</div>",
+                unsafe_allow_html=True,
+            )
         else:
-            col.markdown(f"<div style='padding:8px 12px;border-radius:8px;background:#f1f5f9;color:#64748b;text-align:center'>{label}</div>", unsafe_allow_html=True)
+            col.markdown(
+                f"<div style='padding:10px 12px;border-radius:8px;background:#f8fafc;color:#1e293b;border:1px solid #94a3b8;text-align:center;font-weight:600'>{label}</div>",
+                unsafe_allow_html=True,
+            )
 
     st.write("")
 

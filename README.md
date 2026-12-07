@@ -84,8 +84,9 @@ From [results/eval_held_out_openai_20261203T183747Z_analysis.md](results/eval_he
 ---
 
 ## Documentation & Provenance
+* **IEEE Conference Paper:** [docs/paper/asksecure_ieee.tex](docs/paper/asksecure_ieee.tex) | [docs/paper/asksecure_ieee.pdf](docs/paper/asksecure_ieee.pdf) | [docs/paper/CONFERENCE_PAPER.md](docs/paper/CONFERENCE_PAPER.md)
 * **Project Report:** [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
-* **Literature & Novelty Audit:** [docs/RESEARCH_FOUNDATION_19.md](docs/RESEARCH_FOUNDATION_19.md), [docs/NOVELTY_AUDIT.md](docs/NOVELTY_AUDIT.md), [docs/LITERATURE_SEARCH_LOG.md](docs/LITERATURE_SEARCH_LOG.md)
-* **Protocols & Proposals:** [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/PROTOCOL_V2.md](docs/PROTOCOL_V2.md), [docs/RESEARCH_PROPOSAL.md](docs/RESEARCH_PROPOSAL.md)
+* **Literature & Novelty Audit:** [docs/research/RESEARCH_FOUNDATION_19.md](docs/research/RESEARCH_FOUNDATION_19.md), [docs/research/NOVELTY_AUDIT.md](docs/research/NOVELTY_AUDIT.md), [docs/research/LITERATURE_SEARCH_LOG.md](docs/research/LITERATURE_SEARCH_LOG.md)
+* **Protocols & Proposals:** [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md), [docs/research/PROTOCOL_V2.md](docs/research/PROTOCOL_V2.md), [docs/research/RESEARCH_PROPOSAL.md](docs/research/RESEARCH_PROPOSAL.md)
 * **Master Iteration Log:** [docs/MASTER_LOG.md](docs/MASTER_LOG.md) (`python run_asksecure.py log`)
 * **Handoff Guide:** [HANDOFF.md](HANDOFF.md)

@@ -26,3 +26,10 @@ tmp/
 results/raw_runs/
 results/*.checkpoint.json
 results/*.checkpoint.json.tmp
+
+# LaTeX build intermediates (keep .tex and .pdf)
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+docs/paper/*.log

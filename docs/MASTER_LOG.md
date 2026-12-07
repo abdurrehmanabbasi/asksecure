@@ -60,6 +60,9 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0054` | `2026-12-07T07:36:36Z` | Exhibition Sprint | `v1.2-exhibition` | ui_upgrade | Rebuilt Exhibition Stage in app.py with Live Attack Playground and 5-Stage Simulation Stepper |
 | `ML-0055` | `2026-12-07T07:44:50Z` | Goal 2: Repo Readiness | `v1.2-repo-clean` | documentation | Cleaned repository, archived intermediate dev runs, and finalized README for private publication |
 | `ML-0056` | `2026-12-07T07:47:10Z` | Goal 1: Exhibition Simulator | `v1.3-clean-sim` | ui_upgrade | Redesigned app.py into an uncluttered 5-step Exhibition Simulator without live API clutter |
+| `ML-0057` | `2026-12-07T08:04:15Z` | Goal 3: IEEE Conference Paper | `v1.3-paper` | documentation | Drafted IEEE-style conference paper in docs/CONFERENCE_PAPER.md with Mermaid diagrams and tables |
+| `ML-0058` | `2026-12-07T08:33:04Z` | Goal 3: IEEE LaTeX Paper | `v1.4-ieee-pdf` | documentation | Compiled IEEEtran conference paper (docs/asksecure_ieee.tex -> docs/asksecure_ieee.pdf) with TikZ and PGFPlots |
+| `ML-0059` | `2026-12-07T09:53:26Z` | Goal 2/3 Polish: Docs Structure | `v1.4-docs-org` | documentation | Structured docs/ into docs/paper/ and docs/research/ subfolders |
 
 ## Detailed Iteration Records
 
@@ -648,3 +651,30 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Implemented sequential 5-step Back/Next/Restart walkthrough
   - Moved research runner, dataset explorer, and Master Log into a separate secondary sidebar mode.
 - **Next Step:** Proceed to Goal 3: Draft 6-8 page Conference Paper in Markdown (docs/CONFERENCE_PAPER.md).
+
+### ML-0057 — Drafted IEEE-style conference paper in docs/CONFERENCE_PAPER.md with Mermaid diagrams and tables
+- **Timestamp:** `2026-12-07T08:04:15Z` | **Stage:** `Goal 3: IEEE Conference Paper` | **Iteration:** `v1.3-paper` | **Type:** `documentation`
+- **Rationale:** Provide a clean, humanized, plagiarism-free 6-8 page IEEE conference paper draft ready for LaTeX conversion.
+- **Changes Made:**
+  - Structured Sections I-VII + Abstract + IEEE References [1]-[20]
+  - Added Mermaid architecture flowchart, xychart-beta results bar chart, and v2 multi-branch construct diagram
+  - Reported exact 100-run gpt-5-nano empirical metrics and diagnostic limitations honestly.
+- **Next Step:** Convert docs/CONFERENCE_PAPER.md to IEEEtran .tex and finalize exhibition rehearsal.
+
+### ML-0058 — Compiled IEEEtran conference paper (docs/asksecure_ieee.tex -> docs/asksecure_ieee.pdf) with TikZ and PGFPlots
+- **Timestamp:** `2026-12-07T08:33:04Z` | **Stage:** `Goal 3: IEEE LaTeX Paper` | **Iteration:** `v1.4-ieee-pdf` | **Type:** `documentation`
+- **Rationale:** Convert docs/CONFERENCE_PAPER.md into a ready-to-submit IEEEtran LaTeX manuscript compiled via MiKTeX.
+- **Changes Made:**
+  - Created docs/asksecure_ieee.tex using IEEEtran conference class
+  - Converted architecture, results bar chart, and v2 construct diagrams to vector TikZ and PGFPlots
+  - Resolved equation overfull warning and compiled docs/asksecure_ieee.pdf via MiKTeX.
+- **Next Step:** Open docs/asksecure_ieee.tex in VS Code LaTeX Workshop and inspect docs/asksecure_ieee.pdf.
+
+### ML-0059 — Structured docs/ into docs/paper/ and docs/research/ subfolders
+- **Timestamp:** `2026-12-07T09:53:26Z` | **Stage:** `Goal 2/3 Polish: Docs Structure` | **Iteration:** `v1.4-docs-org` | **Type:** `documentation`
+- **Rationale:** Separate IEEE LaTeX/PDF/Markdown paper files from literature audits, protocols, and project reports.
+- **Changes Made:**
+  - Moved asksecure_ieee.* and CONFERENCE_PAPER.md into docs/paper/
+  - Moved LITERATURE_SEARCH_LOG.md, NOVELTY_AUDIT.md, PROTOCOL*.md, RELATED_WORK.md, RESEARCH_FOUNDATION_19.md, and RESEARCH_PROPOSAL.md into docs/research/
+  - Added LaTeX intermediate files to .gitignore and updated README.md links.
+- **Next Step:** Commit organized docs/ structure and rehearse exhibition.

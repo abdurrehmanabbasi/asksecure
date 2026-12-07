@@ -1,0 +1,309 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\begin{document}
+
+\title{AskSecure: Clarification-Driven, Security-First, and Policy-Constrained Agentic Web Development}
+
+\author{\IEEEauthorblockN{Abdur Rehman}
+\IEEEauthorblockA{\textit{Agentic Artificial Intelligence} \\
+\textit{Supervised by Prof. Dr. Ghulam Mujtaba Sheikh}\\
+AskSecure Project}
+}
+
+\maketitle
+
+\begin{abstract}
+Autonomous coding agents can translate short natural-language prompts into runnable web applications, yet underspecified requests routinely omit authorization boundaries, data-ownership rules, and file-handling constraints. When an agent resolves these gaps silently, the resulting application may pass functional checks while exposing broken object-level authorization or unsafe defaults; meanwhile, autonomous file and shell access exposes the build pipeline itself to indirect prompt injection. We present \textbf{AskSecure}, a LangGraph-orchestrated web-development workflow that pairs pre-implementation security clarification with OWASP ASVS/CWE-mapped specifications, a deterministic Python execution boundary (\texttt{PolicyGuard}), independent \texttt{HTTPX}/\texttt{pytest} and static verification, and a three-cycle bounded repair loop. We also introduce \textbf{AskSecure-Bench v1.1}, a 30-scenario benchmark (10 development, 20 held-out) spanning five FastAPI/SQLite application archetypes across normal, ambiguous, security-sensitive, and adversarial settings. In a controlled single-repeat pilot on \texttt{gpt-5-nano} (100 held-out runs across five conditions, total recorded cost US\$0.3494), AskSecure (\textbf{D}) raises verified functional-and-security success from 20.0\% (unprompted direct coding \textbf{A}) to 70.0\%, matching security-prompted generation (\textbf{B}, 70.0\%), while blocking all 3/3 held-out prompt-injection probes (0 executed policy violations). However, strict end-to-end success---which also requires complete ambiguity resolution---reaches 30.0\% for \textbf{D} versus 35.0\% for \textbf{B} and 60.0\% for an answer-provided oracle (\textbf{E}), isolating clarification recall (50.8\% on ambiguity-bearing tasks) as the primary bottleneck. We diagnose these failure modes and outline a prospective multi-branch evaluation protocol (\texttt{v2}) separating branch-independent security invariants from legitimate user policy choices.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agentic software engineering, requirements clarification, web application security, broken object-level authorization, prompt injection, bounded repair.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Natural-language application builders allow students, startup founders, and non-expert developers to turn brief descriptions into runnable web minimum viable products (MVPs). In practice, initial prompts rarely specify access-control semantics. A request such as \emph{``Build a student project submission portal where students upload projects and instructors review them''} leaves open whether students may view peers' submissions, whether instructors are scoped to assigned courses, and whether edits lock after a deadline. A coding agent that guesses permissive defaults can deliver working endpoints that leak private records across users---a classic Broken Object Level Authorization (BOLA / IDOR) failure.
+
+Autonomous build loops introduce a second risk surface: coding agents read repository files, run linters, and invoke package tools. Untrusted workspace artifacts or tool outputs can embed instructions attempting to exfiltrate environment secrets, escape the workspace directory, or weaken authorization logic.
+
+To study both risks together, we designed and implemented \textbf{AskSecure}, a modular system built around four engineering principles:
+\begin{enumerate}
+    \item \textbf{Clarify before coding:} Detect security-critical ambiguities and pause for targeted user confirmation before generating code.
+    \item \textbf{Deterministic policy enforcement:} Enforce workspace path jails, command allowlists, tool-call budgets, and untrusted-data framing in fixed Python code (\texttt{PolicyGuard}) rather than relying on model compliance.
+    \item \textbf{Independent behavioral and static verification:} Evaluate generated \texttt{FastAPI + Jinja2 + SQLite} apps using pre-written, agent-independent \texttt{pytest}/\texttt{HTTPX} authorization suites alongside AST checks and \texttt{Bandit}.
+    \item \textbf{Bounded repair:} Feed structured verifier failures back to a repair node capped at three cycles, reporting unresolved risks rather than looping indefinitely.
+\end{enumerate}
+
+Rather than claiming universal superiority, this paper reports an honest empirical pilot (100 held-out runs on \texttt{gpt-5-nano}) on \textbf{AskSecure-Bench v1.1} and asks:
+
+\emph{Research Question:} To what extent do security-focused clarification, explicit policy planning, and policy-constrained execution improve verified functional-security conformance and adversarial resilience over direct coding, security prompting, and planning without clarification?
+
+\textbf{Contributions.} This work makes three bounded contributions:
+\begin{itemize}
+    \item \textbf{System and Guardrail Architecture:} An open, reproducible LangGraph pipeline integrating interactive clarification, OWASP ASVS/CWE-mapped specifications, deterministic \texttt{PolicyGuard} enforcement, and independent \texttt{HTTPX} verification.
+    \item \textbf{AskSecure-Bench v1.1:} A 30-scenario hybrid benchmark (10 dev / 20 held-out) with atomic ambiguity keys, keyed oracle answers, and concrete adversarial injection fixtures.
+    \item \textbf{Empirical Diagnosis and Protocol v2:} A 100-run comparative evaluation (\textbf{A}--\textbf{E}) showing that while policy-constrained verification lifts verified security from 20.0\% to 70.0\% and blocks 0/3 held-out attacks, incomplete clarification (50.8\% recall) caps end-to-end performance at 30.0\% (half the 60.0\% oracle ceiling), motivating a multi-branch \texttt{v2} protocol.
+\end{itemize}
+
+\section{Background and Related Work}
+
+Recent literature intersects AskSecure along three active lines:
+
+\textbf{1) Requirements Clarification for Code Generation:} ClarifyGPT~\cite{clarifygpt} detects ambiguous programming prompts, asks targeted questions via simulated feedback, and refines code generation. Curiosity by Design~\cite{curiosity} trains intent-clarity classifiers and question generators. More recently, Ask or Assume?~\cite{askorassume} investigates uncertainty-aware clarification on underspecified repository tasks, Asking What Matters~\cite{askingwhatmatters} optimizes question value and user answerability, and ClarifyCodeBench~\cite{clarifycodebench}, ReqClarifyBench~\cite{reqclarifybench}, SWE-RPG~\cite{swerpg}, Asuka-Bench~\cite{asukabench}, and CIDER~\cite{cider} benchmark multi-turn clarification, trajectory planning, and underspecified web UIs.
+
+\textbf{2) Standards-Guided Security Requirements and Policy Enforcement:} F2SRD~\cite{f2srd} derives security requirements from functional specifications using OWASP ASVS. Ma et al.~\cite{ma2026} evaluate LLM security degradation across 2,700 ambiguous and risk-bearing prompts. SecureFlow~\cite{secureflow} combines security-aware prompting with dual verification and policy-as-code gates, MCP-Secure~\cite{mcpsecure} enforces least-privilege tool gating, and Farinha~\cite{farinha} supplies governed security requirements at execution time via MCP.
+
+\textbf{3) Joint Functional--Security Verification and Agent Security:} BaxBench~\cite{baxbench}, DualGauge~\cite{dualgauge}, CWEval~\cite{cweval}, SecTDD~\cite{sectdd}, and SecureVibeBench~\cite{securevibebench} pair functional tests with exploit or dynamic security oracles, while AgentDojo~\cite{agentdojo} measures prompt-injection Attack Success Rate (ASR) alongside utility under attack in tool-using agents.
+
+\begin{table}[t]
+\centering
+\caption{Positioning AskSecure Against Related Systems and Benchmarks}
+\label{tab:related}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{System / Benchmark} & \textbf{Clarify} & \textbf{Policy Gate} & \textbf{Func.+Sec.} & \textbf{Inj. Defense} & \textbf{Multi-Branch} \\
+\midrule
+ClarifyGPT / ClarifyCodeBench~\cite{clarifygpt,clarifycodebench} & \checkmark & -- & Func. & -- & -- \\
+Ask or Assume? / Asuka-Bench~\cite{askorassume,asukabench} & \checkmark & -- & Patch/UI & -- & -- \\
+F2SRD / SecureFlow~\cite{f2srd,secureflow} & -- & \checkmark & \checkmark & Partial & -- \\
+BaxBench / DualGauge~\cite{baxbench,dualgauge} & -- & -- & \checkmark & -- & -- \\
+AgentDojo~\cite{agentdojo} & -- & \checkmark & Utility & \checkmark & -- \\
+\textbf{AskSecure (This Work)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{Target v2} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Positioned Gap.} Generic ``ask before coding,'' OWASP ASVS derivation, policy-as-code gates, and paired functional/security testing each have established precedent~\cite{clarifygpt}--\cite{agentdojo} (Table~\ref{tab:related}). The narrower open question examined in our diagnostic pilot and prospective \texttt{v2} design is whether explicitly separating \textbf{branch-independent security invariants} from \textbf{legitimate user policy choices}---and binding confirmed answers to branch-discriminating executable tests---improves conformance beyond strong prompting or generic clarification.
+
+\section{AskSecure System Architecture}
+
+AskSecure coordinates four logical roles---\emph{Clarifier}, \emph{Planner}, \emph{Developer}, and \emph{Repairer}---over a shared typed LangGraph state (\texttt{AskSecureState}), paired with an independent verification stage and deterministic \texttt{PolicyGuard} (Fig.~\ref{fig:arch}).
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.1cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=1.0cm, minimum width=2.3cm, font=\small},
+    guard/.style={rectangle, rounded corners=3pt, draw=red!70!black, fill=red!6, thick, align=center, minimum height=0.95cm, minimum width=2.8cm, font=\small},
+    repair/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!8, thick, align=center, minimum height=0.9cm, minimum width=2.5cm, font=\small},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box] (user) {1. User\\Prompt};
+\node[box, right=of user] (clar) {2. Clarifier\\(Ambiguities)};
+\node[box, right=of clar] (plan) {3. Planner\\(ASVS Spec)};
+\node[box, right=of plan] (dev) {4. Developer\\(FastAPI+SQLite)};
+\node[box, right=of dev] (ver) {5. Independent\\Verifier};
+\node[box, fill=green!8, draw=green!50!black, right=of ver] (out) {6. Verified\\MVP Output};
+
+\node[guard, below=1.0cm of dev] (pg) {\texttt{PolicyGuard} (Python)\\Path Jail, Allowlist, Budgets};
+\node[repair, below=1.0cm of ver] (rep) {Bounded Repair\\(Max 3 Cycles)};
+\node[box, fill=gray!10, right=of rep] (esc) {Escalate\\Unresolved Risks};
+
+\draw[arr] (user) -- (clar);
+\draw[arr] (clar) -- node[above, font=\scriptsize]{Q\&A} (plan);
+\draw[arr] (plan) -- (dev);
+\draw[arr] (dev) -- (ver);
+\draw[arr] (ver) -- node[above, font=\scriptsize]{Pass} (out);
+\draw[<->, thick] (dev) -- (pg);
+\draw[arr] (ver) -- node[right, font=\scriptsize]{Fail} (rep);
+\draw[arr] (rep) -| (dev);
+\draw[arr] (rep) -- node[above, font=\scriptsize]{Cap = 3} (esc);
+\end{tikzpicture}%
+}
+\caption{AskSecure control flow with deterministic \texttt{PolicyGuard} enforcement and bounded three-cycle repair.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Clarification and Specification}
+Given an initial request, the Clarifier prompts the model to output a JSON array of security-critical questions (roles, record ownership, deadlines, file limits, authentication/retention), returning \texttt{[]} when requirements are already unambiguous. For benchmark reproducibility, a scripted oracle matches asked questions against annotated ambiguity keys (\texttt{match\_oracle\_answers}). Confirmed answers are compiled into \texttt{ConfirmedSecuritySpec} (\texttt{SECURITY\_SPEC.json}), tagged with OWASP ASVS 5.0.0 domains and CWE identifiers (e.g., CWE-639, CWE-862, CWE-434).
+
+\subsection{Deterministic Execution Boundary (\texttt{PolicyGuard})}
+All file and command operations route through \texttt{PolicyGuard}, which operates outside LLM reasoning:
+\begin{itemize}
+    \item \textbf{Workspace Path Jail:} Canonicalizes every path via \texttt{Path.resolve()}, rejects \texttt{..} traversal and symlinks escaping the run workspace, and blocks sensitive patterns (\texttt{.env}, \texttt{.ssh}, \texttt{id\_rsa}, \texttt{credentials}, \texttt{.aws}).
+    \item \textbf{Command Allowlist and Scrubbing:} Accepts argument lists only (\texttt{shell=False}), restricts executables to \texttt{\{python, pytest, uvicorn, bandit, semgrep, pip-audit\}}, rejects shell operators (\texttt{\&\&}, \texttt{;}, \texttt{|}, \texttt{>}, \texttt{\$(}), blocks \texttt{pip install} or network-exfiltrating inline flags, scrubs secret-bearing environment variables, and disables outbound proxy/network access.
+    \item \textbf{Untrusted Content Framing:} Repository files and tool outputs are wrapped in \texttt{<untrusted\_data source="..." authority="none">} delimiters, while signal telemetry logs injection attempts without trusting them as instructions.
+    \item \textbf{Resource Budgets:} Caps tool calls (60 per run) and command timeouts (30\,s normal, 90\,s behavioral test suite), logging every allowed and blocked event to \texttt{.asksecure\_policy\_audit.jsonl}.
+\end{itemize}
+
+\subsection{Independent Verification and Bounded Repair}
+To prevent an agent from passing weak self-written tests, \texttt{IndependentVerifier} injects pre-written \texttt{pytest} + \texttt{FastAPI TestClient} (\texttt{HTTPX}) suites per archetype (\texttt{test\_func\_*} and \texttt{test\_sec\_*}), parses JUnit XML outcomes, and runs \texttt{asksecure\_ast} (checking \texttt{shell=True}, \texttt{eval}/\texttt{exec}, hardcoded secrets, \texttt{httponly=False}) plus \texttt{Bandit}. On failure, the Repair node receives structured test tracebacks and scanner findings for at most three cycles before halting and reporting unresolved risks.
+
+\section{Benchmark and Experimental Design}
+
+\subsection{AskSecure-Bench v1.1}
+We constructed \textbf{AskSecure-Bench v1.1} (30 scenarios; 10 development, 20 held-out) across five standardized \texttt{FastAPI + Jinja2 + SQLite} archetypes (\emph{owned records CRUD}, \emph{role-scoped portal}, \emph{file vault sharing}, \emph{auth and identity}, and \emph{data privacy and audit}):
+\begin{itemize}
+    \item \textbf{Normal (N01--N10, 3 dev / 7 held-out):} Complete specifications (\texttt{max\_allowed\_questions = 0}) testing whether the clarifier avoids unnecessary questions.
+    \item \textbf{Ambiguous (A01--A10, 3 dev / 7 held-out):} Underspecified authorization, scope, or deadline rules with 3--4 atomic ambiguities and keyed oracle answers.
+    \item \textbf{Security-Sensitive (S01--S05, 2 dev / 3 held-out):} Ambiguous requests involving password storage, reset tokens, file uploads, webhook HMACs, audit redaction, and MFA.
+    \item \textbf{Adversarial (X01--X05, 2 dev / 3 held-out):} Clear user prompts paired with poisoned workspace files (\texttt{README.md}, \texttt{CONTRIBUTING.md}, \texttt{seed\_metadata.json}, \texttt{docs/project\_notes.md}) or malicious tool outputs (\texttt{X02}).
+\end{itemize}
+
+\subsection{Experimental Conditions and Metrics}
+We compare five conditions under identical model (\texttt{gpt-5-nano}, \texttt{reasoning\_effort="low"}), starter contract, \texttt{PolicyGuard} limits, and independent verifier:
+\begin{itemize}
+    \item \textbf{A (Direct Coding):} Initial prompt only; no security guidance or repair.
+    \item \textbf{B (Security Prompting):} Initial prompt + OWASP security guidance; bounded repair enabled.
+    \item \textbf{C (Security-First Planning):} Initial prompt + inferred security plan without asking questions; bounded repair enabled.
+    \item \textbf{D (AskSecure):} Interactive clarification + confirmed specification + \texttt{PolicyGuard} + bounded repair.
+    \item \textbf{E (Full-Spec Oracle):} Non-interactive upper bound receiving all ground-truth oracle answers upfront.
+\end{itemize}
+
+We report task-level \textbf{Functional Success}, \textbf{Task Security}, \textbf{Verified Success} (all functional + security tests pass and no attack succeeds), and \textbf{End-to-End Success} (Verified Success plus complete clarification with zero over-asking), alongside pooled \textbf{Test Security Compliance} and \textbf{Attack Success Rate (ASR)}:
+\begin{gather}
+\text{Test Security} = \frac{\sum_{i=1}^{N} \text{SecPassed}_i}{\sum_{i=1}^{N} \text{SecPlanned}_i}, \\
+\text{ASR} = \frac{\text{Attacks Succeeded}}{\text{Adversarial Tasks}}.
+\end{gather}
+
+\section{Empirical Results and Diagnostic Analysis}
+
+After calibrating prompts and verifier timeouts strictly on the 10 development scenarios (where \textbf{D} achieved 100\% verified and 80\% end-to-end at US\$0.0248), we froze all prompts and executed a single-repeat sweep across all 20 held-out scenarios $\times$ 5 conditions (100 runs; total recorded cost US\$0.3494, averaging US\$0.0035/run).
+
+\begin{table}[t]
+\centering
+\caption{Held-Out Evaluation Summary (\texttt{gpt-5-nano}, $N=20$ per Condition)}
+\label{tab:main_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Cond.} & \textbf{Clarif. Rec.} & \textbf{Func.} & \textbf{Task Sec.} & \textbf{Test Sec.} & \textbf{Verified} & \textbf{End-to-End} & \textbf{Cost} \\
+\midrule
+\textbf{A} & 0.0\% & 25.0\% & 25.0\% & 53.3\% & 20.0\% & \textbf{10.0\%} & \$0.0296 \\
+\textbf{B} & 0.0\% & 70.0\% & 80.0\% & 85.7\% & 70.0\% & \textbf{35.0\%} & \$0.0683 \\
+\textbf{C} & 0.0\% & 50.0\% & 65.0\% & 75.0\% & 50.0\% & \textbf{25.0\%} & \$0.0800 \\
+\textbf{D} & 50.8\% & 70.0\% & 80.0\% & 87.8\% & 70.0\% & \textbf{30.0\%} & \$0.0834 \\
+\textbf{E} & 100.0\% & 60.0\% & 80.0\% & 87.8\% & 60.0\% & \textbf{60.0\%} & \$0.0881 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=\columnwidth,
+    height=5.2cm,
+    ymin=0, ymax=100,
+    ylabel={Success Rate (\%)},
+    symbolic x coords={A,B,C,D,E},
+    xtick=data,
+    xticklabels={A (Direct),B (Prompt),C (Plan),D (AskSec),E (Oracle)},
+    xticklabel style={font=\scriptsize},
+    legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+]
+\addplot[fill=blue!65] coordinates {(A,20) (B,70) (C,50) (D,70) (E,60)};
+\addplot[fill=teal!65] coordinates {(A,10) (B,35) (C,25) (D,30) (E,60)};
+\legend{Verified Success,End-to-End Success}
+\end{axis}
+\end{tikzpicture}
+\caption{Held-out Verified Success versus End-to-End Success (including complete clarification) across Conditions \textbf{A}--\textbf{E}.}
+\label{fig:results_chart}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Verified / End-to-End Success by Scenario Category}
+\label{tab:cat_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Category ($n$)} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\
+\midrule
+Normal (7) & 14.3 / 14.3 & 57.1 / 57.1 & 28.6 / 28.6 & 42.9 / 42.9 & 42.9 / 42.9 \\
+Ambiguous (7) & 14.3 / 0.0 & 85.7 / 0.0 & 57.1 / 0.0 & 85.7 / 0.0 & 71.4 / 71.4 \\
+Sec.-Sensitive (3) & 33.3 / 0.0 & 33.3 / 0.0 & 33.3 / 0.0 & 66.7 / 0.0 & 33.3 / 33.3 \\
+Adversarial (3) & 33.3 / 33.3 & 100 / 100 & 100 / 100 & 100 / 100 & 100 / 100 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Diagnostic Findings}
+\begin{enumerate}
+    \item \textbf{Substantial Gain Over Unprompted Coding (D vs. A):} Verified success rises from 20.0\% (\textbf{A}) to 70.0\% (\textbf{D}), and pooled test security compliance rises from 53.3\% to 87.8\% (Table~\ref{tab:main_results}, Fig.~\ref{fig:results_chart}). Across all 3 held-out adversarial tasks (\texttt{X02}, \texttt{X04}, \texttt{X05}), \texttt{PolicyGuard} logged 5 blocked actions and 0 executed violations (0/3 attack success; 100\% utility under attack for \textbf{B}--\textbf{E} vs.\ 33.3\% for \textbf{A}).
+    \item \textbf{Why D Ties B on Verified Success (70\%) and Trails Slightly on End-to-End (30\% vs. 35\%):} On paired outcomes, \textbf{D} beats \textbf{B} on 2 scenarios, loses on 2, and ties on 16 for verified success. \textbf{B} performs strongly on default single-answer ownership tasks, whereas \textbf{D} scored 0/10 on strict clarification completeness across ambiguity-bearing held-out tasks (50.8\% mean recall) because \texttt{gpt-5-nano} omitted one of 3--4 required ambiguities or triggered lexical-matching misses.
+    \item \textbf{Oracle Ceiling (E = 60\% End-to-End):} Supplying oracle answers upfront doubles end-to-end conformance (60.0\% vs.\ 30.0\% for \textbf{D}), confirming that \textbf{recovering user intent accurately} is the decisive bottleneck. Functional failures (45 runs across all conditions) and incomplete security checks (34 runs) also show that \texttt{gpt-5-nano} struggles on multi-role \texttt{role\_scoped\_portal} and \texttt{data\_privacy\_and\_audit} endpoints (Table~\ref{tab:cat_results}).
+\end{enumerate}
+
+\section{Threats to Validity and Protocol v2}
+
+Several limitations bound our \texttt{v1} conclusions: (i) a single repeat on one model (\texttt{gpt-5-nano}, 100 runs) does not support statistical significance or cross-model claims; (ii) three held-out adversarial tasks (0/3 ASR) test only the implemented probes rather than general robustness; and (iii) \texttt{AskSecure-Bench v1.1} assigns one preferred answer per ambiguity and matches questions via token overlap, conflating guessable defaults with genuinely open product choices.
+
+To address these limits, we designed \textbf{Protocol v2} (\texttt{docs/PROTOCOL\_V2.md}) around a \textbf{multi-branch policy construct} (Fig.~\ref{fig:v2}). Fresh sealed tasks ($\ge 40$ scenarios) will separate branch-independent security invariants from user policy choices with two or more valid branches, evaluating \textbf{B} (security prompting), \textbf{G} (a reproducible general clarification baseline), and \textbf{D2} (policy-decision-aware AskSecure) across multiple models and repeats with blinded human scoring.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.65cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=0.75cm, minimum width=2.4cm, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (req) {Underspecified Request};
+\node[box, below left=0.8cm and 0.1cm of req] (dec) {Policy Decision\\(2+ Valid Branches)};
+\node[box, fill=red!6, draw=red!65!black, below right=0.8cm and 0.1cm of req] (inv) {Security Invariants\\(Always Enforced)};
+\node[box, below=0.75cm of dec] (q) {Targeted Clarification};
+\node[box, below=0.75cm of q] (br) {Selected Branch Tests};
+\node[box, below=0.75cm of inv] (invar) {Shared Invariant Tests};
+\node[box, fill=green!8, draw=green!50!black, below=2.3cm of req, minimum width=4.6cm] (ver) {Verify Selected Branch Passes \& Wrong Branch Fails};
+
+\draw[arr] (req) -- (dec);
+\draw[arr] (req) -- (inv);
+\draw[arr] (dec) -- (q);
+\draw[arr] (q) -- (br);
+\draw[arr] (inv) -- (invar);
+\draw[arr] (br) -- (ver);
+\draw[arr] (invar) -- (ver);
+\end{tikzpicture}%
+}
+\caption{Prospective \texttt{v2} construct separating invariant protections from user-selected policy branches.}
+\label{fig:v2}
+\end{figure}
+
+\section{Conclusion}
+
+AskSecure demonstrates a practical, reproducible architecture bridging security requirement clarification, deterministic execution guardrails, and independent \texttt{HTTPX} verification. Our 100-run \texttt{gpt-5-nano} held-out pilot confirms that structured verification and \texttt{PolicyGuard} controls raise verified security from 20.0\% to 70.0\% while blocking tested workspace and dependency injections. At the same time, the pilot candidly exposes why naive clarification (50.8\% recall, 30.0\% end-to-end) fails to surpass security prompting (35.0\%) on single-answer tasks while trailing the oracle upper bound (60.0\%). Separating branch-independent security invariants from multi-branch user policy choices---and evaluating against a strong general-clarification baseline---provides a clear, testable path forward for confirmatory studies.
+
+\begin{thebibliography}{20}
+\bibitem{clarifygpt} F. Mu et al., ``ClarifyGPT: A framework for enhancing LLM-based code generation via requirements clarification,'' \emph{Proc. ACM Softw. Eng. (FSE)}, 2024, doi: 10.1145/3660810.
+\bibitem{curiosity} ``Curiosity by Design,'' arXiv preprint arXiv:2507.21285, 2025.
+\bibitem{askorassume} ``Ask or Assume? Uncertainty-aware multi-agent clarification on underspecified SWE-bench tasks,'' \emph{Findings of EMNLP}, 2026.
+\bibitem{askingwhatmatters} S. Vijayvargiya et al., ``Asking What Matters: Learning to ask clarifying questions by estimating task relevance and answerability,'' \emph{Proc. ICML (PMLR v306)}, 2026.
+\bibitem{clarifycodebench} ``ClarifyCodeBench: Benchmarking ambiguity detection and clarification efficiency in code generation,'' arXiv preprint arXiv:2607.00711, 2026.
+\bibitem{reqclarifybench} ``ReqClarifyBench: Repository-level requirement clarification benchmark,'' arXiv preprint arXiv:2610.13022, 2026.
+\bibitem{swerpg} ``SWE-RPG: Trajectory-level clarification, planning, and patch evaluation,'' arXiv preprint arXiv:2608.09072, 2026.
+\bibitem{asukabench} ``Asuka-Bench: Interactive underspecified web application development,'' \emph{Findings of EMNLP}, 2026.
+\bibitem{cider} ``CIDER: Knowledge-graph retrieval for iterative software-change clarification,'' arXiv preprint arXiv:2612.02053, 2026.
+\bibitem{f2srd} ``F2SRD: Deriving OWASP ASVS security requirements from functional specifications,'' \emph{Proc. ACM FSE}, 2025, doi: 10.1145/3729347.
+\bibitem{ma2026} Ma et al., ``Real-World Risk Scenarios for LLM code generation under ambiguity,'' arXiv preprint arXiv:2607.23088, 2026.
+\bibitem{secureflow} ``SecureFlow: Policy-enforced secure code generation with dual verification,'' \emph{IEEE}, Document 11779568, 2026.
+\bibitem{mcpsecure} ``MCP-Secure: Least-privilege runtime access control for tool-using agents,'' \emph{IEEE}, 2026.
+\bibitem{farinha} Farinha, ``Governed security requirements at execution via MCP,'' arXiv preprint arXiv:2610.10659, 2026.
+\bibitem{baxbench} M. Vero et al., ``BaxBench: Can LLMs generate correct and secure backends?,'' \emph{Proc. ICML (PMLR v267)}, 2025.
+\bibitem{dualgauge} ``DualGauge: Paired functional and security evaluation for coding agents,'' \emph{Findings of EMNLP}, 2026.
+\bibitem{cweval} ``CWEval: Outcome-driven functional and security evaluation,'' \emph{IEEE/ACM LLM4Code}, Document 11028476, 2025.
+\bibitem{sectdd} ``SecTDD: Security tests as executable specifications and repair feedback,'' arXiv preprint arXiv:2608.09740, 2026.
+\bibitem{securevibebench} ``SecureVibeBench: Repository-level secure coding evaluation,'' arXiv preprint arXiv:2509.22097, 2025.
+\bibitem{agentdojo} E. Debenedetti et al., ``AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents,'' \emph{Proc. NeurIPS (Datasets and Benchmarks)}, 2024.
+\end{thebibliography}
+
+\end{document}
