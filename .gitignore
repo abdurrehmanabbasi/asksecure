@@ -16,6 +16,8 @@ build/
 
 # Generated runtime workspaces & temp files
 workspaces/
+tmp/
+.vscode/
 *.db
 *.sqlite
 *.sqlite3

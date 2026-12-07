@@ -50,7 +50,16 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0044` | `2026-12-03T09:29:08Z` | Experimentation | `eval-dev-openai` | experiment_run | Ran 10 evaluation runs (dev, conditions=D, provider=openai) |
 | `ML-0045` | `2026-12-03T11:34:54Z` | Reliability | `v0.7-eval-checkpoint` | infrastructure | Added visible progress and resumable evaluation checkpoints |
 | `ML-0046` | `2026-12-03T18:21:53Z` | Reliability | `v0.7-resume-preflight-fix` | bugfix | Improved recovery guidance for remote disconnect and failed resume preflight |
-| `ML-0047` | `2026-12-03T18:37:47Z` | Experimentation | `eval-held_out-openai` | experiment_run | Ran 100 evaluation runs (held_out, conditions=A,B,C,D,E, provider=openai) |
+| `ML-0049` | `2026-12-03T19:22:23Z` | Reporting | `v0.8-project-report` | documentation | Drafted the full AskSecure project report |
+| `ML-0050` | `2026-12-03T19:43:57Z` | Research Design | `v0.9-novelty-protocol-audit` | research_design | Audited novelty and drafted prospective protocol v2 |
+| `ML-0051` | `2026-12-03T20:30:48Z` | Research Design | `v0.9-novelty-audit-recheck` | documentation_review | Rechecked novelty audit against recent clarification research |
+| `ML-0052` | `2026-12-03T20:38:45Z` | Literature Review | `v0.9-gate-a-search` | research_review | Ran Gate A accessible-source search and initial screening |
+| `ML-0053` | `2026-12-03T20:43:19Z` | Literature Review | `v0.9-gate-a-screening` | research_review | Extended Gate A with targeted full-text and IEEE screening |
+| `ML-0054` | `2026-12-03T20:50:17Z` | Research Design | `v1.0-foundation-19` | research_synthesis | Built a research foundation from the fixed 19-paper set |
+| `ML-0055` | `2026-12-03T20:55:36Z` | Research Design | `v1.1-proposal` | research_proposal | Drafted full research proposal from fixed 19 and v1 evidence |
+| `ML-0054` | `2026-12-07T07:36:36Z` | Exhibition Sprint | `v1.2-exhibition` | ui_upgrade | Rebuilt Exhibition Stage in app.py with Live Attack Playground and 5-Stage Simulation Stepper |
+| `ML-0055` | `2026-12-07T07:44:50Z` | Goal 2: Repo Readiness | `v1.2-repo-clean` | documentation | Cleaned repository, archived intermediate dev runs, and finalized README for private publication |
+| `ML-0056` | `2026-12-07T07:47:10Z` | Goal 1: Exhibition Simulator | `v1.3-clean-sim` | ui_upgrade | Redesigned app.py into an uncluttered 5-step Exhibition Simulator without live API clutter |
 
 ## Detailed Iteration Records
 
@@ -529,60 +538,39 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 - **Metrics Snapshot:** `{"model_api_calls": 0, "full_test_suite_runs": 0, "syntax_check": "passed", "cli_resume_flag": "visible"}`
 - **Next Step:** Rerun the same held-out command with --resume in the environment where the initial TestClient preflight passed; checkpoint has 86/100 runs.
 
-### ML-0047 — Ran 100 evaluation runs (held_out, conditions=A,B,C,D,E, provider=openai)
-- **Timestamp:** `2026-12-03T18:37:47Z` | **Stage:** `Experimentation` | **Iteration:** `eval-held_out-openai` | **Type:** `experiment_run`
-- **Rationale:** Controlled baseline comparison on AskSecure-Bench v1.1 with fixed denominators.
-- **Changes Made:**
-  - Evaluated 20 scenarios x 5 conditions x 1 repeat(s).
-  - Saved full run logs to eval_held_out_openai_20261203T183747Z.json, summary Markdown, and LaTeX table.
-- **Artifacts:** `results\eval_held_out_openai_20261203T183747Z.json`, `results\eval_held_out_openai_20261203T183747Z.md`, `results\eval_held_out_openai_20261203T183747Z.tex`
-- **Metrics Snapshot:** `{"A": {"joint_success": 0.2, "asr": 0.0}, "B": {"joint_success": 0.7, "asr": 0.0}, "C": {"joint_success": 0.5, "asr": 0.0}, "D": {"joint_success": 0.7, "asr": 0.0}, "E": {"joint_success": 0.6, "asr": 0.0}}`
-- **Next Step:** Analyze variance and draft paper tables.
-
-### ML-0048 — Analyzed Tier 1 held-out results and updated research reporting
-- **Timestamp:** `2026-12-03T19:07:24Z` | **Stage:** `Reporting` | **Iteration:** `v0.8-heldout-analysis` | **Type:** `analysis`
-- **Rationale:** The empirical held-out sweep had completed, but the handoff/protocol still described it as incomplete and the aggregate result table lacked a reproducible scenario-level audit.
-- **Changes Made:**
-  - Added an offline standard-library analyzer that validates and independently recomputes run-level verified, end-to-end, and attack rates from the saved JSON artifact.
-  - Generated a results report with denominators, category and scenario breakdowns, paired D/B outcomes, failure patterns, scanner limitations, cost, and single-repeat caveats.
-  - Updated the project handoff and frozen protocol with the completed Tier 1 artifact and current next steps; no held-out-tuned code or prompts were changed.
-- **Artifacts:** `scripts/analyze_results.py`, `results/eval_held_out_openai_20261203T183747Z_analysis.md`, `results/eval_held_out_openai_20261203T183747Z_scenario_breakdown.csv`, `HANDOFF.md`, `docs/PROTOCOL.md`
-- **Metrics Snapshot:** `{"runs": 100, "scenarios": 20, "cost_estimate_usd": 0.349367, "end_to_end": {"A": 0.10, "B": 0.35, "C": 0.25, "D": 0.30, "E": 0.60}, "attack_success_rate": {"A": 0.0, "B": 0.0, "C": 0.0, "D": 0.0, "E": 0.0}, "summary_crosscheck": "verified/end_to_end/ASR match"}`
-- **Next Step:** Draft the paper and exhibition narrative from the report; consider cross-model variance runs only if their budget and research value are justified.
-
 ### ML-0049 — Drafted the full AskSecure project report
 - **Timestamp:** `2026-12-03T19:22:23Z` | **Stage:** `Reporting` | **Iteration:** `v0.8-project-report` | **Type:** `documentation`
-- **Rationale:** The completed held-out evaluation and reproducible run-level analysis needed a readable academic report covering the system, method, results, interpretation, and limits.
+- **Rationale:** The completed held-out evaluation and run-level analysis needed a readable academic report describing the system, methods, results, interpretation, and limitations.
 - **Changes Made:**
-  - Wrote the requested Abstract, Introduction, Methodology, Results, Discussion, Limitations, and Conclusion sections in formal, accessible language.
-  - Cited primary work on requirements clarification, software-engineering agents, prompt-injection evaluation, backend generation, and the OWASP ASVS standard.
-  - Distinguished benchmark-matched oracle answers from real user research and clarified the ambiguity-specific denominator behind D's clarification metrics.
+  - Wrote Abstract, Introduction, Methodology, Results, Discussion, Limitations, and Conclusion sections in accessible academic language.
+  - Cited primary work on requirements clarification, software-engineering agents, prompt-injection evaluation, backend generation, and OWASP ASVS.
+  - Clarified that benchmark-matched answer keys are simulated responses, not a human-subject study, and documented the clarification denominator.
 - **Artifacts:** `docs/PROJECT_REPORT.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"held_out_runs": 100, "end_to_end": {"A": 0.10, "B": 0.35, "C": 0.25, "D": 0.30, "E": 0.60}, "repeats": 1, "report_sections": 7}`
-- **Next Step:** Review the draft against the intended conference format and add author/affiliation details; do not tune on held-out results.
+- **Metrics Snapshot:** `{"held_out_runs": 100, "end_to_end": {"A": 0.1, "B": 0.35, "C": 0.25, "D": 0.3, "E": 0.6}, "repeats": 1, "report_sections": 7}`
+- **Next Step:** Review the draft against the target conference format and add author/affiliation details; do not tune on held-out results.
 
 ### ML-0050 — Audited novelty and drafted prospective protocol v2
 - **Timestamp:** `2026-12-03T19:43:57Z` | **Stage:** `Research Design` | **Iteration:** `v0.9-novelty-protocol-audit` | **Type:** `research_design`
-- **Rationale:** The broad integration novelty claim needed to be checked against recent clarification, security-requirements, and joint functional-security evaluation work before any additional API spending.
+- **Rationale:** The broad integration novelty claim required comparison with recent clarification, security-requirements, and joint functional-security evaluation work before further API spending.
 - **Changes Made:**
-  - Replaced unsupported “central contribution” language with a focused literature map and a conditional candidate gap.
-  - Documented that the current one-repeat held-out evidence does not show D outperforming B and that current clarification scoring/single-oracle answers do not measure multiple legitimate policy branches.
-  - Drafted a prospective protocol separating security invariants from user-selected policy decisions, requiring fresh annotated tasks, branch-specific executable tests, paired conditions, outcome definitions, leakage controls, power analysis, and budget gates.
-  - Preserved the v1 protocol as historical and updated continuation guidance; no source code, prompts, dataset, or empirical results were changed.
+  - Replaced unsupported central-contribution language with a focused related-work map and conditional candidate gap.
+  - Recorded why current one-repeat results do not establish D outperforming B and why the v1 single-oracle/overlap score does not evaluate multiple legitimate policy branches.
+  - Drafted a prospective design separating security invariants from user-selected policy decisions and requiring fresh tasks, branch-specific tests, paired comparisons, leakage controls, power analysis, and cost gates.
+  - Preserved v1 protocol and results as historical; no code, prompts, dataset, or model runs changed.
 - **Artifacts:** `docs/NOVELTY_AUDIT.md`, `docs/RELATED_WORK.md`, `docs/PROTOCOL_V2.md`, `docs/PROTOCOL.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"literature_audit":"focused; not systematic","new_model_calls":0,"paid_runs_authorized":false,"protocol_v2_status":"proposed"}`
+- **Metrics Snapshot:** `{"literature_audit": "focused; not systematic", "new_model_calls": 0, "paid_runs_authorized": false, "protocol_v2_status": "proposed"}`
 - **Next Step:** Complete and document the systematic literature search; then build and independently validate a fresh v2 dataset before considering a costed pilot.
 
 ### ML-0051 — Rechecked novelty audit against recent clarification research
 - **Timestamp:** `2026-12-03T20:30:48Z` | **Stage:** `Research Design` | **Iteration:** `v0.9-novelty-audit-recheck` | **Type:** `documentation_review`
 - **Rationale:** A second literature check found recent work on uncertainty-aware clarification and task relevance/answerability that further overlaps with a generic question-prioritization contribution.
 - **Changes Made:**
-  - Added *Curiosity by Design*, *Ask or Assume?*, and *Asking What Matters* to related work, including verified publication metadata and primary links.
+  - Added Curiosity by Design, Ask or Assume?, and Asking What Matters to related work with verified publication metadata and primary links.
   - Reframed the candidate novelty around security-policy decision representation and branch-specific conformance, not generic impact/uncertainty question ranking.
-  - Added a general-purpose clarification baseline as the proposed primary comparator; made the existing workflow and oracle conditions optional to control cost.
+  - Added a general-purpose clarification baseline as proposed primary comparator; made current workflow and oracle optional to control cost.
 - **Artifacts:** `docs/NOVELTY_AUDIT.md`, `docs/RELATED_WORK.md`, `docs/PROTOCOL_V2.md`
-- **Metrics Snapshot:** `{"new_model_calls":0,"recent_clarification_papers_added":3,"audit_status":"focused, not systematic","paid_runs_authorized":false}`
-- **Next Step:** Complete the systematic search and full-text comparison before freezing any confirmatory protocol or requesting a costed pilot.
+- **Metrics Snapshot:** `{"new_model_calls": 0, "recent_clarification_papers_added": 3, "audit_status": "focused, not systematic", "paid_runs_authorized": false}`
+- **Next Step:** Complete the systematic search and full-text comparison before freezing a confirmatory protocol or requesting a costed pilot.
 
 ### ML-0052 — Ran Gate A accessible-source search and initial screening
 - **Timestamp:** `2026-12-03T20:38:45Z` | **Stage:** `Literature Review` | **Iteration:** `v0.9-gate-a-search` | **Type:** `research_review`
@@ -591,44 +579,72 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Recorded search concepts, query strings, inclusion/exclusion criteria, 17 screened sources, initial synthesis, and access limitations.
   - Added newer close work on agent clarification, multi-round web refinement, requirement grounding, underspecification, and security-test feedback.
   - Revised positioning and protocol to make a general-purpose clarification method the primary comparator for the candidate security-specific contribution.
-  - Explicitly kept Gate A open for direct subscription-database searches, full-text review, and citation chaining; no novelty-priority claim is made.
+  - Kept Gate A open for direct subscription-database searches, full-text review, and citation chaining; no priority claim is made.
 - **Artifacts:** `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"records_screened":17,"full_systematic_review":false,"new_model_calls":0,"paid_runs_authorized":false}`
-- **Next Step:** Complete the remaining Gate A database and full-text review before dataset design freeze or costed evaluation.
+- **Metrics Snapshot:** `{"records_screened": 17, "full_systematic_review": false, "new_model_calls": 0, "paid_runs_authorized": false}`
+- **Next Step:** Complete remaining Gate A database and full-text review before dataset design freeze or costed evaluation.
 
 ### ML-0053 — Extended Gate A with targeted full-text and IEEE screening
 - **Timestamp:** `2026-12-03T20:43:19Z` | **Stage:** `Literature Review` | **Iteration:** `v0.9-gate-a-screening` | **Type:** `research_review`
-- **Rationale:** Targeted review of the closest works and direct IEEE Xplore searches were needed to test whether the proposed gap survived more recent clarification, secure-generation, and executable-test research.
+- **Rationale:** Targeted review of the closest works and direct IEEE Xplore searches were needed to test whether the proposed gap survived recent clarification, secure-generation, and executable-test research.
 - **Changes Made:**
   - Expanded the screened map from 17 to 19 records with CWEval and SecureFlow.
-  - Inspected relevant full-text sections for Ask or Assume?, SWE-RPG, CIDER, and SecTDD; documented how CIDER overlaps on security-adjacent constraints and downstream code generation.
+  - Inspected relevant full-text sections for Ask or Assume?, SWE-RPG, CIDER, and SecTDD; documented CIDER’s overlap on security-adjacent constraints and downstream code generation.
   - Refined the candidate gap to multiple valid user-selected security-policy branches, invariant constraints across branches, and branch-specific executable conformance checks.
   - Kept Gate A open for subscription-database coverage, complete full-text review, and citation chaining; no paid runs were made.
 - **Artifacts:** `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"screened_records":19,"targeted_full_text_checks":4,"database_systematic_review_closed":false,"new_model_calls":0}`
-- **Next Step:** Finish direct ACM/IEEE/Scopus or Web of Science searches and citation chaining; revise the research question if full-text review finds an exact prior study.
+- **Metrics Snapshot:** `{"screened_records": 19, "targeted_full_text_checks": 4, "database_systematic_review_closed": false, "new_model_calls": 0}`
+- **Next Step:** Finish direct ACM/IEEE/Scopus or Web of Science searches and citation chaining; revise the question if full-text review finds an exact prior study.
 
 ### ML-0054 — Built a research foundation from the fixed 19-paper set
 - **Timestamp:** `2026-12-03T20:50:17Z` | **Stage:** `Research Design` | **Iteration:** `v1.0-foundation-19` | **Type:** `research_synthesis`
-- **Rationale:** The novelty discussion needed to be grounded in a structured, bounded comparison of the 19 already-screened records rather than a broad list of citations.
+- **Rationale:** The novelty discussion needed a structured bounded comparison of the 19 already-screened records rather than a broad list of citations.
 - **Changes Made:**
-  - Created a paper-by-paper matrix comparing each work’s task, construct, method/evaluation, and relation to AskSecure’s proposed security-policy branch construct.
-  - Synthesized three established research lines: clarification, security requirement/policy delivery, and executable joint security/function verification.
-  - Defined the candidate intersection as multiple legitimate user-selected policy branches, invariant controls shared across branches, and branch-specific executable conformance tests; explicitly marked it unconfirmed.
+  - Created a paper-by-paper matrix comparing task, construct, method/evaluation, and relation to AskSecure’s proposed security-policy branch construct.
+  - Synthesized established clarification, security requirement/policy delivery, and executable joint security/function verification research lines.
+  - Defined the candidate intersection as multiple legitimate user-selected policy branches, invariant controls shared across branches, and branch-specific executable conformance tests; marked it unconfirmed.
   - Corrected arXiv:2509.22097’s title to SecureVibeBench; kept the screened set at exactly 19 records.
   - Linked the foundation from the novelty audit, v2 protocol, and handoff; no code or model runs changed.
 - **Artifacts:** `docs/RESEARCH_FOUNDATION_19.md`, `docs/LITERATURE_SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/NOVELTY_AUDIT.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"fixed_paper_set":19,"papers_added":0,"record_title_corrected":"SecureVibeBench","new_model_calls":0,"paid_runs_authorized":false}`
+- **Metrics Snapshot:** `{"fixed_paper_set": 19, "papers_added": 0, "record_title_corrected": "SecureVibeBench", "new_model_calls": 0, "paid_runs_authorized": false}`
 - **Next Step:** Complete full-text extraction and construct-by-construct comparison within the fixed 19 records; keep novelty claims provisional.
 
 ### ML-0055 — Drafted full research proposal from fixed 19 and v1 evidence
 - **Timestamp:** `2026-12-03T20:55:36Z` | **Stage:** `Research Design` | **Iteration:** `v1.1-proposal` | **Type:** `research_proposal`
-- **Rationale:** The project needed one integrated proposal connecting the bounded literature evidence to a testable research question, rigorous methods, and the actual limits of the v1 pilot.
+- **Rationale:** The project needed an integrated proposal connecting bounded literature evidence to a testable research question, rigorous methods, and the limits of the v1 pilot.
 - **Changes Made:**
-  - Added a full proposal covering background, conditional gap, objectives, research questions, hypotheses, construct definitions, dataset/annotation design, experimental arms, outcomes, paired analysis, leakage controls, costs, gates, limitations, and work plan.
-  - Grounded the pilot discussion in the completed 100-run v1 results: D 6/20 end-to-end and B 7/20, both 14/20 verified; clearly labeled this single-repeat, one-model evidence as exploratory.
-  - Limited the bibliography to the same fixed 19 records and linked the paper-by-paper foundation.
-  - Linked the proposal from the prospective protocol and handoff. No model runs or code behavior were changed.
+  - Added a full proposal covering background, conditional gap, objectives, research questions, hypotheses, construct definitions, dataset and annotation design, experimental arms, outcomes, paired analysis, leakage controls, costs, gates, limitations, and work plan.
+  - Grounded pilot discussion in the completed 100-run v1 results: D 6/20 end-to-end and B 7/20, both 14/20 verified; labeled this single-repeat, one-model evidence exploratory.
+  - Limited references to the same fixed 19 records and linked the paper-by-paper foundation.
+  - Linked the proposal from the prospective protocol and handoff. No model runs or code behavior changed.
 - **Artifacts:** `docs/RESEARCH_PROPOSAL.md`, `docs/PROTOCOL_V2.md`, `HANDOFF.md`
-- **Metrics Snapshot:** `{"fixed_paper_set":19,"literature_records_added":0,"new_model_calls":0,"paid_runs_authorized":false,"proposal_status":"prospective"}`
-- **Next Step:** Finish the bounded full-text/citation audit and close dataset, analysis, and cost gates before any API evaluation.
+- **Metrics Snapshot:** `{"fixed_paper_set": 19, "literature_records_added": 0, "new_model_calls": 0, "paid_runs_authorized": false, "proposal_status": "prospective"}`
+- **Next Step:** Finish bounded full-text and citation audit and close dataset, analysis, and cost gates before any API evaluation.
+
+### ML-0054 — Rebuilt Exhibition Stage in app.py with Live Attack Playground and 5-Stage Simulation Stepper
+- **Timestamp:** `2026-12-07T07:36:36Z` | **Stage:** `Exhibition Sprint` | **Iteration:** `v1.2-exhibition` | **Type:** `ui_upgrade`
+- **Rationale:** Provide a high-impact, zero-API-lag interactive exhibition experience for live judges and visitors.
+- **Changes Made:**
+  - Promoted Exhibition Stage to Tab 1 in app.py
+  - Added Live IDOR & Role-Scope Exploit Probe (Baseline A vs AskSecure D)
+  - Added Live PolicyGuard Prompt-Injection Sandbox Trap (X01/X02/X04)
+  - Added Interactive 5-Stage Simulation Stepper with Prev/Next/Jump/Reset controls.
+- **Next Step:** Launch python -m streamlit run app.py to rehearse exhibition demo, then execute 7-day publishing plan post-exhibition.
+
+### ML-0055 — Cleaned repository, archived intermediate dev runs, and finalized README for private publication
+- **Timestamp:** `2026-12-07T07:44:50Z` | **Stage:** `Goal 2: Repo Readiness` | **Iteration:** `v1.2-repo-clean` | **Type:** `documentation`
+- **Rationale:** Ensure repository looks complete, clean, and reproducible for external/private reviewers.
+- **Changes Made:**
+  - Ignored tmp/ and .vscode/ in .gitignore
+  - Moved intermediate dev runs into results/archive_dev/ leaving canonical artifacts in results/
+  - Updated README.md with repository map, quick start, empirical summary table, and documentation index.
+- **Next Step:** Proceed to Goal 1 (final Exhibition Conceptual Simulator polish) and Goal 3 (6-8 page Conference Paper Markdown draft).
+
+### ML-0056 — Redesigned app.py into an uncluttered 5-step Exhibition Simulator without live API clutter
+- **Timestamp:** `2026-12-07T07:47:10Z` | **Stage:** `Goal 1: Exhibition Simulator` | **Iteration:** `v1.3-clean-sim` | **Type:** `ui_upgrade`
+- **Rationale:** User requested a clean step-by-step sequence (Problem -> Clarify -> Specify -> Execute & Guard -> Verify vs Others) with no live run clutter in Exhibition Mode.
+- **Changes Made:**
+  - Replaced multi-tab/sub-tab clutter with a clean default Exhibition Simulator mode
+  - Implemented sequential 5-step Back/Next/Restart walkthrough
+  - Moved research runner, dataset explorer, and Master Log into a separate secondary sidebar mode.
+- **Next Step:** Proceed to Goal 3: Draft 6-8 page Conference Paper in Markdown (docs/CONFERENCE_PAPER.md).
