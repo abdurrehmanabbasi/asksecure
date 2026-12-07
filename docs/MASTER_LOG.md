@@ -63,6 +63,7 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0057` | `2026-12-07T08:04:15Z` | Goal 3: IEEE Conference Paper | `v1.3-paper` | documentation | Drafted IEEE-style conference paper in docs/CONFERENCE_PAPER.md with Mermaid diagrams and tables |
 | `ML-0058` | `2026-12-07T08:33:04Z` | Goal 3: IEEE LaTeX Paper | `v1.4-ieee-pdf` | documentation | Compiled IEEEtran conference paper (docs/asksecure_ieee.tex -> docs/asksecure_ieee.pdf) with TikZ and PGFPlots |
 | `ML-0059` | `2026-12-07T09:53:26Z` | Goal 2/3 Polish: Docs Structure | `v1.4-docs-org` | documentation | Structured docs/ into docs/paper/ and docs/research/ subfolders |
+| `ML-0060` | `2026-12-07T19:52:16Z` | v1 Freeze & Lock | `v1.4-locked` | milestone | Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments |
 
 ## Detailed Iteration Records
 
@@ -678,3 +679,11 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Moved LITERATURE_SEARCH_LOG.md, NOVELTY_AUDIT.md, PROTOCOL*.md, RELATED_WORK.md, RESEARCH_FOUNDATION_19.md, and RESEARCH_PROPOSAL.md into docs/research/
   - Added LaTeX intermediate files to .gitignore and updated README.md links.
 - **Next Step:** Commit organized docs/ structure and rehearse exhibition.
+
+### ML-0060 — Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments
+- **Timestamp:** `2026-12-07T19:52:16Z` | **Stage:** `v1 Freeze & Lock` | **Iteration:** `v1.4-locked` | **Type:** `milestone`
+- **Rationale:** Preserve v1 exhibition and pilot artifacts untouched before starting v2 multi-branch experiments.
+- **Changes Made:**
+  - Locked app.py exhibition simulator, docs/paper/asksecure_ieee.pdf, and results/ v1 artifacts
+  - Prepared to start v2 multi-branch experiment setup.
+- **Next Step:** Design fresh v2 multi-branch dataset (AskSecure-Bench v2) and implement Conditions G and D2.
