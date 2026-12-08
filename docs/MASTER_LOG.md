@@ -64,6 +64,7 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0058` | `2026-12-07T08:33:04Z` | Goal 3: IEEE LaTeX Paper | `v1.4-ieee-pdf` | documentation | Compiled IEEEtran conference paper (docs/asksecure_ieee.tex -> docs/asksecure_ieee.pdf) with TikZ and PGFPlots |
 | `ML-0059` | `2026-12-07T09:53:26Z` | Goal 2/3 Polish: Docs Structure | `v1.4-docs-org` | documentation | Structured docs/ into docs/paper/ and docs/research/ subfolders |
 | `ML-0060` | `2026-12-07T19:52:16Z` | v1 Freeze & Lock | `v1.4-locked` | milestone | Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments |
+| `ML-0061` | `2026-12-08T20:11:34Z` | v2 Goal 1: Dataset & Discrimination Gate | `v2.0-bench` | dataset_update | Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate |
 
 ## Detailed Iteration Records
 
@@ -687,3 +688,12 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Locked app.py exhibition simulator, docs/paper/asksecure_ieee.pdf, and results/ v1 artifacts
   - Prepared to start v2 multi-branch experiment setup.
 - **Next Step:** Design fresh v2 multi-branch dataset (AskSecure-Bench v2) and implement Conditions G and D2.
+
+### ML-0061 — Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate
+- **Timestamp:** `2026-12-08T20:11:34Z` | **Stage:** `v2 Goal 1: Dataset & Discrimination Gate` | **Iteration:** `v2.0-bench` | **Type:** `dataset_update`
+- **Rationale:** Establish multi-branch policy evaluation where tests pass on the selected branch and fail on the opposite branch while preserving security invariants.
+- **Changes Made:**
+  - Created src/asksecure/v2/schemas_v2.py, branch_tests.py, and reference_apps.py
+  - Generated data/asksecure_bench_v2.json (6 dev / 18 held_out across 4 archetypes + 4 clear tasks)
+  - Verified scripts/validate_v2_dataset.py and tests/test_v2_discrimination.py (all 4 archetypes x 2 branches passed).
+- **Next Step:** Goal 2: Implement Conditions B, G (general clarification), and D2 (policy-decision-aware AskSecure) in src/asksecure/v2/workflow_v2.py.
