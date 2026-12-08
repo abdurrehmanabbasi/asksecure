@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-08T20:24:33Z", "action_type": "file_write", "target": "DECISION_LEDGER.json", "allowed": true, "reason": "Allowed", "caller_role": "planner_d2", "metadata": {"bytes": 329}}
+{"timestamp": "2026-12-08T20:24:33Z", "action_type": "file_write", "target": "app\\__init__.py", "allowed": true, "reason": "Allowed", "caller_role": "developer", "metadata": {"bytes": 0}}
+{"timestamp": "2026-12-08T20:24:33Z", "action_type": "file_write", "target": "app\\main.py", "allowed": true, "reason": "Allowed", "caller_role": "developer", "metadata": {"bytes": 12020}}

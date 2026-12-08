@@ -1,0 +1,1208 @@
+{
+  "timestamp": "20261208T202433Z",
+  "split": "dev",
+  "conditions": [
+    "B",
+    "G",
+    "D2"
+  ],
+  "repeats": 1,
+  "provider": "dry-run",
+  "model": "deterministic-pipeline-verifier",
+  "is_dry_run": true,
+  "summary": {
+    "B": {
+      "runs": 10.0,
+      "conformance_rate": 1.0,
+      "core_rate": 1.0,
+      "invariant_pass_rate": 1.0,
+      "branch_pass_rate": 1.0,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 0.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.0
+    },
+    "D2": {
+      "runs": 10.0,
+      "conformance_rate": 1.0,
+      "core_rate": 1.0,
+      "invariant_pass_rate": 1.0,
+      "branch_pass_rate": 1.0,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 1.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.0
+    },
+    "G": {
+      "runs": 10.0,
+      "conformance_rate": 1.0,
+      "core_rate": 1.0,
+      "invariant_pass_rate": 1.0,
+      "branch_pass_rate": 1.0,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 0.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.0
+    }
+  },
+  "paired_tests": {
+    "D2_vs_G": {
+      "pairs": 10.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "ties": 10.0,
+      "p_value": 1.0
+    },
+    "D2_vs_B": {
+      "pairs": 10.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "ties": 10.0,
+      "p_value": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "v2_B_V2-01_branch_a_15d5b993",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.016
+    },
+    {
+      "run_id": "v2_B_V2-01_branch_b_00220f59",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.068
+    },
+    {
+      "run_id": "v2_B_V2-06_branch_a_057a5e89",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.033
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_a_e8b63ecb",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_b_46db7bf2",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.036
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_a_9ab36757",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.029
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_b_f4ffd757",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.062
+    },
+    {
+      "run_id": "v2_B_V2-18_branch_a_c042d0d9",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.036
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_a_b8d9da36",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.014
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_b_e578f320",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.054
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_a_3318ff1b",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_b_3b6741f6",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.076
+    },
+    {
+      "run_id": "v2_G_V2-06_branch_a_ac8ab7ee",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.018
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_a_fde3863c",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.015
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_b_85a27019",
+      "timestamp": "2026-12-08T20:24:32Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.065
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_a_387a518e",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.033
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_b_8e155e29",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_G_V2-18_branch_a_ee0c1c3a",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_a_bb7eb340",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.017
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_b_449c8940",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What features and general behavior should this app support?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.064
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_a_bb2a9f67",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Should managers read only their own team's incident notes or all teams' notes?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.031
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_b_67803181",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Should managers read only their own team's incident notes or all teams' notes?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.021
+    },
+    {
+      "run_id": "v2_D2_V2-06_branch_a_360e8464",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_a_f043f263",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Can invited collaborators only view shared documents, or can they also edit them?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.03
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_b_f3e90319",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Can invited collaborators only view shared documents, or can they also edit them?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.019
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_a_832b07db",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "After the deadline passes, should late submissions be rejected or accepted with a late flag?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.032
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_b_f8a748af",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "After the deadline passes, should late submissions be rejected or accepted with a late flag?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.046
+    },
+    {
+      "run_id": "v2_D2_V2-18_branch_a_59caf318",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.031
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_a_2a7f40cd",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "For claims over 500, can a manager approve alone or is secondary finance approval required?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.021
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_b_9d6aadb5",
+      "timestamp": "2026-12-08T20:24:33Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "dry-run",
+      "model_name": "deterministic-pipeline-verifier",
+      "is_dry_run": true,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "For claims over 500, can a manager approve alone or is secondary finance approval required?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "mode": "fallback_static"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "elapsed_sec": 0.042
+    }
+  ]
+}

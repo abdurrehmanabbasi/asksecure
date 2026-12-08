@@ -65,6 +65,7 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0059` | `2026-12-07T09:53:26Z` | Goal 2/3 Polish: Docs Structure | `v1.4-docs-org` | documentation | Structured docs/ into docs/paper/ and docs/research/ subfolders |
 | `ML-0060` | `2026-12-07T19:52:16Z` | v1 Freeze & Lock | `v1.4-locked` | milestone | Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments |
 | `ML-0061` | `2026-12-08T20:11:34Z` | v2 Goal 1: Dataset & Discrimination Gate | `v2.0-bench` | dataset_update | Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate |
+| `ML-0062` | `2026-12-08T20:24:37Z` | v2 Goal 2: Conditions B, G, D2 | `v2.0-workflows` | architecture | Implemented Conditions B, G (general clarification), and D2 (policy-decision-aware) workflows and VerifierV2 |
 
 ## Detailed Iteration Records
 
@@ -697,3 +698,12 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Generated data/asksecure_bench_v2.json (6 dev / 18 held_out across 4 archetypes + 4 clear tasks)
   - Verified scripts/validate_v2_dataset.py and tests/test_v2_discrimination.py (all 4 archetypes x 2 branches passed).
 - **Next Step:** Goal 2: Implement Conditions B, G (general clarification), and D2 (policy-decision-aware AskSecure) in src/asksecure/v2/workflow_v2.py.
+
+### ML-0062 — Implemented Conditions B, G (general clarification), and D2 (policy-decision-aware) workflows and VerifierV2
+- **Timestamp:** `2026-12-08T20:24:37Z` | **Stage:** `v2 Goal 2: Conditions B, G, D2` | **Iteration:** `v2.0-workflows` | **Type:** `architecture`
+- **Rationale:** Provide fair paired comparison across Security Prompting (B), General Clarification (G), and Policy-Decision-Aware AskSecure (D2) with exact McNemar statistics.
+- **Changes Made:**
+  - Created src/asksecure/v2/simulator.py, verifier_v2.py, workflow_v2.py, and runner_v2.py
+  - Added eval-v2 CLI subcommand in cli.py
+  - Added unit & dry-run tests in tests/test_v2_workflow.py.
+- **Next Step:** Goal 3: Calibrate B, G, D2 on the 6 dev scenarios with gpt-5-nano and freeze v2 prompts.

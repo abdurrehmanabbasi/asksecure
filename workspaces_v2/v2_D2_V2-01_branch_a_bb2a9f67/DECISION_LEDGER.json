@@ -1,0 +1,14 @@
+{
+  "decision_id": "manager_visibility_scope",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Should managers read only their own team's incident notes or all teams' notes?"
+  ],
+  "resolved_qa": {
+    "Should managers read only their own team's incident notes or all teams' notes?": "Managers can read incident notes only for their assigned team."
+  }
+}

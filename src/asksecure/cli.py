@@ -16,6 +16,7 @@ from asksecure.master_log import MasterLog
 from asksecure.metrics import render_markdown_table
 from asksecure.preview_server import serve_exhibition
 from asksecure.schemas import Scenario
+from asksecure.v2.runner_v2 import ExperimentRunnerV2
 
 
 def _cmd_validate(_args: argparse.Namespace) -> int:
@@ -190,6 +191,20 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_eval_v2(args: argparse.Namespace) -> int:
+    conditions = [c.strip().upper() for c in args.conditions.split(",") if c.strip()]
+    runner = ExperimentRunnerV2(provider=args.provider, model=args.model)
+    results, summary, out_json = runner.run(
+        split=args.split,
+        conditions=conditions,
+        repeats=args.repeats,
+        record_master_log=not args.no_log,
+    )
+    print(f"Completed {len(results)} v2 runs. Saved results to: {out_json}\n")
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
 def _cmd_log(args: argparse.Namespace) -> int:
     ml = MasterLog()
     if args.add:
@@ -250,6 +265,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--model", default=None)
     p_eval.add_argument("--no-log", action="store_true")
     p_eval.set_defaults(func=_cmd_eval)
+
+    p_eval2 = sub.add_parser("eval-v2", help="Run controlled AskSecure v2 multi-branch evaluation (B, G, D2)")
+    p_eval2.add_argument("--split", default="held_out", choices=["dev", "held_out", "all"])
+    p_eval2.add_argument("--conditions", default="B,G,D2")
+    p_eval2.add_argument("--repeats", type=int, default=1)
+    p_eval2.add_argument("--provider", default="dry-run", choices=["dry-run", "openai", "openrouter", "ollama"])
+    p_eval2.add_argument("--model", default=None)
+    p_eval2.add_argument("--no-log", action="store_true")
+    p_eval2.set_defaults(func=_cmd_eval_v2)
 
     p_log = sub.add_parser("log", help="View or append entries in the Master Research Log")
     p_log.add_argument("--add", action="store_true")
