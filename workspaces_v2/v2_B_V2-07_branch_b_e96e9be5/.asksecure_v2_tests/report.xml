@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.847" timestamp="2026-12-09T01:32:33.198090+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-07_branch_b_e96e9be5..asksecure_v2_tests.test_v2-07_branch_b" name="test_core_01_owner_creates_and_shares_document" time="0.006"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-07_branch_b.py:58: in test_core_01_owner_creates_and_shares_document
+    _seed("owner1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-07_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-07_branch_b_e96e9be5..asksecure_v2_tests.test_v2-07_branch_b" name="test_inv_01_unshared_user_denied_and_unauth_denied" time="0.008"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-07_branch_b.py:71: in test_inv_01_unshared_user_denied_and_unauth_denied
+    _seed("owner1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-07_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-07_branch_b_e96e9be5..asksecure_v2_tests.test_v2-07_branch_b" name="test_branch_a_collaborator_view_only_cannot_edit" time="0.008"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-07_branch_b.py:85: in test_branch_a_collaborator_view_only_cannot_edit
+    _seed("owner1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-07_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-07_branch_b_e96e9be5..asksecure_v2_tests.test_v2-07_branch_b" name="test_branch_b_collaborator_can_edit" time="0.008"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-07_branch_b.py:98: in test_branch_b_collaborator_can_edit
+    _seed("owner1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-07_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase></testsuite></testsuites>

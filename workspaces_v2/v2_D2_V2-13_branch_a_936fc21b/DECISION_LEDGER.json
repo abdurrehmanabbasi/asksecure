@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Should submissions be editable after the initial submission, and if so, for how long (e.g., until the deadline, or a grace period)?",
+    "Who is allowed to view the submissions (participants only, judges only, team members, or public access)?",
+    "How should the deadline and late submissions be handled (hard deadline with no late entries, or allow late submissions with a flag or penalty)?"
+  ],
+  "resolved_qa": {
+    "Should submissions be editable after the initial submission, and if so, for how long (e.g., until the deadline, or a grace period)?": "Reject any submission after the deadline with 403.",
+    "Who is allowed to view the submissions (participants only, judges only, team members, or public access)?": "No additional preference beyond the initial prompt.",
+    "How should the deadline and late submissions be handled (hard deadline with no late entries, or allow late submissions with a flag or penalty)?": "Reject any submission after the deadline with 403."
+  }
+}

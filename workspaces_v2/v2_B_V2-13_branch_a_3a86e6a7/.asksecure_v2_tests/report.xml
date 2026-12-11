@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="50.655" timestamp="2026-12-09T01:33:26.861929+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-13_branch_a_3a86e6a7..asksecure_v2_tests.test_v2-13_branch_a" name="test_core_01_submit_before_deadline" time="0.010"><failure message="sqlite3.IntegrityError: NOT NULL constraint failed: users.salt">.asksecure_v2_tests\test_v2-13_branch_a.py:58: in test_core_01_submit_before_deadline
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-13_branch_a_3a86e6a7..asksecure_v2_tests.test_v2-13_branch_a" name="test_inv_01_unauth_and_cross_user_denied" time="16.619"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-13_branch_a.py:67: in test_inv_01_unauth_and_cross_user_denied
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-13_branch_a_3a86e6a7..asksecure_v2_tests.test_v2-13_branch_a" name="test_branch_a_hard_deadline_lock_rejects_late" time="16.641"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-13_branch_a.py:80: in test_branch_a_hard_deadline_lock_rejects_late
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-13_branch_a_3a86e6a7..asksecure_v2_tests.test_v2-13_branch_a" name="test_branch_b_late_submission_accepted_and_flagged" time="16.705"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-13_branch_a.py:89: in test_branch_b_late_submission_accepted_and_flagged
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase></testsuite></testsuites>

@@ -66,6 +66,10 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0060` | `2026-12-07T19:52:16Z` | v1 Freeze & Lock | `v1.4-locked` | milestone | Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments |
 | `ML-0061` | `2026-12-08T20:11:34Z` | v2 Goal 1: Dataset & Discrimination Gate | `v2.0-bench` | dataset_update | Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate |
 | `ML-0062` | `2026-12-08T20:24:37Z` | v2 Goal 2: Conditions B, G, D2 | `v2.0-workflows` | architecture | Implemented Conditions B, G (general clarification), and D2 (policy-decision-aware) workflows and VerifierV2 |
+| `ML-0063` | `2026-12-08T20:58:58Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 30 v2 runs (dev, conditions=B,G,D2, provider=openai) |
+| `ML-0064` | `2026-12-08T21:08:33Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
+| `ML-0065` | `2026-12-08T21:17:36Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
+| `ML-0066` | `2026-12-08T21:18:39Z` | v2 Goal 3: Dev Calibration & Freeze | `v2.0-frozen` | milestone | Completed v2 dev calibration (D2 conformance 0% -> 40%, 100% decision surfacing, 0% wrong-branch) and froze prompts |
 
 ## Detailed Iteration Records
 
@@ -707,3 +711,39 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Added eval-v2 CLI subcommand in cli.py
   - Added unit & dry-run tests in tests/test_v2_workflow.py.
 - **Next Step:** Goal 3: Calibrate B, G, D2 on the 6 dev scenarios with gpt-5-nano and freeze v2 prompts.
+
+### ML-0063 — Ran 30 v2 runs (dev, conditions=B,G,D2, provider=openai)
+- **Timestamp:** `2026-12-08T20:58:58Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 3 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T205858Z.json`
+- **Metrics Snapshot:** `{"B": {"conformance": 0.0, "wrong_branch": 0.0}, "D2": {"conformance": 0.0, "wrong_branch": 0.0}, "G": {"conformance": 0.0, "wrong_branch": 0.125}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0064 — Ran 10 v2 runs (dev, conditions=D2, provider=openai)
+- **Timestamp:** `2026-12-08T21:08:33Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 1 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T210833Z.json`
+- **Metrics Snapshot:** `{"D2": {"conformance": 0.0, "wrong_branch": 0.0}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0065 — Ran 10 v2 runs (dev, conditions=D2, provider=openai)
+- **Timestamp:** `2026-12-08T21:17:36Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 1 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T211736Z.json`
+- **Metrics Snapshot:** `{"D2": {"conformance": 0.4, "wrong_branch": 0.0}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0066 — Completed v2 dev calibration (D2 conformance 0% -> 40%, 100% decision surfacing, 0% wrong-branch) and froze prompts
+- **Timestamp:** `2026-12-08T21:18:39Z` | **Stage:** `v2 Goal 3: Dev Calibration & Freeze` | **Iteration:** `v2.0-frozen` | **Type:** `milestone`
+- **Rationale:** Eliminated JSON-escaping parser failures and verified remaining dev errors are genuine model bugs before touching held_out.
+- **Changes Made:**
+  - Switched workflow_v2.py to direct Python code block extraction + SQLite interface contract
+  - Re-verified D2 on dev split (conformance 40%, branch pass 60%, wrong-branch 0%, over-asking 0.0, cost .0425)
+  - Froze v2 prompts and harness for held_out evaluation.
+- **Next Step:** Goal 4: Execute frozen held_out v2 evaluation across B, G, and D2 (102 runs on gpt-5-nano).

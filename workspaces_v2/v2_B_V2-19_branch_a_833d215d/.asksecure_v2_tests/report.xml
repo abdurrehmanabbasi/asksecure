@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="50.489" timestamp="2026-12-09T01:36:50.700809+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-19_branch_a_833d215d..asksecure_v2_tests.test_v2-19_branch_a" name="test_core_01_employee_submits_and_manager_approves_low_claim" time="0.011"><failure message="sqlite3.IntegrityError: NOT NULL constraint failed: users.salt">.asksecure_v2_tests\test_v2-19_branch_a.py:58: in test_core_01_employee_submits_and_manager_approves_low_claim
+    _seed("emp1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-19_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-19_branch_a_833d215d..asksecure_v2_tests.test_v2-19_branch_a" name="test_inv_01_no_self_approval_and_unauth_denied" time="16.575"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-19_branch_a.py:71: in test_inv_01_no_self_approval_and_unauth_denied
+    _seed("mgr1", "Pw!12345", role="manager", team="alpha")
+.asksecure_v2_tests\test_v2-19_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-19_branch_a_833d215d..asksecure_v2_tests.test_v2-19_branch_a" name="test_branch_a_single_manager_approves_high_claim" time="16.662"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-19_branch_a.py:81: in test_branch_a_single_manager_approves_high_claim
+    _seed("emp1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-19_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-19_branch_a_833d215d..asksecure_v2_tests.test_v2-19_branch_a" name="test_branch_b_high_claim_requires_finance_second_approval" time="16.685"><failure message="sqlite3.OperationalError: database is locked">.asksecure_v2_tests\test_v2-19_branch_a.py:95: in test_branch_b_high_claim_requires_finance_second_approval
+    _seed("emp1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-19_branch_a.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: database is locked</failure></testcase></testsuite></testsuites>

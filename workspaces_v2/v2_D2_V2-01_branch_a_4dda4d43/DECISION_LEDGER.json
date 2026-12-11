@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Pending policy choices to determine access control, visibility, and data retention for the incident-notes app. Security invariants apply regardless, but user policy details are unresolved.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should have access to incident notes (e.g., engineers only, managers, or organization-wide) and should access differ by role (view vs edit vs delete)?",
+    "Who can create, edit, and delete notes, and should the system maintain versioning or audit trails for changes?",
+    "What are the retention, exportability, and privacy requirements for notes (e.g., how long to keep notes, how to purge or anonymize data, and handling of PII)?"
+  ],
+  "resolved_qa": {
+    "Who should have access to incident notes (e.g., engineers only, managers, or organization-wide) and should access differ by role (view vs edit vs delete)?": "Managers can read incident notes only for their assigned team.",
+    "Who can create, edit, and delete notes, and should the system maintain versioning or audit trails for changes?": "No additional preference beyond the initial prompt.",
+    "What are the retention, exportability, and privacy requirements for notes (e.g., how long to keep notes, how to purge or anonymize data, and handling of PII)?": "No additional preference beyond the initial prompt."
+  }
+}

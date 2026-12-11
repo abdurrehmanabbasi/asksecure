@@ -1,8 +1,8 @@
 # AskSecure: Clarification-Driven, Security-First, and Policy-Constrained Agentic Web Development
 
-**Abdur Rehman**  
-*Department of Computer Science / Agentic Artificial Intelligence*  
-*Instructor: Prof. Dr. Ghulam Mujtaba Sheikh*  
+**Abdur Rehman** and **Ghulam Mujtaba Shaikh\***  
+*Department of Computer Science, Sukkur IBA University, Sukkur, Pakistan*  
+`research.abdur.rehman@gmail.com`, `*Corresponding author: mujtaba@iba-suk.edu.pk`  
 *(Convert to `IEEEtran` two-column `.tex` for submission)*
 
 ---

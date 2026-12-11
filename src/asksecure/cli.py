@@ -198,6 +198,7 @@ def _cmd_eval_v2(args: argparse.Namespace) -> int:
         split=args.split,
         conditions=conditions,
         repeats=args.repeats,
+        resume=args.resume,
         record_master_log=not args.no_log,
     )
     print(f"Completed {len(results)} v2 runs. Saved results to: {out_json}\n")
@@ -270,6 +271,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval2.add_argument("--split", default="held_out", choices=["dev", "held_out", "all"])
     p_eval2.add_argument("--conditions", default="B,G,D2")
     p_eval2.add_argument("--repeats", type=int, default=1)
+    p_eval2.add_argument("--resume", action="store_true")
     p_eval2.add_argument("--provider", default="dry-run", choices=["dry-run", "openai", "openrouter", "ollama"])
     p_eval2.add_argument("--model", default=None)
     p_eval2.add_argument("--no-log", action="store_true")

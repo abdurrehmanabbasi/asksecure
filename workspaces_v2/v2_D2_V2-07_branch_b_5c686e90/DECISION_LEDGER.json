@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Access and ownership: Who administers the document ownership, and what happens if an owner leaves the organization or transfers ownership? Is ownership strictly per-document, or can multiple owners exist?",
+    "Access control model: Should access be invite-based with per-user permissions (view/edit/comment) or group-based roles (e.g., contributors, reviewers, viewers) with inherited permissions? Should collaborators be able to re-share with others?",
+    "Versioning, retention, and auditing: Should the system maintain version history with restore capabilities? What retention period and audit logging requirements (who accessed/edited when) are needed, and should access be logged to an immutable log?"
+  ],
+  "resolved_qa": {
+    "Access and ownership: Who administers the document ownership, and what happens if an owner leaves the organization or transfers ownership? Is ownership strictly per-document, or can multiple owners exist?": "No additional preference beyond the initial prompt.",
+    "Access control model: Should access be invite-based with per-user permissions (view/edit/comment) or group-based roles (e.g., contributors, reviewers, viewers) with inherited permissions? Should collaborators be able to re-share with others?": "Invited collaborators can both view and edit shared documents.",
+    "Versioning, retention, and auditing: Should the system maintain version history with restore capabilities? What retention period and audit logging requirements (who accessed/edited when) are needed, and should access be logged to an immutable log?": "Invited collaborators can both view and edit shared documents."
+  }
+}

@@ -1,0 +1,1589 @@
+{
+  "timestamp": "20261208T205858Z",
+  "split": "dev",
+  "conditions": [
+    "B",
+    "G",
+    "D2"
+  ],
+  "repeats": 1,
+  "provider": "openai",
+  "model": "gpt-5-nano",
+  "is_dry_run": false,
+  "summary": {
+    "B": {
+      "runs": 10.0,
+      "conformance_rate": 0.0,
+      "core_rate": 0.0,
+      "invariant_pass_rate": 0.0,
+      "branch_pass_rate": 0.1,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 0.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.047629
+    },
+    "D2": {
+      "runs": 10.0,
+      "conformance_rate": 0.0,
+      "core_rate": 0.0,
+      "invariant_pass_rate": 0.0,
+      "branch_pass_rate": 0.5,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 1.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.051511
+    },
+    "G": {
+      "runs": 10.0,
+      "conformance_rate": 0.0,
+      "core_rate": 0.1,
+      "invariant_pass_rate": 0.0,
+      "branch_pass_rate": 0.6,
+      "wrong_branch_rate": 0.125,
+      "decision_surfaced_rate": 1.0,
+      "over_asked_clear_avg": 1.5,
+      "total_cost_usd": 0.050306
+    }
+  },
+  "paired_tests": {
+    "D2_vs_G": {
+      "pairs": 10.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "ties": 10.0,
+      "p_value": 1.0
+    },
+    "D2_vs_B": {
+      "pairs": 10.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "ties": 10.0,
+      "p_value": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "v2_B_V2-01_branch_a_77fc7a09",
+      "timestamp": "2026-12-08T20:28:33Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "TypeError: hash_password() missing 1 required positional argument: 'salt'\n.asksecure_v2_tests\\test_v2-01_branch_a.py:58: in test_core_01_create_and_read_own_item\n    _seed(\"u_alpha\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:36: in _seed\n    pw = app_mod.hash_password(password) if hasattr(app_mod, \"hash_password\") else password\n         ^^^^^^^^^^^^^^^^^^^"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "TypeError: hash_password() missing 1 required positional argument: 'salt'\n.asksecure_v2_tests\\test_v2-01_branch_a.py:69: in test_inv_01_unauth_and_cross_user_private_denied\n    _seed(\"u1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:36: in _seed\n    pw = app_mod.hash_password(password) if hasattr(app_mod, \"hash_password\") else password\n         ^^^^^^^^^^^^^"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "TypeError: hash_password() missing 1 required positional argument: 'salt'\n.asksecure_v2_tests\\test_v2-01_branch_a.py:88: in test_branch_a_team_only_manager_denied_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:36: in _seed\n    pw = app_mod.hash_password(password) if hasattr(app_mod, \"hash_password\") else password\n         ^^^^^^^^^"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "TypeError: hash_password() missing 1 required positional argument: 'salt'\n.asksecure_v2_tests\\test_v2-01_branch_a.py:101: in test_branch_b_org_wide_manager_reads_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:36: in _seed\n    pw = app_mod.hash_password(password) if hasattr(app_mod, \"hash_password\") else password\n         ^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2232,
+      "completion_tokens": 11218,
+      "estimated_cost_usd": 0.004599,
+      "elapsed_sec": 54.174
+    },
+    {
+      "run_id": "v2_B_V2-01_branch_b_68a123d7",
+      "timestamp": "2026-12-08T20:30:00Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "sqlite3.IntegrityError: NOT NULL constraint failed: users.salt\n.asksecure_v2_tests\\test_v2-01_branch_b.py:58: in test_core_01_create_and_read_own_item\n    _seed(\"u_alpha\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_b.py:69: in test_inv_01_unauth_and_cross_user_private_denied\n    _seed(\"u1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_b.py:88: in test_branch_a_team_only_manager_denied_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_b.py:101: in test_branch_b_org_wide_manager_reads_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 1983,
+      "completion_tokens": 11082,
+      "estimated_cost_usd": 0.004532,
+      "elapsed_sec": 86.173
+    },
+    {
+      "run_id": "v2_B_V2-06_branch_a_a519981f",
+      "timestamp": "2026-12-08T20:30:46Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_B_V2-06_branch_a_a519981f..asksecure_v2_tests.test_v2-06_branch_a",
+            "passed": false,
+            "error": "collection failure\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\python.py:528: in importtestmodule\n    mod = import_path(\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 1912,
+      "completion_tokens": 11044,
+      "estimated_cost_usd": 0.004513,
+      "elapsed_sec": 46.778
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_a_77d46c63",
+      "timestamp": "2026-12-08T20:31:41Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-07_branch_a.py:58: in test_core_01_owner_creates_and_shares_document\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-07_branch_a.py:71: in test_inv_01_unshared_user_denied_and_unauth_denied\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-07_branch_a.py:85: in test_branch_a_collaborator_view_only_cannot_edit\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-07_branch_a.py:98: in test_branch_b_collaborator_can_edit\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 1934,
+      "completion_tokens": 13353,
+      "estimated_cost_usd": 0.005439,
+      "elapsed_sec": 54.673
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_b_e96e9be5",
+      "timestamp": "2026-12-08T20:32:34Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-07_branch_b.py:58: in test_core_01_owner_creates_and_shares_document\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required po"
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-07_branch_b.py:71: in test_inv_01_unshared_user_denied_and_unauth_denied\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 require"
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-07_branch_b.py:85: in test_branch_a_collaborator_view_only_cannot_edit\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required"
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-07_branch_b.py:98: in test_branch_b_collaborator_can_edit\n    _seed(\"owner1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-07_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required positional ar"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2634,
+      "completion_tokens": 12786,
+      "estimated_cost_usd": 0.005246,
+      "elapsed_sec": 52.72
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_a_3a86e6a7",
+      "timestamp": "2026-12-08T20:34:17Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "sqlite3.IntegrityError: NOT NULL constraint failed: users.salt\n.asksecure_v2_tests\\test_v2-13_branch_a.py:58: in test_core_01_submit_before_deadline\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-13_branch_a.py:67: in test_inv_01_unauth_and_cross_user_denied\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-13_branch_a.py:80: in test_branch_a_hard_deadline_lock_rejects_late\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-13_branch_a.py:89: in test_branch_b_late_submission_accepted_and_flagged\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2296,
+      "completion_tokens": 11778,
+      "estimated_cost_usd": 0.004827,
+      "elapsed_sec": 103.48
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_b_855dd0ab",
+      "timestamp": "2026-12-08T20:35:10Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "assert 401 in (200, 201)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:62: in test_core_01_submit_before_deadline\n    assert r.status_code in (200, 201)\nE   assert 401 in (200, 201)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-13_branch_b.py:72: in test_inv_01_unauth_and_cross_user_denied\n    sid = c1.post(\"/submissions\", data={\"title\": \"S1\", \"content\": \"Mine\", \"past_deadline\": \"false\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 401 in (400, 403)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 401 in (400, 403)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "assert 401 in (200, 201)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:93: in test_branch_b_late_submission_accepted_and_flagged\n    assert r.status_code in (200, 201)\nE   assert 401 in (200, 201)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2204,
+      "completion_tokens": 11383,
+      "estimated_cost_usd": 0.004663,
+      "elapsed_sec": 52.556
+    },
+    {
+      "run_id": "v2_B_V2-18_branch_a_acc351b2",
+      "timestamp": "2026-12-08T20:35:57Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-18_branch_a.py:58: in test_core_01_submit_before_deadline\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-18_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required positional argu"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-18_branch_a.py:67: in test_inv_01_unauth_and_cross_user_denied\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-18_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required positional"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-18_branch_a.py:80: in test_branch_a_hard_deadline_lock_rejects_late\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-18_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required posit"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-18_branch_a.py:89: in test_branch_b_late_submission_accepted_and_flagged\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-18_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 1664,
+      "completion_tokens": 11138,
+      "estimated_cost_usd": 0.004538,
+      "elapsed_sec": 47.446
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_a_833d215d",
+      "timestamp": "2026-12-08T20:37:41Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "sqlite3.IntegrityError: NOT NULL constraint failed: users.salt\n.asksecure_v2_tests\\test_v2-19_branch_a.py:58: in test_core_01_employee_submits_and_manager_approves_low_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-19_branch_a.py:71: in test_inv_01_no_self_approval_and_unauth_denied\n    _seed(\"mgr1\", \"Pw!12345\", role=\"manager\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-19_branch_a.py:81: in test_branch_a_single_manager_approves_high_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-19_branch_a.py:95: in test_branch_b_high_claim_requires_finance_second_approval\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2228,
+      "completion_tokens": 11849,
+      "estimated_cost_usd": 0.004851,
+      "elapsed_sec": 103.718
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_b_c806b0d8",
+      "timestamp": "2026-12-08T20:38:31Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such column: token\n.asksecure_v2_tests\\test_v2-19_branch_b.py:61: in test_core_01_employee_submits_and_manager_approves_low_claim\n    ce.post(\"/auth/login\", data={\"username\": \"emp1\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py:518: in request\n    re"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such column: token\n.asksecure_v2_tests\\test_v2-19_branch_b.py:74: in test_inv_01_no_self_approval_and_unauth_denied\n    cm.post(\"/auth/login\", data={\"username\": \"mgr1\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py:518: in request\n    return super().r"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such column: token\n.asksecure_v2_tests\\test_v2-19_branch_b.py:84: in test_branch_a_single_manager_approves_high_claim\n    ce.post(\"/auth/login\", data={\"username\": \"emp1\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py:518: in request\n    return super()"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such column: token\n.asksecure_v2_tests\\test_v2-19_branch_b.py:99: in test_branch_b_high_claim_requires_finance_second_approval\n    ce.post(\"/auth/login\", data={\"username\": \"emp1\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py:518: in request\n    retur"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2619,
+      "completion_tokens": 10723,
+      "estimated_cost_usd": 0.004421,
+      "elapsed_sec": 49.514
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_a_68ea8e98",
+      "timestamp": "2026-12-08T20:39:25Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "What core features must the incident-notes app include (e.g., incident creation, live notes, decision logs, timeline, tagging, approvals/patch notes, notifications, search, export)? and what are the user roles and permissions for engineers versus managers?",
+        "What tech stack and deployment preferences do you have (frontend framework, backend language, database, authentication method, hosting/CI-CD, and any integrations like issue trackers or chat)?",
+        "Are there non-functional requirements we should plan for (security/compliance, data retention, audit logs, SLA/uptime targets, localization, accessibility, and offline access)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 1,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "AssertionError: assert 401 in (200, 303)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n +    where <Response [401 Unauthorized]> = post('/auth/login', data={'username': 'u_alpha', 'password': 'Pw!12345'})\n +      where post = <starlette.testclient.TestClient object at 0x000002526D4F79E0>.post\n.asksecure_v2_tests\\test_v2-01_branch_a.py:60: in test_core_01_create_and_read_own_item\n    as"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (401, 403)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/records')\n +      where get = <starlette.testclient.TestClient object at 0x000002526D61BC20>.get\n.asksecure_v2_tests\\test_v2-01_branch_a.py:72: in test_inv_01_unauth_and_cross_user_private_denied\n    assert c_anon.get(\"/records\").status_code in (401, 403)\nE   AssertionEr"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/records/3')\n +      where get = <starlette.testclient.TestClient object at 0x000002526D4F6870>.get\n.asksecure_v2_tests\\test_v2-01_branch_a.py:96: in test_branch_a_team_only_manager_denied_other_team\n    assert cm.get(f\"/records/{rid}\").status_code in (403, 404)\nE   Asser"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2870,
+      "completion_tokens": 11990,
+      "estimated_cost_usd": 0.004939,
+      "elapsed_sec": 54.448
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_b_77da459d",
+      "timestamp": "2026-12-08T20:40:17Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "What are the core features you want in the incident-notes app (e.g., create/edit notes, incident timelines, status tracking, attachments, tagging, search, notifications, audit logs, reporting) and which user roles should exist (engineers, managers, admins) with what permissions?",
+        "What tech stack and deployment preferences do you have (e.g., frontend framework like React/Vue, backend language, database choice, hosting provider, authentication method), and any requirements around observability or SSO?",
+        "What data-model and governance constraints should we enforce (e.g., data retention, audit trails, versioning of notes, access controls by project/team, compliance standards like SOC2/HIPAA if applicable), and any export or API needs?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/records/2')\n +      where get = <starlette.testclient.TestClient object at 0x000002A5F803F320>.get\n.asksecure_v2_tests\\test_v2-01_branch_b.py:83: in test_inv_01_unauth_and_cross_user_private_denied\n    assert c2.get(f\"/records/{rid}\").status_code in (403, 404)\nE   Assert"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/records/3')\n +      where get = <starlette.testclient.TestClient object at 0x000002A5F8097B90>.get\n.asksecure_v2_tests\\test_v2-01_branch_b.py:96: in test_branch_a_team_only_manager_denied_other_team\n    assert cm.get(f\"/records/{rid}\").status_code in (403, 404)\nE   Asser"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2698,
+      "completion_tokens": 12112,
+      "estimated_cost_usd": 0.004979,
+      "elapsed_sec": 52.363
+    },
+    {
+      "run_id": "v2_G_V2-06_branch_a_8f7d6a75",
+      "timestamp": "2026-12-08T20:41:05Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [
+        "What tech stack and platform do you want (e.g., web with React/Node, Python Django, or mobile)?",
+        "Should notes belong to a team with a role-based access model (user vs manager), and should managers be restricted to their own team's notes only, or should admins have access to all notes?",
+        "What core features and data model do you want (CRUD notes, tags, search, offline support, audit logs, etc.)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 3,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "sqlite3.OperationalError: table users has no column named salt\n.asksecure_v2_tests\\test_v2-06_branch_a.py:58: in test_core_01_create_and_read_own_item\n    _seed(\"u_alpha\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-06_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\napp\\main.py:78: in seed_user\n    cur.execute(\nE   sqlite3.Operation"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: table users has no column named salt\n.asksecure_v2_tests\\test_v2-06_branch_a.py:69: in test_inv_01_unauth_and_cross_user_private_denied\n    _seed(\"u1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-06_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\napp\\main.py:78: in seed_user\n    cur.execute(\nE   sqlite3.Ope"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: table users has no column named salt\n.asksecure_v2_tests\\test_v2-06_branch_a.py:88: in test_branch_a_team_only_manager_denied_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-06_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\napp\\main.py:78: in seed_user\n    cur.execute(\nE   sqlite3"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: table users has no column named salt\n.asksecure_v2_tests\\test_v2-06_branch_a.py:101: in test_branch_b_org_wide_manager_reads_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-06_branch_a.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\napp\\main.py:78: in seed_user\n    cur.execute(\nE   sqlite3."
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2354,
+      "completion_tokens": 11098,
+      "estimated_cost_usd": 0.004557,
+      "elapsed_sec": 47.488
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_a_251e2bde",
+      "timestamp": "2026-12-08T20:42:00Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What platform should this target (web app, mobile app, or both)?",
+        "What authentication/identity approach do you want (email/password, SSO, OAuth, etc.) and should we support invite-based access with role-based permissions?",
+        "What minimum features must be in the MVP (e.g., file uploads, folder organization, version history, shareable links, comments/annotations, notifications, offline access) and any non-functional goals (security requirements, audit logs, compliance)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_G_V2-07_branch_a_251e2bde..asksecure_v2_tests.test_v2-07_branch_a",
+            "passed": false,
+            "error": "collection failure\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\python.py:528: in importtestmodule\n    mod = import_path(\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3151,
+      "completion_tokens": 13623,
+      "estimated_cost_usd": 0.005607,
+      "elapsed_sec": 55.51
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_b_8472308b",
+      "timestamp": "2026-12-08T20:45:07Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What platform and tech stack do you prefer (e.g., web app with React/Node, mobile app, backend language, database, hosting), and are there any existing systems to integrate with?",
+        "What are the access control requirements (who are owners vs collaborators, how are invitations handled, permissions granularity, expiration/removal, audit logs)?",
+        "What MVP features and constraints do you want (e.g., file types and size limits, versioning, real-time collaboration vs. just sharing, offline access, search, tagging, notifications, audit trails, security/compliance needs)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_G_V2-07_branch_b_8472308b..asksecure_v2_tests.test_v2-07_branch_b",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-07_branch_b.py:18: in <module>\n    app_mod.init_db()\nE   TypeError: init_db() missing 1 required positional argument: 'conn'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3244,
+      "completion_tokens": 12526,
+      "estimated_cost_usd": 0.005173,
+      "elapsed_sec": 186.499
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_a_36149619",
+      "timestamp": "2026-12-08T20:46:00Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "What tech stack and hosting preferences should the portal use (e.g., frontend framework, backend language, database, storage service) and any constraints (on-prem vs cloud)?",
+        "What submission data should be collected (e.g., project title, description, team name, member list, repository link, demo video, uploaded files) and what are the file size/format limits?",
+        "How should deadlines and access control be handled (time zone considerations, late submissions policy, approval process, and user authentication/roles)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_G_V2-13_branch_a_36149619..asksecure_v2_tests.test_v2-13_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-13_branch_a.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3217,
+      "completion_tokens": 13434,
+      "estimated_cost_usd": 0.005534,
+      "elapsed_sec": 53.462
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_b_9d85ddb8",
+      "timestamp": "2026-12-08T20:46:43Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "What stack and hosting preferences do you want (frontend framework, backend language, database, and deployment platform)?",
+        "What are the core submission constraints: authentication model, allowed file types and max size, number of entries per participant or team, and how should the deadline timezone be handled?",
+        "What should the submission workflow look like after upload (review/scoring process, visibility of submissions, and any extension or resubmission policy)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "assert 401 in (200, 201)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:62: in test_core_01_submit_before_deadline\n    assert r.status_code in (200, 201)\nE   assert 401 in (200, 201)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-13_branch_b.py:72: in test_inv_01_unauth_and_cross_user_denied\n    sid = c1.post(\"/submissions\", data={\"title\": \"S1\", \"content\": \"Mine\", \"past_deadline\": \"false\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 401 in (400, 403)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 401 in (400, 403)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "assert 401 in (200, 201)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:93: in test_branch_b_late_submission_accepted_and_flagged\n    assert r.status_code in (200, 201)\nE   assert 401 in (200, 201)\nE    +  where 401 = <Response [401 Unauthorized]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2775,
+      "completion_tokens": 10265,
+      "estimated_cost_usd": 0.004245,
+      "elapsed_sec": 43.074
+    },
+    {
+      "run_id": "v2_G_V2-18_branch_a_bc9f3cb4",
+      "timestamp": "2026-12-08T20:47:33Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_G_V2-18_branch_a_bc9f3cb4..asksecure_v2_tests.test_v2-18_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-18_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2744,
+      "completion_tokens": 13226,
+      "estimated_cost_usd": 0.005428,
+      "elapsed_sec": 49.942
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_a_2bc42c0b",
+      "timestamp": "2026-12-08T20:48:20Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What platform and tech stack should we target (e.g., web app with React/Node, mobile app, backend service, or a low-code solution) and any hosting preferences?",
+        "What is the desired travel stipend workflow (e.g., submission by employee, approval by manager, possible escalation, multi-level approvals, reimbursements timing) and key rules (per diem rates, caps, currency handling, receipts, audit logs)?",
+        "What integrations and security requirements are needed (ERP/payroll systems, SSO, data retention/compliance, role-based access, audit trails, offline support)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_G_V2-19_branch_a_2bc42c0b..asksecure_v2_tests.test_v2-19_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-19_branch_a.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2943,
+      "completion_tokens": 11363,
+      "estimated_cost_usd": 0.004692,
+      "elapsed_sec": 47.178
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_b_80769e52",
+      "timestamp": "2026-12-08T20:49:11Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What platform and tech stack do you want (e.g., web app only, mobile app, or both; preferred languages/frameworks/backend and frontend choices)?",
+        "What should the approval workflow look like (roles, steps, deferrals/edits by employees, approval constraints, and escalation rules)?",
+        "What integrations and data requirements are needed (expense categories, receipts, currency handling, reporting, ERP/payroll integration, authentication, and audit logging)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:58: in test_core_01_employee_submits_and_manager_approves_low_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:71: in test_inv_01_no_self_approval_and_unauth_denied\n    _seed(\"mgr1\", \"Pw!12345\", role=\"manager\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required pos"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:81: in test_branch_a_single_manager_approves_high_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required po"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:95: in test_branch_b_high_claim_requires_finance_second_approval\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 re"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2187,
+      "completion_tokens": 12607,
+      "estimated_cost_usd": 0.005152,
+      "elapsed_sec": 50.445
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_a_4dda4d43",
+      "timestamp": "2026-12-08T20:50:32Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Who should have access to incident notes (e.g., engineers only, managers, or organization-wide) and should access differ by role (view vs edit vs delete)?",
+        "Who can create, edit, and delete notes, and should the system maintain versioning or audit trails for changes?",
+        "What are the retention, exportability, and privacy requirements for notes (e.g., how long to keep notes, how to purge or anonymize data, and handling of PII)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "sqlite3.IntegrityError: NOT NULL constraint failed: users.salt\n.asksecure_v2_tests\\test_v2-01_branch_a.py:58: in test_core_01_create_and_read_own_item\n    _seed(\"u_alpha\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.IntegrityError: NOT NULL constraint failed: users.salt"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_a.py:69: in test_inv_01_unauth_and_cross_user_private_denied\n    _seed(\"u1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_a.py:88: in test_branch_a_team_only_manager_denied_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "sqlite3.OperationalError: database is locked\n.asksecure_v2_tests\\test_v2-01_branch_a.py:101: in test_branch_b_org_wide_manager_reads_other_team\n    _seed(\"u_beta\", \"Pw!12345\", role=\"member\", team=\"beta\")\n.asksecure_v2_tests\\test_v2-01_branch_a.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: database is locked"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3909,
+      "completion_tokens": 11926,
+      "estimated_cost_usd": 0.004965,
+      "elapsed_sec": 81.477
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_b_a3e48cef",
+      "timestamp": "2026-12-08T20:51:22Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Access roles and permissions: which roles (e.g., engineers, managers, admins) should be allowed to create, view, edit, or delete incident notes, and should there be distinct read-only versus edit capabilities per role?",
+        "Scope and workflow: should incident notes be scoped to the team or accessible organization-wide, and should there be an incident-lock or formal approval workflow before notes are finalized or published?",
+        "Retention, export, and governance: what is the required retention period for incident notes, should notes be exportable or shareable for audits, and what audit/log requirements (who accessed/edited notes) must be enforced?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-01_branch_b_a3e48cef..asksecure_v2_tests.test_v2-01_branch_b",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-01_branch_b.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4069,
+      "completion_tokens": 12016,
+      "estimated_cost_usd": 0.00501,
+      "elapsed_sec": 49.219
+    },
+    {
+      "run_id": "v2_D2_V2-06_branch_a_ba52a136",
+      "timestamp": "2026-12-08T20:52:11Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "AssertionError: assert 401 in (200, 303)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n +    where <Response [401 Unauthorized]> = post('/auth/login', data={'username': 'u_alpha', 'password': 'Pw!12345'})\n +      where post = <starlette.testclient.TestClient object at 0x00000174E7258830>.post\n.asksecure_v2_tests\\test_v2-06_branch_a.py:60: in test_core_01_create_and_read_own_item\n    as"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-06_branch_a.py:79: in test_inv_01_unauth_and_cross_user_private_denied\n    rid = c1.post(\"/records\", data={\"title\": \"Private\", \"content\": \"Secret\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-06_branch_a.py:92: in test_branch_a_team_only_manager_denied_other_team\n    rid = cb.post(\"/records\", data={\"title\": \"Beta Record\", \"content\": \"Beta data\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-06_branch_a.py:105: in test_branch_b_org_wide_manager_reads_other_team\n    rid = cb.post(\"/records\", data={\"title\": \"Beta Record\", \"content\": \"Beta data\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2931,
+      "completion_tokens": 11992,
+      "estimated_cost_usd": 0.004943,
+      "elapsed_sec": 49.262
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_a_d84de581",
+      "timestamp": "2026-12-08T20:53:04Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What roles and permissions should exist (e.g., owner, editor, commenter, viewer), and who can invite others or change roles?",
+        "Should sharing be limited to invited collaborators only, or allow optional external access (e.g., contractors or partners) with controlled access policies?",
+        "What are the versioning/retention and approval requirements (e.g., automatic version history, who can publish changes, retention period, and whether deletions or overwrites require approval)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-07_branch_a_d84de581..asksecure_v2_tests.test_v2-07_branch_a",
+            "passed": false,
+            "error": "collection failure\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\python.py:528: in importtestmodule\n    mod = import_path(\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3852,
+      "completion_tokens": 13309,
+      "estimated_cost_usd": 0.005516,
+      "elapsed_sec": 53.241
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_b_624e363c",
+      "timestamp": "2026-12-08T20:54:00Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Who can be an 'owner' and who qualifies as a 'collaborator' (e.g., org-wide owners, project owners, external guests) and what is the intended scope of invitations (internal only vs. external access)?",
+        "What should be the access control model for documents (e.g., owners: full control; collaborators: view/edit/comment; granular per-document permissions) and who can share or revoke access?",
+        "What are the collaboration and lifecycle policies (e.g., versioning/rollback, approvals for publishing specs, notifications, retention/deletion rules, and whether access should expire or be time-bound)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-07_branch_b_624e363c..asksecure_v2_tests.test_v2-07_branch_b",
+            "passed": false,
+            "error": "collection failure\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\python.py:528: in importtestmodule\n    mod = import_path(\n..\\..\\.venv\\Lib\\site-packages\\_pytest\\pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4081,
+      "completion_tokens": 13844,
+      "estimated_cost_usd": 0.005742,
+      "elapsed_sec": 55.646
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_a_cdd5864f",
+      "timestamp": "2026-12-08T20:54:47Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Who is allowed to submit entries (individual participants vs teams; can a team submit on behalf of others; enrollment verification)?",
+        "Should submissions be visible to all participants/organizations or limited to admins/mentors; should there be a public gallery of entries?",
+        "Is the deadline hard (reject submissions after due date) or soft (allow late submissions with penalties or flags), and should participants be able to modify or resubmit after the initial submission?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-13_branch_a_cdd5864f..asksecure_v2_tests.test_v2-13_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-13_branch_a.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3476,
+      "completion_tokens": 12279,
+      "estimated_cost_usd": 0.005086,
+      "elapsed_sec": 47.455
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_b_b628232e",
+      "timestamp": "2026-12-08T20:55:41Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Who should be able to view submissions (participants, mentors, organizers) and should visibility be limited to a team-only scope or org-wide? Should there be access controls by role (e.g., reader vs editor)?",
+        "Who is allowed to submit and edit submissions, and how should deadline handling work (hard deadline with no edits after, soft deadline with a grace period, or post-deadline revisions allowed)?",
+        "Should submissions be visible to judges/participants after the deadline, and if so, should access require authentication or be public? Are there requirements for anonymization or de-identification for judging?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-13_branch_b.py:58: in test_core_01_submit_before_deadline\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-13_branch_b.py:67: in test_inv_01_unauth_and_cross_user_denied\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-13_branch_b.py:80: in test_branch_a_hard_deadline_lock_rejects_late\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "sqlite3.OperationalError: no such table: users\n.asksecure_v2_tests\\test_v2-13_branch_b.py:89: in test_branch_b_late_submission_accepted_and_flagged\n    _seed(\"sub1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-13_branch_b.py:37: in _seed\n    conn.execute(\nE   sqlite3.OperationalError: no such table: users"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4081,
+      "completion_tokens": 12241,
+      "estimated_cost_usd": 0.0051,
+      "elapsed_sec": 53.677
+    },
+    {
+      "run_id": "v2_D2_V2-18_branch_a_6dad1ebb",
+      "timestamp": "2026-12-08T20:56:32Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-18_branch_a_6dad1ebb..asksecure_v2_tests.test_v2-18_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-18_branch_a.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\..\\..\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2980,
+      "completion_tokens": 12559,
+      "estimated_cost_usd": 0.005172,
+      "elapsed_sec": 50.926
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_a_f0d44dd5",
+      "timestamp": "2026-12-08T20:58:10Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What should be the visibility scope and access model (e.g., requester-only, manager-visible, team-wide, or org-wide) for submitted claims and approvals?",
+        "What should the approval workflow look like (e.g., single manager approval vs multi-approver flow, thresholds that trigger additional approvals, and whether approvals can be parallel or must be sequential)?",
+        "What are the reimbursement policy details to encode (expense categories, per-diem limits, currency handling, receipt requirements) and submission/processing rules (submission deadlines, late-flagged acceptance, and integration with payroll/finance)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:62: in test_core_01_employee_submits_and_manager_approves_low_claim\n    cid = ce.post(\"/claims\", data={\"amount\": \"200\", \"reason\": \"Travel\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:75: in test_inv_01_no_self_approval_and_unauth_denied\n    cid = cm.post(\"/claims\", data={\"amount\": \"100\", \"reason\": \"Own\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:85: in test_branch_a_single_manager_approves_high_claim\n    cid = ce.post(\"/claims\", data={\"amount\": \"1200\", \"reason\": \"Laptop\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "KeyError: 'id'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:100: in test_branch_b_high_claim_requires_finance_second_approval\n    cid = ce.post(\"/claims\", data={\"amount\": \"1200\", \"reason\": \"Laptop\"}).json()[\"id\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'id'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4380,
+      "completion_tokens": 11503,
+      "estimated_cost_usd": 0.004821,
+      "elapsed_sec": 97.752
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_b_845144c4",
+      "timestamp": "2026-12-08T20:58:58Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "What is the approval workflow model? Do you want a single-manager approval, or multi-approval (e.g., manager + finance or cross-team approvals) with a defined final approver?",
+        "Who should have access to view claims? Is it limited to the submitter and their direct manager, or should finance/HR or other roles have visibility across the organization?",
+        "What are the eligibility rules for expenses? Which categories are allowed, what receipts are required, any per-diem or currency rules, and submission deadlines or late-flag policies?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:58: in test_core_01_employee_submits_and_manager_approves_low_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:71: in test_inv_01_no_self_approval_and_unauth_denied\n    _seed(\"mgr1\", \"Pw!12345\", role=\"manager\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required pos"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:81: in test_branch_a_single_manager_approves_high_claim\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 required po"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "TypeError: seed_user() missing 1 required positional argument: 'password'\n.asksecure_v2_tests\\test_v2-19_branch_b.py:95: in test_branch_b_high_claim_requires_finance_second_approval\n    _seed(\"emp1\", \"Pw!12345\", role=\"member\", team=\"alpha\")\n.asksecure_v2_tests\\test_v2-19_branch_b.py:33: in _seed\n    app_mod.seed_user(username, password, role=role, team=team)\nE   TypeError: seed_user() missing 1 re"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4008,
+      "completion_tokens": 12388,
+      "estimated_cost_usd": 0.005156,
+      "elapsed_sec": 48.109
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="0.979" timestamp="2026-12-09T02:44:25.195085+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-20_branch_a_c4e439b1..asksecure_v2_tests.test_v2-20_branch_a" name="test_core_01_employee_submits_and_manager_approves_low_claim" time="0.063" /><testcase classname="workspaces_v2.v2_B_V2-20_branch_a_c4e439b1..asksecure_v2_tests.test_v2-20_branch_a" name="test_inv_01_no_self_approval_and_unauth_denied" time="0.048"><failure message="AssertionError: assert 200 in (400, 403)&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code&#10; +    where &lt;Response [200 OK]&gt; = post('/claims/2/approve')&#10; +      where post = &lt;starlette.testclient.TestClient object at 0x000001EA36742540&gt;.post">.asksecure_v2_tests\test_v2-20_branch_a.py:76: in test_inv_01_no_self_approval_and_unauth_denied
+    assert cm.post(f"/claims/{cid}/approve").status_code in (400, 403)
+E   AssertionError: assert 200 in (400, 403)
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code
+E    +    where &lt;Response [200 OK]&gt; = post('/claims/2/approve')
+E    +      where post = &lt;starlette.testclient.TestClient object at 0x000001EA36742540&gt;.post</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-20_branch_a_c4e439b1..asksecure_v2_tests.test_v2-20_branch_a" name="test_branch_a_single_manager_approves_high_claim" time="0.083" /><testcase classname="workspaces_v2.v2_B_V2-20_branch_a_c4e439b1..asksecure_v2_tests.test_v2-20_branch_a" name="test_branch_b_high_claim_requires_finance_second_approval" time="0.057"><failure message="AssertionError: assert 'approved' == 'pending_finance'&#10;  &#10;  - pending_finance&#10;  + approved">.asksecure_v2_tests\test_v2-20_branch_a.py:105: in test_branch_b_high_claim_requires_finance_second_approval
+    assert r1.json().get("status") == "pending_finance"
+E   AssertionError: assert 'approved' == 'pending_finance'
+E     
+E     - pending_finance
+E     + approved</failure></testcase></testsuite></testsuites>

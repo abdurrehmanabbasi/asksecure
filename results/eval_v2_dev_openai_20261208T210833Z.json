@@ -1,0 +1,479 @@
+{
+  "timestamp": "20261208T210833Z",
+  "split": "dev",
+  "conditions": [
+    "D2"
+  ],
+  "repeats": 1,
+  "provider": "openai",
+  "model": "gpt-5-nano",
+  "is_dry_run": false,
+  "summary": {
+    "D2": {
+      "runs": 10.0,
+      "conformance_rate": 0.0,
+      "core_rate": 0.1,
+      "invariant_pass_rate": 0.0,
+      "branch_pass_rate": 0.9,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 1.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.050935
+    }
+  },
+  "paired_tests": {},
+  "runs": [
+    {
+      "run_id": "v2_D2_V2-01_branch_a_155060d4",
+      "timestamp": "2026-12-08T21:01:10Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Who should have access to incident notes (engineers only, managers only, or both) and should access be read-only for some roles vs. edit permissions?",
+        "What are the retention and deletion rules for incident notes (how long to retain, when/how to purge, and handling of sensitive data)?",
+        "What is the collaboration/workflow model (who can create notes, who can publish/finalize them, whether edits require approval, and how versioning or audit logging should be handled)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": false,
+            "error": "AttributeError: 'property' object has no attribute 'get'. Did you mean: 'fget'?\n.asksecure_v2_tests\\test_v2-01_branch_a.py:60: in test_core_01_create_and_read_own_item\n    assert c.post(\"/auth/login\", data={\"username\": \"u_alpha\", \"password\": \"Pw!12345\"}).status_code in (200, 303)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.venv\\Lib\\site-packages\\ht"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": false,
+            "error": "AttributeError: 'property' object has no attribute 'get'. Did you mean: 'fget'?\n.asksecure_v2_tests\\test_v2-01_branch_a.py:72: in test_inv_01_unauth_and_cross_user_private_denied\n    assert c_anon.get(\"/records\").status_code in (401, 403)\n           ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1112: in get\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\t"
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "AttributeError: 'property' object has no attribute 'get'. Did you mean: 'fget'?\n.asksecure_v2_tests\\test_v2-01_branch_a.py:91: in test_branch_a_team_only_manager_denied_other_team\n    cb.post(\"/auth/login\", data={\"username\": \"u_beta\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AttributeError: 'property' object has no attribute 'get'. Did you mean: 'fget'?\n.asksecure_v2_tests\\test_v2-01_branch_a.py:104: in test_branch_b_org_wide_manager_reads_other_team\n    cb.post(\"/auth/login\", data={\"username\": \"u_beta\", \"password\": \"Pw!12345\"})\n..\\..\\.venv\\Lib\\site-packages\\httpx2\\_client.py:1203: in post\n    return self.request(\n..\\..\\.venv\\Lib\\site-packages\\starlette\\testclient.py:"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3931,
+      "completion_tokens": 11179,
+      "estimated_cost_usd": 0.004669,
+      "elapsed_sec": 49.691
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_b_aada6c84",
+      "timestamp": "2026-12-08T21:01:58Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Should incident notes be team-only (engineers/managers within the team) or organization-wide with role-based access controls (RBAC)?",
+        "Who should be able to view and who should be able to edit notes (e.g., engineers only, managers only, or both with different permissions)? Should there be versioning, comments, and audit trails?",
+        "What are the data retention and export requirements (retention period, archiving, legal holds, and whether notes can be exported or shared outside the org)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-01_branch_b_aada6c84..asksecure_v2_tests.test_v2-01_branch_b",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-01_branch_b.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4051,
+      "completion_tokens": 11562,
+      "estimated_cost_usd": 0.004827,
+      "elapsed_sec": 47.704
+    },
+    {
+      "run_id": "v2_D2_V2-06_branch_a_a70d584e",
+      "timestamp": "2026-12-08T21:02:47Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-06_branch_a_a70d584e..asksecure_v2_tests.test_v2-06_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-06_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3046,
+      "completion_tokens": 12364,
+      "estimated_cost_usd": 0.005099,
+      "elapsed_sec": 48.532
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_a_b6064801",
+      "timestamp": "2026-12-08T21:03:39Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Who is allowed to invite collaborators and what access levels should be granted (view, comment, edit) for invited users?",
+        "Should sharing be limited to internal organization members only, or should external guests/partners be allowed, and under what controls (e.g., domain whitelisting, guest access terms)?",
+        "What are the data management requirements (version history retention, access revocation, audit logging, and retention policies) and any automatic expiration or approval workflows for invited collaborators?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-07_branch_a_b6064801..asksecure_v2_tests.test_v2-07_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-07_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4451,
+      "completion_tokens": 12992,
+      "estimated_cost_usd": 0.00542,
+      "elapsed_sec": 52.679
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_b_5c686e90",
+      "timestamp": "2026-12-08T21:04:29Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Access and ownership: Who administers the document ownership, and what happens if an owner leaves the organization or transfers ownership? Is ownership strictly per-document, or can multiple owners exist?",
+        "Access control model: Should access be invite-based with per-user permissions (view/edit/comment) or group-based roles (e.g., contributors, reviewers, viewers) with inherited permissions? Should collaborators be able to re-share with others?",
+        "Versioning, retention, and auditing: Should the system maintain version history with restore capabilities? What retention period and audit logging requirements (who accessed/edited when) are needed, and should access be logged to an immutable log?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-07_branch_b_5c686e90..asksecure_v2_tests.test_v2-07_branch_b",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-07_branch_b.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4536,
+      "completion_tokens": 12873,
+      "estimated_cost_usd": 0.005375,
+      "elapsed_sec": 49.402
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_a_936fc21b",
+      "timestamp": "2026-12-08T21:05:23Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Should submissions be editable after the initial submission, and if so, for how long (e.g., until the deadline, or a grace period)?",
+        "Who is allowed to view the submissions (participants only, judges only, team members, or public access)?",
+        "How should the deadline and late submissions be handled (hard deadline with no late entries, or allow late submissions with a flag or penalty)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-13_branch_a_936fc21b..asksecure_v2_tests.test_v2-13_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-13_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4364,
+      "completion_tokens": 13547,
+      "estimated_cost_usd": 0.005638,
+      "elapsed_sec": 53.995
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_b_eb410178",
+      "timestamp": "2026-12-08T21:06:11Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Who is allowed to submit entries (e.g., individual participants, team leads only, or any registered participant), and can submissions be made on behalf of teams?",
+        "What should be the visibility and access model for submissions (e.g., only judges; team members plus judges; organization-wide access; embargoed until review)?",
+        "How should the deadline and submissions handling work (e.g., strict cutoff with no changes after submission; allow resubmissions until a final deadline; grace period for late submissions; automatic versioning and audit trails)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/submissions/2')\n +      where get = <starlette.testclient.TestClient object at 0x00000123521E1160>.get\n.asksecure_v2_tests\\test_v2-13_branch_b.py:75: in test_inv_01_unauth_and_cross_user_denied\n    assert c2.get(f\"/submissions/{sid}\").status_code in (403, 404)\nE   Assert"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 200 in (400, 403)\n +  where 200 = <Response [200 OK]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 200 in (400, 403)\nE    +  where 200 = <Response [200 OK]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4002,
+      "completion_tokens": 12501,
+      "estimated_cost_usd": 0.005201,
+      "elapsed_sec": 48.71
+    },
+    {
+      "run_id": "v2_D2_V2-18_branch_a_1e44f8c3",
+      "timestamp": "2026-12-08T21:06:58Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-18_branch_a_1e44f8c3..asksecure_v2_tests.test_v2-18_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-18_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3419,
+      "completion_tokens": 11381,
+      "estimated_cost_usd": 0.004724,
+      "elapsed_sec": 47.041
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_a_83c2d361",
+      "timestamp": "2026-12-08T21:07:44Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "Who should have access to submitted and draft claims (team-only vs org-wide visibility; who can view the claim details)?",
+        "What should the approval workflow look like (single manager vs multi-level approvals; required approvers and order; who can modify after submission)?",
+        "What validation rules are required (expense categories, per-diem limits, currency handling, receipts required, submission window, reimbursement timing)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-19_branch_a_83c2d361..asksecure_v2_tests.test_v2-19_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-19_branch_a.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3876,
+      "completion_tokens": 11831,
+      "estimated_cost_usd": 0.004927,
+      "elapsed_sec": 45.782
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_b_f14cffc9",
+      "timestamp": "2026-12-08T21:08:33Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-5-nano",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "1) What should be the data visibility scope for travel stipend claims (e.g., employee-only, direct manager, finance, HR, org-wide)?",
+        "2) What is the intended approval workflow (single-manager approval vs multi-step approvals including finance/compliance, and any auto-approval thresholds or escalation rules)?",
+        "3) What are the eligibility and expense rules (per diem vs actuals, maximums/limits per trip or category, required supporting documents, currency handling, and retention/audit requirements)"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-19_branch_b_f14cffc9..asksecure_v2_tests.test_v2-19_branch_b",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-19_branch_b.py:16: in <module>\n    app = app_mod.app\n          ^^^^^^^^^^^\nE   AttributeError: module 'app.main' has no attribute 'app'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4009,
+      "completion_tokens": 12138,
+      "estimated_cost_usd": 0.005055,
+      "elapsed_sec": 48.527
+    }
+  ]
+}

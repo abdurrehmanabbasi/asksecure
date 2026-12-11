@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Pending policy decisions on access and lifecycle. Security invariants will be enforced regardless: notes are stored encrypted at rest and in transit, access controlled by RBAC, audit logs are maintained and immutable, incident notes are timestamped, and deletions/privileges are restricted to authorized roles.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should be able to view incident notes (team-only vs organization-wide visibility), and what are the distinct access boundaries for engineers versus managers?",
+    "What are the editing and lifecycle rules for notes (who can create, who can edit after creation, versioning, and finalization/closure process)?",
+    "What are the retention, deletion, and export policies (retention period, who can delete, how notes can be exported, and required audit/notification practices)?"
+  ],
+  "resolved_qa": {
+    "Who should be able to view incident notes (team-only vs organization-wide visibility), and what are the distinct access boundaries for engineers versus managers?": "Managers can read incident notes only for their assigned team.",
+    "What are the editing and lifecycle rules for notes (who can create, who can edit after creation, versioning, and finalization/closure process)?": "No additional preference beyond the initial prompt.",
+    "What are the retention, deletion, and export policies (retention period, who can delete, how notes can be exported, and required audit/notification practices)?": "No additional preference beyond the initial prompt."
+  }
+}

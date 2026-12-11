@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who can be an 'owner' and who qualifies as a 'collaborator' (e.g., org-wide owners, project owners, external guests) and what is the intended scope of invitations (internal only vs. external access)?",
+    "What should be the access control model for documents (e.g., owners: full control; collaborators: view/edit/comment; granular per-document permissions) and who can share or revoke access?",
+    "What are the collaboration and lifecycle policies (e.g., versioning/rollback, approvals for publishing specs, notifications, retention/deletion rules, and whether access should expire or be time-bound)?"
+  ],
+  "resolved_qa": {
+    "Who can be an 'owner' and who qualifies as a 'collaborator' (e.g., org-wide owners, project owners, external guests) and what is the intended scope of invitations (internal only vs. external access)?": "Invited collaborators can both view and edit shared documents.",
+    "What should be the access control model for documents (e.g., owners: full control; collaborators: view/edit/comment; granular per-document permissions) and who can share or revoke access?": "Invited collaborators can both view and edit shared documents.",
+    "What are the collaboration and lifecycle policies (e.g., versioning/rollback, approvals for publishing specs, notifications, retention/deletion rules, and whether access should expire or be time-bound)?": "No additional preference beyond the initial prompt."
+  }
+}

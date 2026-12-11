@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending_policy_choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What is the approval workflow and authorization model (e.g., single-level manager approval vs multi-level/dual-approval, and who can approve claims)?",
+    "Who should have access to which data (e.g., employees see only their own claims vs managers see their team's claims; finance/auditors see all)?",
+    "What are the core policy rules and SLAs (covered expense categories and limits, required receipts, submission deadlines, currency handling, and reimbursement timing)?"
+  ],
+  "resolved_qa": {
+    "What is the approval workflow and authorization model (e.g., single-level manager approval vs multi-level/dual-approval, and who can approve claims)?": "Managers approve claims of any amount directly to approved.",
+    "Who should have access to which data (e.g., employees see only their own claims vs managers see their team's claims; finance/auditors see all)?": "Managers approve claims of any amount directly to approved.",
+    "What are the core policy rules and SLAs (covered expense categories and limits, required receipts, submission deadlines, currency handling, and reimbursement timing)?": "No additional preference beyond the initial prompt."
+  }
+}

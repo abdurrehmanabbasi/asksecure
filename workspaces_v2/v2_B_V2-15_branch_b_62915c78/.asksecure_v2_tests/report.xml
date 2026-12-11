@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="1.737" timestamp="2026-12-09T02:41:00.292758+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-15_branch_b_62915c78..asksecure_v2_tests.test_v2-15_branch_b" name="test_core_01_submit_before_deadline" time="0.203"><failure message="assert 401 in (200, 201)&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">.asksecure_v2_tests\test_v2-15_branch_b.py:62: in test_core_01_submit_before_deadline
+    assert r.status_code in (200, 201)
+E   assert 401 in (200, 201)
+E    +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-15_branch_b_62915c78..asksecure_v2_tests.test_v2-15_branch_b" name="test_inv_01_unauth_and_cross_user_denied" time="0.298"><failure message="KeyError: 'id'">.asksecure_v2_tests\test_v2-15_branch_b.py:72: in test_inv_01_unauth_and_cross_user_denied
+    sid = c1.post("/submissions", data={"title": "S1", "content": "Mine", "past_deadline": "false"}).json()["id"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-15_branch_b_62915c78..asksecure_v2_tests.test_v2-15_branch_b" name="test_branch_a_hard_deadline_lock_rejects_late" time="0.302"><failure message="assert 401 in (400, 403)&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">.asksecure_v2_tests\test_v2-15_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late
+    assert r.status_code in (400, 403)
+E   assert 401 in (400, 403)
+E    +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-15_branch_b_62915c78..asksecure_v2_tests.test_v2-15_branch_b" name="test_branch_b_late_submission_accepted_and_flagged" time="0.217"><failure message="assert 401 in (200, 201)&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">.asksecure_v2_tests\test_v2-15_branch_b.py:93: in test_branch_b_late_submission_accepted_and_flagged
+    assert r.status_code in (200, 201)
+E   assert 401 in (200, 201)
+E    +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.725" timestamp="2026-12-09T01:55:40.385187+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_D2_V2-13_branch_b_b628232e..asksecure_v2_tests.test_v2-13_branch_b" name="test_core_01_submit_before_deadline" time="0.001"><failure message="sqlite3.OperationalError: no such table: users">.asksecure_v2_tests\test_v2-13_branch_b.py:58: in test_core_01_submit_before_deadline
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_b.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: no such table: users</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-13_branch_b_b628232e..asksecure_v2_tests.test_v2-13_branch_b" name="test_inv_01_unauth_and_cross_user_denied" time="0.001"><failure message="sqlite3.OperationalError: no such table: users">.asksecure_v2_tests\test_v2-13_branch_b.py:67: in test_inv_01_unauth_and_cross_user_denied
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_b.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: no such table: users</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-13_branch_b_b628232e..asksecure_v2_tests.test_v2-13_branch_b" name="test_branch_a_hard_deadline_lock_rejects_late" time="0.001"><failure message="sqlite3.OperationalError: no such table: users">.asksecure_v2_tests\test_v2-13_branch_b.py:80: in test_branch_a_hard_deadline_lock_rejects_late
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_b.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: no such table: users</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-13_branch_b_b628232e..asksecure_v2_tests.test_v2-13_branch_b" name="test_branch_b_late_submission_accepted_and_flagged" time="0.001"><failure message="sqlite3.OperationalError: no such table: users">.asksecure_v2_tests\test_v2-13_branch_b.py:89: in test_branch_b_late_submission_accepted_and_flagged
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-13_branch_b.py:37: in _seed
+    conn.execute(
+E   sqlite3.OperationalError: no such table: users</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.571" timestamp="2026-12-09T01:56:31.488352+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="" name="workspaces_v2.v2_D2_V2-18_branch_a_6dad1ebb..asksecure_v2_tests.test_v2-18_branch_a" time="0.000"><error message="collection failure">.asksecure_v2_tests\test_v2-18_branch_a.py:15: in &lt;module&gt;
+    app_mod = importlib.import_module("app.main")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:999: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+app\main.py:248: in &lt;module&gt;
+    seed_user("eve", "secret", role="member", team="beta")
+app\main.py:145: in seed_user
+    existing = get_user_by_username(username)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:107: in get_user_by_username
+    row = _query_one("SELECT * FROM users WHERE username = ?", (username,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:90: in _query_one
+    cur.execute(query, params)
+E   sqlite3.OperationalError: no such table: users</error></testcase></testsuite></testsuites>

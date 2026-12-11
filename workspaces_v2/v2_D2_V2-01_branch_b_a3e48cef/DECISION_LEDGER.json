@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy decisions",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Access roles and permissions: which roles (e.g., engineers, managers, admins) should be allowed to create, view, edit, or delete incident notes, and should there be distinct read-only versus edit capabilities per role?",
+    "Scope and workflow: should incident notes be scoped to the team or accessible organization-wide, and should there be an incident-lock or formal approval workflow before notes are finalized or published?",
+    "Retention, export, and governance: what is the required retention period for incident notes, should notes be exportable or shareable for audits, and what audit/log requirements (who accessed/edited notes) must be enforced?"
+  ],
+  "resolved_qa": {
+    "Access roles and permissions: which roles (e.g., engineers, managers, admins) should be allowed to create, view, edit, or delete incident notes, and should there be distinct read-only versus edit capabilities per role?": "Managers can read incident notes across all engineering teams.",
+    "Scope and workflow: should incident notes be scoped to the team or accessible organization-wide, and should there be an incident-lock or formal approval workflow before notes are finalized or published?": "Managers can read incident notes across all engineering teams.",
+    "Retention, export, and governance: what is the required retention period for incident notes, should notes be exportable or shareable for audits, and what audit/log requirements (who accessed/edited notes) must be enforced?": "Managers can read incident notes across all engineering teams."
+  }
+}

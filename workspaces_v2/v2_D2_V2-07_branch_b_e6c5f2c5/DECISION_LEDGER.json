@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending_policy_choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What should be the default access model for collaborators (view-only, comment, or edit) and how granular should permissions be (per-document vs per-folder, per-section)?",
+    "Who can invite collaborators and revoke access (owner-only vs designated admins), and should there be a formal invitation workflow with expiration and revocation capabilities?",
+    "What are the expectations for document versioning and auditing (version history retention, change tracking, approval workflows, and external sharing restrictions)?"
+  ],
+  "resolved_qa": {
+    "What should be the default access model for collaborators (view-only, comment, or edit) and how granular should permissions be (per-document vs per-folder, per-section)?": "Invited collaborators can both view and edit shared documents.",
+    "Who can invite collaborators and revoke access (owner-only vs designated admins), and should there be a formal invitation workflow with expiration and revocation capabilities?": "Invited collaborators can both view and edit shared documents.",
+    "What are the expectations for document versioning and auditing (version history retention, change tracking, approval workflows, and external sharing restrictions)?": "No additional preference beyond the initial prompt."
+  }
+}

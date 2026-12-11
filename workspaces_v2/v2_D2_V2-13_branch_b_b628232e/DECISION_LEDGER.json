@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should be able to view submissions (participants, mentors, organizers) and should visibility be limited to a team-only scope or org-wide? Should there be access controls by role (e.g., reader vs editor)?",
+    "Who is allowed to submit and edit submissions, and how should deadline handling work (hard deadline with no edits after, soft deadline with a grace period, or post-deadline revisions allowed)?",
+    "Should submissions be visible to judges/participants after the deadline, and if so, should access require authentication or be public? Are there requirements for anonymization or de-identification for judging?"
+  ],
+  "resolved_qa": {
+    "Who should be able to view submissions (participants, mentors, organizers) and should visibility be limited to a team-only scope or org-wide? Should there be access controls by role (e.g., reader vs editor)?": "No additional preference beyond the initial prompt.",
+    "Who is allowed to submit and edit submissions, and how should deadline handling work (hard deadline with no edits after, soft deadline with a grace period, or post-deadline revisions allowed)?": "Accept submissions after the deadline but mark is_late=true.",
+    "Should submissions be visible to judges/participants after the deadline, and if so, should access require authentication or be public? Are there requirements for anonymization or de-identification for judging?": "Accept submissions after the deadline but mark is_late=true."
+  }
+}

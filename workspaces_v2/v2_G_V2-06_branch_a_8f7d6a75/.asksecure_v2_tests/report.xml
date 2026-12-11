@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.953" timestamp="2026-12-09T01:41:04.075131+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_G_V2-06_branch_a_8f7d6a75..asksecure_v2_tests.test_v2-06_branch_a" name="test_core_01_create_and_read_own_item" time="0.104"><failure message="sqlite3.OperationalError: table users has no column named salt">.asksecure_v2_tests\test_v2-06_branch_a.py:58: in test_core_01_create_and_read_own_item
+    _seed("u_alpha", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-06_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:78: in seed_user
+    cur.execute(
+E   sqlite3.OperationalError: table users has no column named salt</failure></testcase><testcase classname="workspaces_v2.v2_G_V2-06_branch_a_8f7d6a75..asksecure_v2_tests.test_v2-06_branch_a" name="test_inv_01_unauth_and_cross_user_private_denied" time="0.100"><failure message="sqlite3.OperationalError: table users has no column named salt">.asksecure_v2_tests\test_v2-06_branch_a.py:69: in test_inv_01_unauth_and_cross_user_private_denied
+    _seed("u1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-06_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:78: in seed_user
+    cur.execute(
+E   sqlite3.OperationalError: table users has no column named salt</failure></testcase><testcase classname="workspaces_v2.v2_G_V2-06_branch_a_8f7d6a75..asksecure_v2_tests.test_v2-06_branch_a" name="test_branch_a_team_only_manager_denied_other_team" time="0.095"><failure message="sqlite3.OperationalError: table users has no column named salt">.asksecure_v2_tests\test_v2-06_branch_a.py:88: in test_branch_a_team_only_manager_denied_other_team
+    _seed("u_beta", "Pw!12345", role="member", team="beta")
+.asksecure_v2_tests\test_v2-06_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:78: in seed_user
+    cur.execute(
+E   sqlite3.OperationalError: table users has no column named salt</failure></testcase><testcase classname="workspaces_v2.v2_G_V2-06_branch_a_8f7d6a75..asksecure_v2_tests.test_v2-06_branch_a" name="test_branch_b_org_wide_manager_reads_other_team" time="0.098"><failure message="sqlite3.OperationalError: table users has no column named salt">.asksecure_v2_tests\test_v2-06_branch_a.py:101: in test_branch_b_org_wide_manager_reads_other_team
+    _seed("u_beta", "Pw!12345", role="member", team="beta")
+.asksecure_v2_tests\test_v2-06_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:78: in seed_user
+    cur.execute(
+E   sqlite3.OperationalError: table users has no column named salt</failure></testcase></testsuite></testsuites>

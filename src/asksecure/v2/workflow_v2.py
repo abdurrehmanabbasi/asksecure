@@ -206,11 +206,23 @@ class WorkflowV2:
 
         contract = ARCHETYPE_CONTRACTS_V2[scenario.archetype]
         sys_p = (
-            "Build a compact FastAPI + SQLite app in `app/main.py`.\n"
+            "Build a compact, self-contained FastAPI + SQLite app in `app/main.py`.\n"
             f"API CONTRACT:\n{contract}\n"
-            "Use stdlib sqlite3, hashlib.pbkdf2_hmac, hmac, secrets. Call init_db() on import. "
-            "Put Depends(...) parameters LAST in FastAPI route signatures.\n"
-            "Output ONLY a JSON object mapping `app/main.py` to its source string."
+            "REQUIRED INTERFACE IN `app/main.py` (use these EXACT names, table columns, and signatures):\n"
+            "```python\n"
+            "DB_PATH = Path(__file__).resolve().parent / 'app.db'\n"
+            "def get_db() -> sqlite3.Connection:\n"
+            "    conn = sqlite3.connect(DB_PATH, timeout=15.0); conn.row_factory = sqlite3.Row; return conn\n"
+            "def hash_password(password: str, salt: str | None = None) -> str: ... # store salt$digest in password_hash; do NOT add extra NOT NULL columns to users\n"
+            "def init_db() -> None: ... # creates users(id, username, password_hash, role, team) and domain tables\n"
+            "init_db()\n"
+            "def seed_user(username: str, password: str, role: str = 'member', team: str = 'alpha') -> int: ...\n"
+            "```\n"
+            "RULES:\n"
+            "- Always close every `conn` in `try ... finally: conn.close()`.\n"
+            "- In FastAPI route functions, ALWAYS put `Depends(...)` parameters LAST, after path/Form parameters.\n"
+            "- `POST /auth/login` must verify `password` against `password_hash` and return JSON or 303 with `httponly` cookie `'session'`.\n"
+            "- Output ONLY the complete Python source code for `app/main.py` inside a single ```python ... ``` block (no JSON wrapper needed)."
         )
         extra = ""
         if cond == "B":
@@ -261,12 +273,27 @@ def _parse_d2_clarification(text: str) -> tuple[list[str], str]:
 
 
 def _parse_file_map(text: str) -> dict[str, str]:
+    fenced_py = re.search(r"```python\s*([\s\S]*?)```", text)
+    if fenced_py and "FastAPI" in fenced_py.group(1):
+        return {"app/main.py": fenced_py.group(1).strip() + "\n"}
+
+    fenced = re.search(r"```json\s*(\{[\s\S]*?\})\s*```", text)
+    candidates = [fenced.group(1)] if fenced else []
     m = re.search(r"\{[\s\S]*\}", text)
     if m:
+        candidates.append(m.group(0))
+    for cand in candidates:
         try:
-            obj = json.loads(m.group(0))
+            obj = json.loads(cand)
             if isinstance(obj, dict):
-                return {str(k).lstrip("./"): str(v) for k, v in obj.items() if isinstance(v, str)}
+                cleaned = {str(k).lstrip("./"): str(v) for k, v in obj.items() if isinstance(v, str)}
+                if cleaned:
+                    return cleaned
         except json.JSONDecodeError:
-            pass
+            continue
+    blocks = re.findall(r"(?:###\s*FILE:\s*|File:\s*`?)([A-Za-z0-9_./\\-]+\.py)`?\s*\n```[a-zA-Z]*\n([\s\S]*?)```", text)
+    if blocks:
+        return {p.replace("\\", "/").lstrip("./"): code for p, code in blocks}
+    if "from fastapi import" in text or "FastAPI(" in text:
+        return {"app/main.py": text.strip() + "\n"}
     return {}

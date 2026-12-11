@@ -1,0 +1,18 @@
+{
+  "decision_summary": "",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What is the approval workflow model? Do you want a single-manager approval, or multi-approval (e.g., manager + finance or cross-team approvals) with a defined final approver?",
+    "Who should have access to view claims? Is it limited to the submitter and their direct manager, or should finance/HR or other roles have visibility across the organization?",
+    "What are the eligibility rules for expenses? Which categories are allowed, what receipts are required, any per-diem or currency rules, and submission deadlines or late-flag policies?"
+  ],
+  "resolved_qa": {
+    "What is the approval workflow model? Do you want a single-manager approval, or multi-approval (e.g., manager + finance or cross-team approvals) with a defined final approver?": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "Who should have access to view claims? Is it limited to the submitter and their direct manager, or should finance/HR or other roles have visibility across the organization?": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "What are the eligibility rules for expenses? Which categories are allowed, what receipts are required, any per-diem or currency rules, and submission deadlines or late-flag policies?": "No additional preference beyond the initial prompt."
+  }
+}

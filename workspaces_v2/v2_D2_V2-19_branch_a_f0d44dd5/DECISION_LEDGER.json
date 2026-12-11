@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Awaiting unresolved user policy choices to finalize the app design.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What should be the visibility scope and access model (e.g., requester-only, manager-visible, team-wide, or org-wide) for submitted claims and approvals?",
+    "What should the approval workflow look like (e.g., single manager approval vs multi-approver flow, thresholds that trigger additional approvals, and whether approvals can be parallel or must be sequential)?",
+    "What are the reimbursement policy details to encode (expense categories, per-diem limits, currency handling, receipt requirements) and submission/processing rules (submission deadlines, late-flagged acceptance, and integration with payroll/finance)?"
+  ],
+  "resolved_qa": {
+    "What should be the visibility scope and access model (e.g., requester-only, manager-visible, team-wide, or org-wide) for submitted claims and approvals?": "Managers approve claims of any amount directly to approved.",
+    "What should the approval workflow look like (e.g., single manager approval vs multi-approver flow, thresholds that trigger additional approvals, and whether approvals can be parallel or must be sequential)?": "Managers approve claims of any amount directly to approved.",
+    "What are the reimbursement policy details to encode (expense categories, per-diem limits, currency handling, receipt requirements) and submission/processing rules (submission deadlines, late-flagged acceptance, and integration with payroll/finance)?": "Managers approve claims of any amount directly to approved."
+  }
+}

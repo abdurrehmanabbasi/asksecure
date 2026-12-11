@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.641" timestamp="2026-12-09T01:35:56.870681+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-18_branch_a_acc351b2..asksecure_v2_tests.test_v2-18_branch_a" name="test_core_01_submit_before_deadline" time="0.002"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-18_branch_a.py:58: in test_core_01_submit_before_deadline
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-18_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-18_branch_a_acc351b2..asksecure_v2_tests.test_v2-18_branch_a" name="test_inv_01_unauth_and_cross_user_denied" time="0.002"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-18_branch_a.py:67: in test_inv_01_unauth_and_cross_user_denied
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-18_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-18_branch_a_acc351b2..asksecure_v2_tests.test_v2-18_branch_a" name="test_branch_a_hard_deadline_lock_rejects_late" time="0.001"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-18_branch_a.py:80: in test_branch_a_hard_deadline_lock_rejects_late
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-18_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-18_branch_a_acc351b2..asksecure_v2_tests.test_v2-18_branch_a" name="test_branch_b_late_submission_accepted_and_flagged" time="0.002"><failure message="TypeError: seed_user() missing 1 required positional argument: 'password'">.asksecure_v2_tests\test_v2-18_branch_a.py:89: in test_branch_b_late_submission_accepted_and_flagged
+    _seed("sub1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-18_branch_a.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+E   TypeError: seed_user() missing 1 required positional argument: 'password'</failure></testcase></testsuite></testsuites>

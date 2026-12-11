@@ -11,7 +11,7 @@ from typing import Iterable
 
 from asksecure.llm.client import LLMClient
 from asksecure.master_log import MasterLog
-from asksecure.v2.schemas_v2 import RunResultV2, ScenarioV2
+from asksecure.v2.schemas_v2 import RunResultV2, ScenarioV2, VerificationV2
 from asksecure.v2.workflow_v2 import WorkflowV2
 
 DEFAULT_V2_BENCH = Path("data") / "asksecure_bench_v2.json"
@@ -111,17 +111,53 @@ class ExperimentRunnerV2:
         split: str = "held_out",
         conditions: Iterable[str] = ("B", "G", "D2"),
         repeats: int = 1,
+        resume: bool = False,
         record_master_log: bool = True,
     ) -> tuple[list[RunResultV2], dict[str, dict[str, float]], Path]:
         scenarios = load_v2_scenarios(split=split)
         units = expand_evaluation_units(scenarios)
         conds = [c.upper() for c in conditions]
-        results: list[RunResultV2] = []
+        tag = "dryrun" if self.llm.is_dry_run else self.llm.provider
+        ckpt_path = self.results_dir / f"eval_v2_{split}_{tag}.checkpoint.jsonl"
 
-        for _rep in range(repeats):
+        results: list[RunResultV2] = []
+        done_keys: set[tuple[int, str, str, str]] = set()
+        if resume and ckpt_path.exists():
+            for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                rep_idx = int(rec.pop("_rep", 0))
+                ver_raw = rec.pop("verification")
+                ver_clean = {k: ver_raw[k] for k in ("core_passed", "core_total", "invariants_passed", "invariants_total", "selected_branch_passed", "selected_branch_total", "opposite_branch_passed", "opposite_branch_total", "details")}
+                rr = RunResultV2(verification=VerificationV2(**ver_clean), **rec)
+                results.append(rr)
+                done_keys.add((rep_idx, rr.condition, rr.scenario_id, rr.branch_id))
+            print(f"[v2] Resuming from checkpoint: {len(results)} completed runs loaded.")
+        elif ckpt_path.exists() and not resume:
+            ckpt_path.unlink()
+
+        total_planned = repeats * len(conds) * len(units)
+        idx = 0
+        for rep_idx in range(repeats):
             for cond in conds:
                 for sc, branch_id in units:
-                    results.append(self.workflow.run(sc, branch_id=branch_id, condition=cond))
+                    idx += 1
+                    key = (rep_idx, cond, sc.id, branch_id)
+                    if key in done_keys:
+                        continue
+                    rr = self.workflow.run(sc, branch_id=branch_id, condition=cond)
+                    results.append(rr)
+                    row = rr.to_dict()
+                    row["_rep"] = rep_idx
+                    with ckpt_path.open("a", encoding="utf-8") as cf:
+                        cf.write(json.dumps(row) + "\n")
+                    print(
+                        f"[v2 {idx}/{total_planned}] {cond} {sc.id} ({branch_id}) | "
+                        f"conformance={rr.verification.conformance} | wrong_branch={rr.verification.wrong_branch_matched} | "
+                        f"cost=${rr.estimated_cost_usd:.4f}",
+                        flush=True,
+                    )
 
         summary = summarize_v2(results)
         paired = {}
@@ -131,7 +167,6 @@ class ExperimentRunnerV2:
             paired["D2_vs_B"] = paired_mcnemar(results, "D2", "B")
 
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        tag = "dryrun" if self.llm.is_dry_run else self.llm.provider
         out_json = self.results_dir / f"eval_v2_{split}_{tag}_{ts}.json"
         out_json.write_text(
             json.dumps(

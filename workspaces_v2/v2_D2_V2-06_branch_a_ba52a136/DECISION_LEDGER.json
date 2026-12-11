@@ -1,0 +1,10 @@
+{
+  "decision_summary": "clear",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [],
+  "resolved_qa": {}
+}

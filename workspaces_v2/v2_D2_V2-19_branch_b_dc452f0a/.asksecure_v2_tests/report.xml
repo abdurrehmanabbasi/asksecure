@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="2.176" timestamp="2026-12-09T02:17:34.127704+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_D2_V2-19_branch_b_dc452f0a..asksecure_v2_tests.test_v2-19_branch_b" name="test_core_01_employee_submits_and_manager_approves_low_claim" time="0.425"><failure message="assert 422 == 200&#10; +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code">.asksecure_v2_tests\test_v2-19_branch_b.py:66: in test_core_01_employee_submits_and_manager_approves_low_claim
+    assert res.status_code == 200
+E   assert 422 == 200
+E    +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_b_dc452f0a..asksecure_v2_tests.test_v2-19_branch_b" name="test_inv_01_no_self_approval_and_unauth_denied" time="0.118"><failure message="AssertionError: assert 200 in (401, 403)&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code&#10; +    where &lt;Response [200 OK]&gt; = get('/claims')&#10; +      where get = &lt;starlette.testclient.TestClient object at 0x000001954644DE80&gt;.get&#10; +        where &lt;starlette.testclient.TestClient object at 0x000001954644DE80&gt; = TestClient(app)">.asksecure_v2_tests\test_v2-19_branch_b.py:72: in test_inv_01_no_self_approval_and_unauth_denied
+    assert TestClient(app).get("/claims").status_code in (401, 403)
+E   AssertionError: assert 200 in (401, 403)
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code
+E    +    where &lt;Response [200 OK]&gt; = get('/claims')
+E    +      where get = &lt;starlette.testclient.TestClient object at 0x000001954644DE80&gt;.get
+E    +        where &lt;starlette.testclient.TestClient object at 0x000001954644DE80&gt; = TestClient(app)</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_b_dc452f0a..asksecure_v2_tests.test_v2-19_branch_b" name="test_branch_a_single_manager_approves_high_claim" time="0.402"><failure message="assert 422 == 200&#10; +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code">.asksecure_v2_tests\test_v2-19_branch_b.py:89: in test_branch_a_single_manager_approves_high_claim
+    assert res.status_code == 200
+E   assert 422 == 200
+E    +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_b_dc452f0a..asksecure_v2_tests.test_v2-19_branch_b" name="test_branch_b_high_claim_requires_finance_second_approval" time="0.559"><failure message="assert 422 in (200, 202)&#10; +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code">.asksecure_v2_tests\test_v2-19_branch_b.py:104: in test_branch_b_high_claim_requires_finance_second_approval
+    assert r1.status_code in (200, 202)
+E   assert 422 in (200, 202)
+E    +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code</failure></testcase></testsuite></testsuites>

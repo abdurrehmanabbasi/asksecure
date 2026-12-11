@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.727" timestamp="2026-12-09T02:38:41.763830+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="" name="workspaces_v2.v2_B_V2-14_branch_a_03aa52ac..asksecure_v2_tests.test_v2-14_branch_a" time="0.000"><error message="collection failure">.asksecure_v2_tests\test_v2-14_branch_a.py:15: in &lt;module&gt;
+    app_mod = importlib.import_module("app.main")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:999: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+app\main.py:142: in &lt;module&gt;
+    async def get_current_user_dependency(session: Optional[str] = DependsDummy()) -&gt; Optional[dict]:
+                                                                   ^^^^^^^^^^^^
+E   NameError: name 'DependsDummy' is not defined</error></testcase></testsuite></testsuites>
