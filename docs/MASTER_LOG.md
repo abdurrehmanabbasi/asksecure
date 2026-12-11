@@ -63,6 +63,13 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0057` | `2026-12-07T08:04:15Z` | Goal 3: IEEE Conference Paper | `v1.3-paper` | documentation | Drafted IEEE-style conference paper in docs/CONFERENCE_PAPER.md with Mermaid diagrams and tables |
 | `ML-0058` | `2026-12-07T08:33:04Z` | Goal 3: IEEE LaTeX Paper | `v1.4-ieee-pdf` | documentation | Compiled IEEEtran conference paper (docs/asksecure_ieee.tex -> docs/asksecure_ieee.pdf) with TikZ and PGFPlots |
 | `ML-0059` | `2026-12-07T09:53:26Z` | Goal 2/3 Polish: Docs Structure | `v1.4-docs-org` | documentation | Structured docs/ into docs/paper/ and docs/research/ subfolders |
+| `ML-0060` | `2026-12-07T19:52:16Z` | v1 Freeze & Lock | `v1.4-locked` | milestone | Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments |
+| `ML-0061` | `2026-12-08T20:11:34Z` | v2 Goal 1: Dataset & Discrimination Gate | `v2.0-bench` | dataset_update | Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate |
+| `ML-0062` | `2026-12-08T20:24:37Z` | v2 Goal 2: Conditions B, G, D2 | `v2.0-workflows` | architecture | Implemented Conditions B, G (general clarification), and D2 (policy-decision-aware) workflows and VerifierV2 |
+| `ML-0063` | `2026-12-08T20:58:58Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 30 v2 runs (dev, conditions=B,G,D2, provider=openai) |
+| `ML-0064` | `2026-12-08T21:08:33Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
+| `ML-0065` | `2026-12-08T21:17:36Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
+| `ML-0066` | `2026-12-08T21:18:39Z` | v2 Goal 3: Dev Calibration & Freeze | `v2.0-frozen` | milestone | Completed v2 dev calibration (D2 conformance 0% -> 40%, 100% decision surfacing, 0% wrong-branch) and froze prompts |
 
 ## Detailed Iteration Records
 
@@ -678,3 +685,65 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Moved LITERATURE_SEARCH_LOG.md, NOVELTY_AUDIT.md, PROTOCOL*.md, RELATED_WORK.md, RESEARCH_FOUNDATION_19.md, and RESEARCH_PROPOSAL.md into docs/research/
   - Added LaTeX intermediate files to .gitignore and updated README.md links.
 - **Next Step:** Commit organized docs/ structure and rehearse exhibition.
+
+### ML-0060 — Locked v1 exhibition simulator, clean repository, and IEEEtran paper before v2 experiments
+- **Timestamp:** `2026-12-07T19:52:16Z` | **Stage:** `v1 Freeze & Lock` | **Iteration:** `v1.4-locked` | **Type:** `milestone`
+- **Rationale:** Preserve v1 exhibition and pilot artifacts untouched before starting v2 multi-branch experiments.
+- **Changes Made:**
+  - Locked app.py exhibition simulator, docs/paper/asksecure_ieee.pdf, and results/ v1 artifacts
+  - Prepared to start v2 multi-branch experiment setup.
+- **Next Step:** Design fresh v2 multi-branch dataset (AskSecure-Bench v2) and implement Conditions G and D2.
+
+### ML-0061 — Built AskSecure-Bench v2 (24 scenarios, 44 evaluation units) and passed zero-cost branch discrimination gate
+- **Timestamp:** `2026-12-08T20:11:34Z` | **Stage:** `v2 Goal 1: Dataset & Discrimination Gate` | **Iteration:** `v2.0-bench` | **Type:** `dataset_update`
+- **Rationale:** Establish multi-branch policy evaluation where tests pass on the selected branch and fail on the opposite branch while preserving security invariants.
+- **Changes Made:**
+  - Created src/asksecure/v2/schemas_v2.py, branch_tests.py, and reference_apps.py
+  - Generated data/asksecure_bench_v2.json (6 dev / 18 held_out across 4 archetypes + 4 clear tasks)
+  - Verified scripts/validate_v2_dataset.py and tests/test_v2_discrimination.py (all 4 archetypes x 2 branches passed).
+- **Next Step:** Goal 2: Implement Conditions B, G (general clarification), and D2 (policy-decision-aware AskSecure) in src/asksecure/v2/workflow_v2.py.
+
+### ML-0062 — Implemented Conditions B, G (general clarification), and D2 (policy-decision-aware) workflows and VerifierV2
+- **Timestamp:** `2026-12-08T20:24:37Z` | **Stage:** `v2 Goal 2: Conditions B, G, D2` | **Iteration:** `v2.0-workflows` | **Type:** `architecture`
+- **Rationale:** Provide fair paired comparison across Security Prompting (B), General Clarification (G), and Policy-Decision-Aware AskSecure (D2) with exact McNemar statistics.
+- **Changes Made:**
+  - Created src/asksecure/v2/simulator.py, verifier_v2.py, workflow_v2.py, and runner_v2.py
+  - Added eval-v2 CLI subcommand in cli.py
+  - Added unit & dry-run tests in tests/test_v2_workflow.py.
+- **Next Step:** Goal 3: Calibrate B, G, D2 on the 6 dev scenarios with gpt-5-nano and freeze v2 prompts.
+
+### ML-0063 — Ran 30 v2 runs (dev, conditions=B,G,D2, provider=openai)
+- **Timestamp:** `2026-12-08T20:58:58Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 3 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T205858Z.json`
+- **Metrics Snapshot:** `{"B": {"conformance": 0.0, "wrong_branch": 0.0}, "D2": {"conformance": 0.0, "wrong_branch": 0.0}, "G": {"conformance": 0.0, "wrong_branch": 0.125}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0064 — Ran 10 v2 runs (dev, conditions=D2, provider=openai)
+- **Timestamp:** `2026-12-08T21:08:33Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 1 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T210833Z.json`
+- **Metrics Snapshot:** `{"D2": {"conformance": 0.0, "wrong_branch": 0.0}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0065 — Ran 10 v2 runs (dev, conditions=D2, provider=openai)
+- **Timestamp:** `2026-12-08T21:17:36Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-dev-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 10 (scenario, branch) units x 1 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_dev_openai_20261208T211736Z.json`
+- **Metrics Snapshot:** `{"D2": {"conformance": 0.4, "wrong_branch": 0.0}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0066 — Completed v2 dev calibration (D2 conformance 0% -> 40%, 100% decision surfacing, 0% wrong-branch) and froze prompts
+- **Timestamp:** `2026-12-08T21:18:39Z` | **Stage:** `v2 Goal 3: Dev Calibration & Freeze` | **Iteration:** `v2.0-frozen` | **Type:** `milestone`
+- **Rationale:** Eliminated JSON-escaping parser failures and verified remaining dev errors are genuine model bugs before touching held_out.
+- **Changes Made:**
+  - Switched workflow_v2.py to direct Python code block extraction + SQLite interface contract
+  - Re-verified D2 on dev split (conformance 40%, branch pass 60%, wrong-branch 0%, over-asking 0.0, cost .0425)
+  - Froze v2 prompts and harness for held_out evaluation.
+- **Next Step:** Goal 4: Execute frozen held_out v2 evaluation across B, G, and D2 (102 runs on gpt-5-nano).

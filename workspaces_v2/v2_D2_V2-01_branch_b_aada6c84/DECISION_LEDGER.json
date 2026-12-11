@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Unclear policy choices needed for visibility scope, access control, and data retention. Proceed by clarifying: who may view/edit incident notes, and how long/how they can be retained/exported.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Should incident notes be team-only (engineers/managers within the team) or organization-wide with role-based access controls (RBAC)?",
+    "Who should be able to view and who should be able to edit notes (e.g., engineers only, managers only, or both with different permissions)? Should there be versioning, comments, and audit trails?",
+    "What are the data retention and export requirements (retention period, archiving, legal holds, and whether notes can be exported or shared outside the org)?"
+  ],
+  "resolved_qa": {
+    "Should incident notes be team-only (engineers/managers within the team) or organization-wide with role-based access controls (RBAC)?": "Managers can read incident notes across all engineering teams.",
+    "Who should be able to view and who should be able to edit notes (e.g., engineers only, managers only, or both with different permissions)? Should there be versioning, comments, and audit trails?": "Managers can read incident notes across all engineering teams.",
+    "What are the data retention and export requirements (retention period, archiving, legal holds, and whether notes can be exported or shared outside the org)?": "No additional preference beyond the initial prompt."
+  }
+}

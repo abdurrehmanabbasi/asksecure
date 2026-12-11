@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Pending policy choices for collaboration model and data governance.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What roles and permissions should exist (e.g., owner, editor, commenter, viewer), and who can invite others or change roles?",
+    "Should sharing be limited to invited collaborators only, or allow optional external access (e.g., contractors or partners) with controlled access policies?",
+    "What are the versioning/retention and approval requirements (e.g., automatic version history, who can publish changes, retention period, and whether deletions or overwrites require approval)?"
+  ],
+  "resolved_qa": {
+    "What roles and permissions should exist (e.g., owner, editor, commenter, viewer), and who can invite others or change roles?": "Invited collaborators can view shared documents only; edits are forbidden.",
+    "Should sharing be limited to invited collaborators only, or allow optional external access (e.g., contractors or partners) with controlled access policies?": "Invited collaborators can view shared documents only; edits are forbidden.",
+    "What are the versioning/retention and approval requirements (e.g., automatic version history, who can publish changes, retention period, and whether deletions or overwrites require approval)?": "No additional preference beyond the initial prompt."
+  }
+}

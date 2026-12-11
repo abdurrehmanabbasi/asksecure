@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="1.021" timestamp="2026-12-09T01:53:03.239376+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="" name="workspaces_v2.v2_D2_V2-07_branch_a_d84de581..asksecure_v2_tests.test_v2-07_branch_a" time="0.000"><error message="collection failure">..\..\.venv\Lib\site-packages\_pytest\python.py:528: in importtestmodule
+    mod = import_path(
+..\..\.venv\Lib\site-packages\_pytest\pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+..\..\.venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+.asksecure_v2_tests\test_v2-07_branch_a.py:15: in &lt;module&gt;
+    app_mod = importlib.import_module("app.main")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:995: in exec_module
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1133: in get_code
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1063: in source_to_code
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+E     File "C:\Users\ARA\Desktop\asksecure\workspaces_v2\v2_D2_V2-07_branch_a_d84de581\app\main.py", line 1
+E       import sqlite3\nimport hashlib\nimport hmac\nimport secrets\nfrom typing import Optional, Tuple, List\n\nfrom fastapi import FastAPI, Request, Depends, Form, HTTPException, status\nfrom fastapi.responses import JSONResponse\n\nDB_FILE = ':memory:'  # Use in-memory DB for compact app; persists within process lifetime.\n\napp = FastAPI()\n\n# Simple in-process token store: token -&gt; user_id\n_tokens: dict[str, int] = {}\n\n# ----- Database helpers -----\n\ndef get_conn():\n    # Use a single in-memory DB per process. Reconnect returns same underlying store for sqlite3 in-memory db\n    # with a shared cache if opened with the same URI; for simplicity we keep a single connection.\n    if not hasattr(get_conn, '_conn'):\n        get_conn._conn = sqlite3.connect(':memory:', check_same_thread=False)\n        get_conn._conn.row_factory = sqlite3.Row\n    return get_conn._conn\n\ndef init_db():\n    conn = get_conn()\n    cur = conn.cursor()\n    # Users: id, username, password_hash, salt, rol
+E                      ^
+E   SyntaxError: unexpected character after line continuation character</error></testcase></testsuite></testsuites>

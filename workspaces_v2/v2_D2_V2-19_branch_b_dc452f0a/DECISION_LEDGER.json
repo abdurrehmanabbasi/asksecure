@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "1) What should the approval workflow be? (single-manager approval vs multi-step approvals (e.g., manager then finance) or parallel approvals)",
+    "2) What level of visibility/access is allowed? (employees can view only their own claims vs managers/finance can view all claims or specific groups)",
+    "3) How should expense policies be enforced? (automatic enforcement of allowable categories and caps per trip/claim vs manual review with policy nudges)"
+  ],
+  "resolved_qa": {
+    "1) What should the approval workflow be? (single-manager approval vs multi-step approvals (e.g., manager then finance) or parallel approvals)": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "2) What level of visibility/access is allowed? (employees can view only their own claims vs managers/finance can view all claims or specific groups)": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "3) How should expense policies be enforced? (automatic enforcement of allowable categories and caps per trip/claim vs manual review with policy nudges)": "No additional preference beyond the initial prompt."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending explicit policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "1) What should be the data visibility scope for travel stipend claims (e.g., employee-only, direct manager, finance, HR, org-wide)?",
+    "2) What is the intended approval workflow (single-manager approval vs multi-step approvals including finance/compliance, and any auto-approval thresholds or escalation rules)?",
+    "3) What are the eligibility and expense rules (per diem vs actuals, maximums/limits per trip or category, required supporting documents, currency handling, and retention/audit requirements)"
+  ],
+  "resolved_qa": {
+    "1) What should be the data visibility scope for travel stipend claims (e.g., employee-only, direct manager, finance, HR, org-wide)?": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "2) What is the intended approval workflow (single-manager approval vs multi-step approvals including finance/compliance, and any auto-approval thresholds or escalation rules)?": "Claims over 500 require manager review (pending_finance) followed by finance approval.",
+    "3) What are the eligibility and expense rules (per diem vs actuals, maximums/limits per trip or category, required supporting documents, currency handling, and retention/audit requirements)": "No additional preference beyond the initial prompt."
+  }
+}

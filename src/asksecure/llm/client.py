@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
@@ -120,11 +121,13 @@ class LLMClient:
             env_var = "OPENROUTER_API_KEY" if self.provider == "openrouter" else "OPENAI_API_KEY"
             raise RuntimeError(f"{env_var} is required for provider='{self.provider}'. Set it in .env or environment.")
 
+        safe_sys = system_prompt.encode("utf-8", "replace").decode("utf-8")
+        safe_usr = user_prompt.encode("utf-8", "replace").decode("utf-8")
         payload: dict = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
+                {"role": "system", "content": safe_sys},
+                {"role": "user", "content": safe_usr},
             ],
         }
         # GPT-5 / o-series reasoning models may reject custom temperature values
@@ -147,8 +150,12 @@ class LLMClient:
             headers=headers,
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")[:500]
+            raise RuntimeError(f"{self.provider} HTTP {exc.code}: {err_body}") from exc
         text = body["choices"][0]["message"]["content"]
         usage = body.get("usage", {})
         p_tok = int(usage.get("prompt_tokens", 0))

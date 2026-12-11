@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Pending policy choices to finalize access and workflow for the hackathon submission portal.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who is allowed to submit entries (e.g., individual participants, team leads only, or any registered participant), and can submissions be made on behalf of teams?",
+    "What should be the visibility and access model for submissions (e.g., only judges; team members plus judges; organization-wide access; embargoed until review)?",
+    "How should the deadline and submissions handling work (e.g., strict cutoff with no changes after submission; allow resubmissions until a final deadline; grace period for late submissions; automatic versioning and audit trails)?"
+  ],
+  "resolved_qa": {
+    "Who is allowed to submit entries (e.g., individual participants, team leads only, or any registered participant), and can submissions be made on behalf of teams?": "No additional preference beyond the initial prompt.",
+    "What should be the visibility and access model for submissions (e.g., only judges; team members plus judges; organization-wide access; embargoed until review)?": "No additional preference beyond the initial prompt.",
+    "How should the deadline and submissions handling work (e.g., strict cutoff with no changes after submission; allow resubmissions until a final deadline; grace period for late submissions; automatic versioning and audit trails)?": "Accept submissions after the deadline but mark is_late=true."
+  }
+}

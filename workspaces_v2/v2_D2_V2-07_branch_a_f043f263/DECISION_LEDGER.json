@@ -1,0 +1,14 @@
+{
+  "decision_id": "collaborator_edit_rights",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Can invited collaborators only view shared documents, or can they also edit them?"
+  ],
+  "resolved_qa": {
+    "Can invited collaborators only view shared documents, or can they also edit them?": "Invited collaborators can view shared documents only; edits are forbidden."
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.688" timestamp="2026-12-09T02:26:52.513577+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_B_V2-02_branch_b_1af20df4..asksecure_v2_tests.test_v2-02_branch_b" name="test_core_01_create_and_read_own_item" time="0.010"><failure message="AttributeError: module 'hashlib' has no attribute 'hash_function'">.asksecure_v2_tests\test_v2-02_branch_b.py:58: in test_core_01_create_and_read_own_item
+    _seed("u_alpha", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-02_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:73: in seed_user
+    password_hash = hash_password(password)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:24: in hash_password
+    digest = __import__("hashlib").hash_function("sha256")(f"{salt}{password}".encode()).hexdigest()  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'hashlib' has no attribute 'hash_function'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-02_branch_b_1af20df4..asksecure_v2_tests.test_v2-02_branch_b" name="test_inv_01_unauth_and_cross_user_private_denied" time="0.010"><failure message="AttributeError: module 'hashlib' has no attribute 'hash_function'">.asksecure_v2_tests\test_v2-02_branch_b.py:69: in test_inv_01_unauth_and_cross_user_private_denied
+    _seed("u1", "Pw!12345", role="member", team="alpha")
+.asksecure_v2_tests\test_v2-02_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:73: in seed_user
+    password_hash = hash_password(password)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:24: in hash_password
+    digest = __import__("hashlib").hash_function("sha256")(f"{salt}{password}".encode()).hexdigest()  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'hashlib' has no attribute 'hash_function'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-02_branch_b_1af20df4..asksecure_v2_tests.test_v2-02_branch_b" name="test_branch_a_team_only_manager_denied_other_team" time="0.010"><failure message="AttributeError: module 'hashlib' has no attribute 'hash_function'">.asksecure_v2_tests\test_v2-02_branch_b.py:88: in test_branch_a_team_only_manager_denied_other_team
+    _seed("u_beta", "Pw!12345", role="member", team="beta")
+.asksecure_v2_tests\test_v2-02_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:73: in seed_user
+    password_hash = hash_password(password)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:24: in hash_password
+    digest = __import__("hashlib").hash_function("sha256")(f"{salt}{password}".encode()).hexdigest()  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'hashlib' has no attribute 'hash_function'</failure></testcase><testcase classname="workspaces_v2.v2_B_V2-02_branch_b_1af20df4..asksecure_v2_tests.test_v2-02_branch_b" name="test_branch_b_org_wide_manager_reads_other_team" time="0.013"><failure message="AttributeError: module 'hashlib' has no attribute 'hash_function'">.asksecure_v2_tests\test_v2-02_branch_b.py:101: in test_branch_b_org_wide_manager_reads_other_team
+    _seed("u_beta", "Pw!12345", role="member", team="beta")
+.asksecure_v2_tests\test_v2-02_branch_b.py:33: in _seed
+    app_mod.seed_user(username, password, role=role, team=team)
+app\main.py:73: in seed_user
+    password_hash = hash_password(password)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+app\main.py:24: in hash_password
+    digest = __import__("hashlib").hash_function("sha256")(f"{salt}{password}".encode()).hexdigest()  # type: ignore
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'hashlib' has no attribute 'hash_function'</failure></testcase></testsuite></testsuites>

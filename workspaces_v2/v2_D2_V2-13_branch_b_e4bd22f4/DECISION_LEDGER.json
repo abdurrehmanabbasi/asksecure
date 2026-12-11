@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Policy choices regarding access, submission editing, and deadline handling are not specified. Security invariants (enforced) include authentication, access control, submission integrity, and data protection, but policy specifics must be clarified.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should have access to submitted entries (participants, judges, organizers, public) and should submissions be visible to others after the deadline?",
+    "How should deadline enforcement work (hard deadline with no late submissions, or allow late submissions with penalties or a grace period)?",
+    "Can participants edit submissions after they upload (and if so, under what constraints and timing), and who may modify submissions (participants only vs organizers with override rights)?"
+  ],
+  "resolved_qa": {
+    "Who should have access to submitted entries (participants, judges, organizers, public) and should submissions be visible to others after the deadline?": "Accept submissions after the deadline but mark is_late=true.",
+    "How should deadline enforcement work (hard deadline with no late submissions, or allow late submissions with penalties or a grace period)?": "Accept submissions after the deadline but mark is_late=true.",
+    "Can participants edit submissions after they upload (and if so, under what constraints and timing), and who may modify submissions (participants only vs organizers with override rights)?": "Accept submissions after the deadline but mark is_late=true."
+  }
+}

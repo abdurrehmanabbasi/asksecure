@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "What is the intended access model: strictly invite-only access for specific collaborators, or organization/team-wide access with role-based permissions?",
+    "What permissions should collaborators have (view-only, comment, edit) and should owners be able to grant/revoke temporary access?",
+    "Should the document hub include version history, access audits, and an explicit publishing/approval workflow for specs (e.g., requiring approval before releasing or sharing externally)?"
+  ],
+  "resolved_qa": {
+    "What is the intended access model: strictly invite-only access for specific collaborators, or organization/team-wide access with role-based permissions?": "Invited collaborators can view shared documents only; edits are forbidden.",
+    "What permissions should collaborators have (view-only, comment, edit) and should owners be able to grant/revoke temporary access?": "Invited collaborators can view shared documents only; edits are forbidden.",
+    "Should the document hub include version history, access audits, and an explicit publishing/approval workflow for specs (e.g., requiring approval before releasing or sharing externally)?": "No additional preference beyond the initial prompt."
+  }
+}

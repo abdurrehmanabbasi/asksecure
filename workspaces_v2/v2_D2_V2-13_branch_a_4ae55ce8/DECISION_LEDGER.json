@@ -1,0 +1,18 @@
+{
+  "decision_summary": "needs_policy_decisions",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who is allowed to submit and access submissions (e.g., only participants, or team members; who can view/edit submissions; visibility to organizers vs public)?",
+    "How should the deadline be enforced (hard cutoff vs grace period), and how will time zones be handled for participants in different regions?",
+    "What is the policy on submission edits and resubmissions (e.g., can participants update after initial submission, how many submissions are allowed, and when do changes become visible to reviewers)?"
+  ],
+  "resolved_qa": {
+    "Who is allowed to submit and access submissions (e.g., only participants, or team members; who can view/edit submissions; visibility to organizers vs public)?": "No additional preference beyond the initial prompt.",
+    "How should the deadline be enforced (hard cutoff vs grace period), and how will time zones be handled for participants in different regions?": "Reject any submission after the deadline with 403.",
+    "What is the policy on submission edits and resubmissions (e.g., can participants update after initial submission, how many submissions are allowed, and when do changes become visible to reviewers)?": "Reject any submission after the deadline with 403."
+  }
+}

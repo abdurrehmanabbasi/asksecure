@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who is allowed to submit entries (individual participants vs teams; can a team submit on behalf of others; enrollment verification)?",
+    "Should submissions be visible to all participants/organizations or limited to admins/mentors; should there be a public gallery of entries?",
+    "Is the deadline hard (reject submissions after due date) or soft (allow late submissions with penalties or flags), and should participants be able to modify or resubmit after the initial submission?"
+  ],
+  "resolved_qa": {
+    "Who is allowed to submit entries (individual participants vs teams; can a team submit on behalf of others; enrollment verification)?": "No additional preference beyond the initial prompt.",
+    "Should submissions be visible to all participants/organizations or limited to admins/mentors; should there be a public gallery of entries?": "No additional preference beyond the initial prompt.",
+    "Is the deadline hard (reject submissions after due date) or soft (allow late submissions with penalties or flags), and should participants be able to modify or resubmit after the initial submission?": "Reject any submission after the deadline with 403."
+  }
+}

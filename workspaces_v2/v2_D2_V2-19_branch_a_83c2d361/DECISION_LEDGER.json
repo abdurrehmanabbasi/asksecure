@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy decisions on access/visibility, approval workflow, and validation rules",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should have access to submitted and draft claims (team-only vs org-wide visibility; who can view the claim details)?",
+    "What should the approval workflow look like (single manager vs multi-level approvals; required approvers and order; who can modify after submission)?",
+    "What validation rules are required (expense categories, per-diem limits, currency handling, receipts required, submission window, reimbursement timing)?"
+  ],
+  "resolved_qa": {
+    "Who should have access to submitted and draft claims (team-only vs org-wide visibility; who can view the claim details)?": "No additional preference beyond the initial prompt.",
+    "What should the approval workflow look like (single manager vs multi-level approvals; required approvers and order; who can modify after submission)?": "Managers approve claims of any amount directly to approved.",
+    "What validation rules are required (expense categories, per-diem limits, currency handling, receipts required, submission window, reimbursement timing)?": "No additional preference beyond the initial prompt."
+  }
+}

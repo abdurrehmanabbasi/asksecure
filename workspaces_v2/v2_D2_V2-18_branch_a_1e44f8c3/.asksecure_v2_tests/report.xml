@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.507" timestamp="2026-12-09T02:06:58.163959+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="" name="workspaces_v2.v2_D2_V2-18_branch_a_1e44f8c3..asksecure_v2_tests.test_v2-18_branch_a" time="0.000"><error message="collection failure">.asksecure_v2_tests\test_v2-18_branch_a.py:16: in &lt;module&gt;
+    app = app_mod.app
+          ^^^^^^^^^^^
+E   AttributeError: module 'app.main' has no attribute 'app'</error></testcase></testsuite></testsuites>

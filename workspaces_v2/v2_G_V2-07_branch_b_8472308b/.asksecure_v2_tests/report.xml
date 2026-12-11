@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.602" timestamp="2026-12-09T01:45:06.419227+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="" name="workspaces_v2.v2_G_V2-07_branch_b_8472308b..asksecure_v2_tests.test_v2-07_branch_b" time="0.000"><error message="collection failure">.asksecure_v2_tests\test_v2-07_branch_b.py:18: in &lt;module&gt;
+    app_mod.init_db()
+E   TypeError: init_db() missing 1 required positional argument: 'conn'</error></testcase></testsuite></testsuites>

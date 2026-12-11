@@ -1,0 +1,14 @@
+{
+  "decision_id": "late_submission_policy",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "After the deadline passes, should late submissions be rejected or accepted with a late flag?"
+  ],
+  "resolved_qa": {
+    "After the deadline passes, should late submissions be rejected or accepted with a late flag?": "Accept submissions after the deadline but mark is_late=true."
+  }
+}

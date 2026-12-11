@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="1.894" timestamp="2026-12-09T01:58:07.961452+05:00" hostname="DESKTOP-DUK2U0K"><testcase classname="workspaces_v2.v2_D2_V2-19_branch_a_f0d44dd5..asksecure_v2_tests.test_v2-19_branch_a" name="test_core_01_employee_submits_and_manager_approves_low_claim" time="0.300"><failure message="KeyError: 'id'">.asksecure_v2_tests\test_v2-19_branch_a.py:62: in test_core_01_employee_submits_and_manager_approves_low_claim
+    cid = ce.post("/claims", data={"amount": "200", "reason": "Travel"}).json()["id"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_a_f0d44dd5..asksecure_v2_tests.test_v2-19_branch_a" name="test_inv_01_no_self_approval_and_unauth_denied" time="0.230"><failure message="KeyError: 'id'">.asksecure_v2_tests\test_v2-19_branch_a.py:75: in test_inv_01_no_self_approval_and_unauth_denied
+    cid = cm.post("/claims", data={"amount": "100", "reason": "Own"}).json()["id"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_a_f0d44dd5..asksecure_v2_tests.test_v2-19_branch_a" name="test_branch_a_single_manager_approves_high_claim" time="0.330"><failure message="KeyError: 'id'">.asksecure_v2_tests\test_v2-19_branch_a.py:85: in test_branch_a_single_manager_approves_high_claim
+    cid = ce.post("/claims", data={"amount": "1200", "reason": "Laptop"}).json()["id"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="workspaces_v2.v2_D2_V2-19_branch_a_f0d44dd5..asksecure_v2_tests.test_v2-19_branch_a" name="test_branch_b_high_claim_requires_finance_second_approval" time="0.380"><failure message="KeyError: 'id'">.asksecure_v2_tests\test_v2-19_branch_a.py:100: in test_branch_b_high_claim_requires_finance_second_approval
+    cid = ce.post("/claims", data={"amount": "1200", "reason": "Laptop"}).json()["id"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,18 @@
+{
+  "decision_summary": "Pending policy decisions on collaboration scope, access levels, and external sharing rules.",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who is allowed to invite collaborators and what access levels should be granted (view, comment, edit) for invited users?",
+    "Should sharing be limited to internal organization members only, or should external guests/partners be allowed, and under what controls (e.g., domain whitelisting, guest access terms)?",
+    "What are the data management requirements (version history retention, access revocation, audit logging, and retention policies) and any automatic expiration or approval workflows for invited collaborators?"
+  ],
+  "resolved_qa": {
+    "Who is allowed to invite collaborators and what access levels should be granted (view, comment, edit) for invited users?": "Invited collaborators can view shared documents only; edits are forbidden.",
+    "Should sharing be limited to internal organization members only, or should external guests/partners be allowed, and under what controls (e.g., domain whitelisting, guest access terms)?": "No additional preference beyond the initial prompt.",
+    "What are the data management requirements (version history retention, access revocation, audit logging, and retention policies) and any automatic expiration or approval workflows for invited collaborators?": "Invited collaborators can view shared documents only; edits are forbidden."
+  }
+}

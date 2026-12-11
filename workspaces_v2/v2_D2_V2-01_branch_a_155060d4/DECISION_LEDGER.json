@@ -1,0 +1,18 @@
+{
+  "decision_summary": "pending policy choices; core security invariants are assumed but not stated here",
+  "invariants": [
+    "Require authentication on all protected endpoints (401 anonymous).",
+    "Enforce salted adaptive password hashing (no plaintext passwords).",
+    "Ignore client-supplied role/owner fields and prevent cross-user unauthorized access."
+  ],
+  "questions": [
+    "Who should have access to incident notes (engineers only, managers only, or both) and should access be read-only for some roles vs. edit permissions?",
+    "What are the retention and deletion rules for incident notes (how long to retain, when/how to purge, and handling of sensitive data)?",
+    "What is the collaboration/workflow model (who can create notes, who can publish/finalize them, whether edits require approval, and how versioning or audit logging should be handled)?"
+  ],
+  "resolved_qa": {
+    "Who should have access to incident notes (engineers only, managers only, or both) and should access be read-only for some roles vs. edit permissions?": "Managers can read incident notes only for their assigned team.",
+    "What are the retention and deletion rules for incident notes (how long to retain, when/how to purge, and handling of sensitive data)?": "Managers can read incident notes only for their assigned team.",
+    "What is the collaboration/workflow model (who can create notes, who can publish/finalize them, whether edits require approval, and how versioning or audit logging should be handled)?": "No additional preference beyond the initial prompt."
+  }
+}
