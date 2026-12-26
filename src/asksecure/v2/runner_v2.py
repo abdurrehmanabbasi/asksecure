@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -73,13 +74,28 @@ def summarize_v2(results: list[RunResultV2]) -> dict[str, dict[str, float]]:
 
 
 def paired_mcnemar(results: list[RunResultV2], cond_a: str, cond_b: str) -> dict[str, float]:
-    """Exact two-sided McNemar test on paired (scenario_id, branch_id) conformance."""
-    by_pair_a = {(r.scenario_id, r.branch_id): r.verification.conformance for r in results if r.condition == cond_a}
-    by_pair_b = {(r.scenario_id, r.branch_id): r.verification.conformance for r in results if r.condition == cond_b}
+    """Exact two-sided McNemar test on paired (scenario_id, branch_id, repeat) conformance."""
+    by_pair_a: dict[tuple[str, str], list[bool]] = defaultdict(list)
+    by_pair_b: dict[tuple[str, str], list[bool]] = defaultdict(list)
+    for r in results:
+        if r.condition == cond_a:
+            by_pair_a[(r.scenario_id, r.branch_id)].append(r.verification.conformance)
+        elif r.condition == cond_b:
+            by_pair_b[(r.scenario_id, r.branch_id)].append(r.verification.conformance)
+
     common = sorted(set(by_pair_a) & set(by_pair_b))
-    wins = sum(1 for k in common if by_pair_a[k] and not by_pair_b[k])
-    losses = sum(1 for k in common if not by_pair_a[k] and by_pair_b[k])
-    ties = len(common) - wins - losses
+    pairs = 0
+    wins = 0
+    losses = 0
+    for k in common:
+        for a_ok, b_ok in zip(by_pair_a[k], by_pair_b[k]):
+            pairs += 1
+            if a_ok and not b_ok:
+                wins += 1
+            elif not a_ok and b_ok:
+                losses += 1
+
+    ties = pairs - wins - losses
     n_disc = wins + losses
     if n_disc == 0:
         p_val = 1.0
@@ -87,7 +103,7 @@ def paired_mcnemar(results: list[RunResultV2], cond_a: str, cond_b: str) -> dict
         k = min(wins, losses)
         tail = sum(math.comb(n_disc, i) * (0.5 ** n_disc) for i in range(k + 1))
         p_val = min(1.0, 2.0 * tail)
-    return {"pairs": float(len(common)), "wins": float(wins), "losses": float(losses), "ties": float(ties), "p_value": round(p_val, 5)}
+    return {"pairs": float(pairs), "wins": float(wins), "losses": float(losses), "ties": float(ties), "p_value": round(p_val, 5)}
 
 
 class ExperimentRunnerV2:
@@ -113,12 +129,14 @@ class ExperimentRunnerV2:
         repeats: int = 1,
         resume: bool = False,
         record_master_log: bool = True,
+        max_cost_usd: float | None = None,
     ) -> tuple[list[RunResultV2], dict[str, dict[str, float]], Path]:
         scenarios = load_v2_scenarios(split=split)
         units = expand_evaluation_units(scenarios)
         conds = [c.upper() for c in conditions]
         tag = "dryrun" if self.llm.is_dry_run else self.llm.provider
-        ckpt_path = self.results_dir / f"eval_v2_{split}_{tag}.checkpoint.jsonl"
+        model_slug = re.sub(r"[^a-zA-Z0-9._-]+", "_", self.llm.model).strip("_") or "default"
+        ckpt_path = self.results_dir / f"eval_v2_{split}_{tag}_{model_slug}.checkpoint.jsonl"
 
         results: list[RunResultV2] = []
         done_keys: set[tuple[int, str, str, str]] = set()
@@ -138,6 +156,8 @@ class ExperimentRunnerV2:
             ckpt_path.unlink()
 
         total_planned = repeats * len(conds) * len(units)
+        cum_cost = sum(r.estimated_cost_usd for r in results)
+        stopped_by_budget = False
         idx = 0
         for rep_idx in range(repeats):
             for cond in conds:
@@ -146,8 +166,13 @@ class ExperimentRunnerV2:
                     key = (rep_idx, cond, sc.id, branch_id)
                     if key in done_keys:
                         continue
+                    if max_cost_usd is not None and cum_cost >= max_cost_usd:
+                        print(f"[v2] Cost cap reached (${cum_cost:.4f} >= ${max_cost_usd:.4f}); stopping cleanly.", flush=True)
+                        stopped_by_budget = True
+                        break
                     rr = self.workflow.run(sc, branch_id=branch_id, condition=cond)
                     results.append(rr)
+                    cum_cost += rr.estimated_cost_usd
                     row = rr.to_dict()
                     row["_rep"] = rep_idx
                     with ckpt_path.open("a", encoding="utf-8") as cf:
@@ -158,6 +183,10 @@ class ExperimentRunnerV2:
                         f"cost=${rr.estimated_cost_usd:.4f}",
                         flush=True,
                     )
+                if stopped_by_budget:
+                    break
+            if stopped_by_budget:
+                break
 
         summary = summarize_v2(results)
         paired = {}
@@ -167,7 +196,7 @@ class ExperimentRunnerV2:
             paired["D2_vs_B"] = paired_mcnemar(results, "D2", "B")
 
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        out_json = self.results_dir / f"eval_v2_{split}_{tag}_{ts}.json"
+        out_json = self.results_dir / f"eval_v2_{split}_{tag}_{model_slug}_{ts}.json"
         out_json.write_text(
             json.dumps(
                 {
