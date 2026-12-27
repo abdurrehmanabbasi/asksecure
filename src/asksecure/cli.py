@@ -200,6 +200,7 @@ def _cmd_eval_v2(args: argparse.Namespace) -> int:
         repeats=args.repeats,
         resume=args.resume,
         record_master_log=not args.no_log,
+        max_cost_usd=args.max_cost,
     )
     print(f"Completed {len(results)} v2 runs. Saved results to: {out_json}\n")
     print(json.dumps(summary, indent=2))
@@ -274,6 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval2.add_argument("--resume", action="store_true")
     p_eval2.add_argument("--provider", default="dry-run", choices=["dry-run", "openai", "openrouter", "ollama"])
     p_eval2.add_argument("--model", default=None)
+    p_eval2.add_argument("--max-cost", type=float, default=None, help="Optional USD cost cap to stop cleanly")
     p_eval2.add_argument("--no-log", action="store_true")
     p_eval2.set_defaults(func=_cmd_eval_v2)
 

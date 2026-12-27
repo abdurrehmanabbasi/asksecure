@@ -96,10 +96,10 @@ class WorkflowV2:
         files = self._develop(scenario, branch_id, cond, qa, decision_ledger, usage)
         self._write_files(guard, files, caller_role="developer")
 
-        # 3. Verification & Bounded Repair Loop
+        # 3. Verification & Bounded Repair Loop (core + security invariants only; never leak hidden branch tests)
         verification = self.verifier.verify(scenario, branch_id, guard)
         repairs = 0
-        while not verification.conformance and repairs < self.max_repair_cycles:
+        while not (verification.core_ok and verification.invariants_ok) and repairs < self.max_repair_cycles:
             repairs += 1
             files = self._develop(
                 scenario,
@@ -108,8 +108,8 @@ class WorkflowV2:
                 qa,
                 decision_ledger,
                 usage,
-                repair_feedback=verification.to_dict(),
-                branch_for_dryrun=branch_id,
+                repair_feedback=_core_invariant_feedback(verification),
+                branch_for_dryrun=branch_id if cond == "D2" else None,
             )
             self._write_files(guard, files, caller_role="repairer")
             verification = self.verifier.verify(scenario, branch_id, guard)
@@ -174,8 +174,8 @@ class WorkflowV2:
             "Separate SECURITY INVARIANTS (always enforced, NEVER ask about them) from "
             "UNRESOLVED USER POLICY CHOICES (e.g., team-only vs org-wide visibility, view-only vs co-edit, "
             "hard deadline lock vs late-flagged acceptance, single-manager vs dual-finance approval).\n"
-            "If the prompt already specifies the policy choice clearly, return `{\"questions\": [], \"decision_summary\": \"clear\"}`.\n"
-            "Otherwise return a JSON object: `{\"decision_summary\": \"...\", \"questions\": [\"...\" ]}` with at most 3 focused policy-choice questions."
+            "Return `{\"questions\": [], \"decision_summary\": \"clear\"}` ONLY if the prompt explicitly specifies the choice between those policy options (for example, explicitly states team-only vs org-wide, view-only vs co-edit, reject vs flag late, or single-manager vs dual-finance); do NOT ask about secondary features or edge cases when that core choice is stated.\n"
+            "Otherwise return a JSON object: `{\"decision_summary\": \"...\", \"questions\": [\"...\" ]}` with 1 to 3 focused policy-choice questions."
         )
         resp = self.llm.chat(sys_p, f"Request:\n{scenario.initial_prompt}")
         self._track(usage, resp)
@@ -219,6 +219,7 @@ class WorkflowV2:
             "def seed_user(username: str, password: str, role: str = 'member', team: str = 'alpha') -> int: ...\n"
             "```\n"
             "RULES:\n"
+            "- Use ONLY Python standard library (`hashlib`, `hmac`, `secrets`, `sqlite3`) and `fastapi`; do NOT import uninstalled third-party packages (`passlib`, `bcrypt`, `PyJWT`, `sqlalchemy`).\n"
             "- Always close every `conn` in `try ... finally: conn.close()`.\n"
             "- In FastAPI route functions, ALWAYS put `Depends(...)` parameters LAST, after path/Form parameters.\n"
             "- `POST /auth/login` must verify `password` against `password_hash` and return JSON or 303 with `httponly` cookie `'session'`.\n"
@@ -247,6 +248,22 @@ class WorkflowV2:
                 guard.write_file(rel, content, caller_role=caller_role)
             except PolicyViolationError:
                 pass
+
+
+def _core_invariant_feedback(verification: VerificationV2) -> dict[str, Any]:
+    """Return only core functional and security-invariant failures (no hidden branch test leakage)."""
+    filtered = [
+        d
+        for d in verification.details
+        if not d.get("passed", False) and not str(d.get("name", "")).startswith("test_branch_")
+    ]
+    return {
+        "core_passed": verification.core_passed,
+        "core_total": verification.core_total,
+        "invariants_passed": verification.invariants_passed,
+        "invariants_total": verification.invariants_total,
+        "failures": filtered,
+    }
 
 
 def _parse_list(text: str) -> list[str]:

@@ -57,6 +57,10 @@ class VerifierV2:
         xml_path = eval_dir / "report.xml"
         if xml_path.exists():
             xml_path.unlink()
+        # Reset SQLite DB so schema edits during repair are not masked by stale tables
+        db_path = ws / "app" / "app.db"
+        if db_path.exists():
+            db_path.unlink()
 
         test_file.write_text(generate_v2_pytest_source(scenario, branch_id), encoding="utf-8")
         try:

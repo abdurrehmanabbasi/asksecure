@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -25,7 +27,13 @@ class LLMResponse:
 # Approximate USD per 1M tokens (input, output) for cost accounting
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "gpt-5-nano": (0.05, 0.40),
+    "gpt-5-mini": (0.25, 2.00),
+    "gpt-5": (1.25, 10.00),
+    "gpt-5.4-mini": (0.75, 4.50),
+    "gpt-5.4": (2.50, 15.00),
     "gpt-4.1-nano": (0.10, 0.40),
+    "gpt-4.1-mini": (0.40, 1.60),
+    "gpt-4.1": (2.00, 8.00),
     "gpt-4o-mini": (0.15, 0.60),
     "openai/gpt-oss-20b": (0.03, 0.13),
     "openai/gpt-oss-20b:free": (0.0, 0.0),
@@ -49,7 +57,7 @@ class LLMClient:
         model: str | None = None,
         base_url: str | None = None,
         api_key: str | None = None,
-        timeout_sec: int = 120,
+        timeout_sec: int = 300,
     ) -> None:
         load_dotenv()
         self.provider = provider.lower()
@@ -144,18 +152,28 @@ class LLMClient:
             headers["HTTP-Referer"] = "https://github.com/asksecure/asksecure"
             headers["X-Title"] = "AskSecure Research"
 
-        req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")[:500]
-            raise RuntimeError(f"{self.provider} HTTP {exc.code}: {err_body}") from exc
+        for attempt in range(3):
+            req = urllib.request.Request(
+                f"{self.base_url}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:500]
+                if exc.code in {429, 500, 502, 503, 504} and attempt < 2:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise RuntimeError(f"{self.provider} HTTP {exc.code}: {err_body}") from exc
+            except (http.client.RemoteDisconnected, TimeoutError, urllib.error.URLError):
+                if attempt < 2:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise
         text = body["choices"][0]["message"]["content"]
         usage = body.get("usage", {})
         p_tok = int(usage.get("prompt_tokens", 0))
