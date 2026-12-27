@@ -70,6 +70,8 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
 | `ML-0064` | `2026-12-08T21:08:33Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
 | `ML-0065` | `2026-12-08T21:17:36Z` | v2 Experimentation | `v2-dev-openai` | experiment_run | Ran 10 v2 runs (dev, conditions=D2, provider=openai) |
 | `ML-0066` | `2026-12-08T21:18:39Z` | v2 Goal 3: Dev Calibration & Freeze | `v2.0-frozen` | milestone | Completed v2 dev calibration (D2 conformance 0% -> 40%, 100% decision surfacing, 0% wrong-branch) and froze prompts |
+| `ML-0067` | `2026-12-26T21:29:19Z` | v2 Experimentation | `v2-held_out-openai` | experiment_run | Ran 102 v2 runs (held_out, conditions=B,G,D2, provider=openai) |
+| `ML-0068` | `2026-12-26T22:20:17Z` | v2 Experimentation | `v2-held_out-openai` | experiment_run | Ran 102 v2 runs (held_out, conditions=B,G,D2, provider=openai) |
 
 ## Detailed Iteration Records
 
@@ -747,3 +749,21 @@ This ledger tracks every stage, dataset revision, architecture change, experimen
   - Re-verified D2 on dev split (conformance 40%, branch pass 60%, wrong-branch 0%, over-asking 0.0, cost .0425)
   - Froze v2 prompts and harness for held_out evaluation.
 - **Next Step:** Goal 4: Execute frozen held_out v2 evaluation across B, G, and D2 (102 runs on gpt-5-nano).
+
+### ML-0067 — Ran 102 v2 runs (held_out, conditions=B,G,D2, provider=openai)
+- **Timestamp:** `2026-12-26T21:29:19Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-held_out-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 34 (scenario, branch) units x 3 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_held_out_openai_gpt-5.4-mini_20261226T212919Z.json`
+- **Metrics Snapshot:** `{"B": {"conformance": 0.4411764705882353, "wrong_branch": 0.4375}, "D2": {"conformance": 0.8823529411764706, "wrong_branch": 0.03125}, "G": {"conformance": 0.8529411764705882, "wrong_branch": 0.09375}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.
+
+### ML-0068 — Ran 102 v2 runs (held_out, conditions=B,G,D2, provider=openai)
+- **Timestamp:** `2026-12-26T22:20:17Z` | **Stage:** `v2 Experimentation` | **Iteration:** `v2-held_out-openai` | **Type:** `experiment_run`
+- **Rationale:** Controlled paired evaluation of Conditions B, G, and D2 on AskSecure-Bench v2.
+- **Changes Made:**
+  - Evaluated 34 (scenario, branch) units x 3 conditions x 1 repeat(s).
+- **Artifacts:** `results\eval_v2_held_out_openai_gpt-4.1-mini_20261226T222017Z.json`
+- **Metrics Snapshot:** `{"B": {"conformance": 0.4411764705882353, "wrong_branch": 0.34375}, "D2": {"conformance": 0.6176470588235294, "wrong_branch": 0.0}, "G": {"conformance": 0.5882352941176471, "wrong_branch": 0.21875}}`
+- **Next Step:** Review dev calibration or analyze held-out paired statistics.

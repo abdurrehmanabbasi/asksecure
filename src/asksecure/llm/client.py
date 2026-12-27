@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -150,18 +152,28 @@ class LLMClient:
             headers["HTTP-Referer"] = "https://github.com/asksecure/asksecure"
             headers["X-Title"] = "AskSecure Research"
 
-        req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")[:500]
-            raise RuntimeError(f"{self.provider} HTTP {exc.code}: {err_body}") from exc
+        for attempt in range(3):
+            req = urllib.request.Request(
+                f"{self.base_url}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:500]
+                if exc.code in {429, 500, 502, 503, 504} and attempt < 2:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise RuntimeError(f"{self.provider} HTTP {exc.code}: {err_body}") from exc
+            except (http.client.RemoteDisconnected, TimeoutError, urllib.error.URLError):
+                if attempt < 2:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise
         text = body["choices"][0]["message"]["content"]
         usage = body.get("usage", {})
         p_tok = int(usage.get("prompt_tokens", 0))
