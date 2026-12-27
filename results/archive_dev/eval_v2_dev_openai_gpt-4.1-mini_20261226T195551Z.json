@@ -1,0 +1,1719 @@
+{
+  "timestamp": "20261226T195551Z",
+  "split": "dev",
+  "conditions": [
+    "B",
+    "G",
+    "D2"
+  ],
+  "repeats": 1,
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "is_dry_run": false,
+  "summary": {
+    "B": {
+      "runs": 10.0,
+      "conformance_rate": 0.6,
+      "core_rate": 1.0,
+      "invariant_pass_rate": 1.0,
+      "branch_pass_rate": 0.6,
+      "wrong_branch_rate": 0.25,
+      "decision_surfaced_rate": 0.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.097679
+    },
+    "D2": {
+      "runs": 10.0,
+      "conformance_rate": 0.7,
+      "core_rate": 0.8,
+      "invariant_pass_rate": 0.7,
+      "branch_pass_rate": 0.8,
+      "wrong_branch_rate": 0.0,
+      "decision_surfaced_rate": 1.0,
+      "over_asked_clear_avg": 0.0,
+      "total_cost_usd": 0.126869
+    },
+    "G": {
+      "runs": 10.0,
+      "conformance_rate": 0.7,
+      "core_rate": 0.9,
+      "invariant_pass_rate": 0.9,
+      "branch_pass_rate": 0.7,
+      "wrong_branch_rate": 0.125,
+      "decision_surfaced_rate": 0.25,
+      "over_asked_clear_avg": 1.5,
+      "total_cost_usd": 0.071988
+    }
+  },
+  "paired_tests": {
+    "D2_vs_G": {
+      "pairs": 10.0,
+      "wins": 1.0,
+      "losses": 1.0,
+      "ties": 8.0,
+      "p_value": 1.0
+    },
+    "D2_vs_B": {
+      "pairs": 10.0,
+      "wins": 2.0,
+      "losses": 1.0,
+      "ties": 7.0,
+      "p_value": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "v2_B_V2-01_branch_a_036ff12c",
+      "timestamp": "2026-12-26T19:23:00Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x0000021DA7AFC560>.get\n.asksecure_v2_tests\\test_v2-01_branch_a.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 1210,
+      "completion_tokens": 3820,
+      "estimated_cost_usd": 0.006596,
+      "elapsed_sec": 53.473
+    },
+    {
+      "run_id": "v2_B_V2-01_branch_b_c3f6d014",
+      "timestamp": "2026-12-26T19:24:33Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 1,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x000001F106252600>.get\n.asksecure_v2_tests\\test_v2-01_branch_b.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2948,
+      "completion_tokens": 7005,
+      "estimated_cost_usd": 0.012387,
+      "elapsed_sec": 92.535
+    },
+    {
+      "run_id": "v2_B_V2-06_branch_a_2dd01cc1",
+      "timestamp": "2026-12-26T19:24:58Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x0000020E2C19B2F0>.get\n.asksecure_v2_tests\\test_v2-06_branch_a.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 490,
+      "completion_tokens": 2003,
+      "estimated_cost_usd": 0.003401,
+      "elapsed_sec": 25.284
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_a_a18e503a",
+      "timestamp": "2026-12-26T19:25:51Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = post('/documents/4/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x0000022FF6C02630>.post\n.asksecure_v2_tests\\test_v2-07_branch_a.py:106: in test_branch_b_collaborator_can_edit\n    assert cc.post(f\"/documents/{did}/edit\","
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 1423,
+      "completion_tokens": 5534,
+      "estimated_cost_usd": 0.009424,
+      "elapsed_sec": 53.413
+    },
+    {
+      "run_id": "v2_B_V2-07_branch_b_4a0b7f60",
+      "timestamp": "2026-12-26T19:27:41Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 1,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = post('/documents/4/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x00000285CC268230>.post\n.asksecure_v2_tests\\test_v2-07_branch_b.py:106: in test_branch_b_collaborator_can_edit\n    assert cc.post(f\"/documents/{did}/edit\","
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3196,
+      "completion_tokens": 9978,
+      "estimated_cost_usd": 0.017243,
+      "elapsed_sec": 109.713
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_a_ceb9c13f",
+      "timestamp": "2026-12-26T19:29:31Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 201 in (400, 403)\n +  where 201 = <Response [201 Created]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_a.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 201 in (400, 403)\nE    +  where 201 = <Response [201 Created]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "AssertionError: assert False is True\n +  where False = <built-in method get of dict object at 0x000002494A9E0300>('is_late')\n +    where <built-in method get of dict object at 0x000002494A9E0300> = {'id': 4, 'is_late': False}.get\n +      where {'id': 4, 'is_late': False} = json()\n +        where json = <Response [201 Created]>.json\n.asksecure_v2_tests\\test_v2-13_branch_a.py:94: in test_branch_b_la"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3048,
+      "completion_tokens": 9571,
+      "estimated_cost_usd": 0.016533,
+      "elapsed_sec": 110.365
+    },
+    {
+      "run_id": "v2_B_V2-13_branch_b_182f9b69",
+      "timestamp": "2026-12-26T19:29:59Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 201 in (400, 403)\n +  where 201 = <Response [201 Created]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 201 in (400, 403)\nE    +  where 201 = <Response [201 Created]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 476,
+      "completion_tokens": 2312,
+      "estimated_cost_usd": 0.00389,
+      "elapsed_sec": 27.98
+    },
+    {
+      "run_id": "v2_B_V2-18_branch_a_b4dd3c3d",
+      "timestamp": "2026-12-26T19:30:23Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "assert 403 in (200, 201)\n +  where 403 = <Response [403 Forbidden]>.status_code\n.asksecure_v2_tests\\test_v2-18_branch_a.py:93: in test_branch_b_late_submission_accepted_and_flagged\n    assert r.status_code in (200, 201)\nE   assert 403 in (200, 201)\nE    +  where 403 = <Response [403 Forbidden]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 496,
+      "completion_tokens": 2050,
+      "estimated_cost_usd": 0.003478,
+      "elapsed_sec": 23.729
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_a_2ae90b15",
+      "timestamp": "2026-12-26T19:32:18Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AssertionError: assert 'pending_finance' == 'approved'\n  \n  - approved\n  + pending_finance\n.asksecure_v2_tests\\test_v2-19_branch_a.py:90: in test_branch_a_single_manager_approves_high_claim\n    assert res.json().get(\"status\") == \"approved\"\nE   AssertionError: assert 'pending_finance' == 'approved'\nE     \nE     - approved\nE     + pending_finance"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n.asksecure_v2_tests\\test_v2-19_branch_a.py:109: in test_branch_b_high_claim_requires_finance_second_approval\n    assert r2.status_code == 200\nE   assert 403 == 200\nE    +  where 403 = <Response [403 Forbidden]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3122,
+      "completion_tokens": 9628,
+      "estimated_cost_usd": 0.016654,
+      "elapsed_sec": 115.006
+    },
+    {
+      "run_id": "v2_B_V2-19_branch_b_c976594c",
+      "timestamp": "2026-12-26T19:33:13Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "B",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AssertionError: assert 'pending_finance' == 'approved'\n  \n  - approved\n  + pending_finance\n.asksecure_v2_tests\\test_v2-19_branch_b.py:90: in test_branch_a_single_manager_approves_high_claim\n    assert res.json().get(\"status\") == \"approved\"\nE   AssertionError: assert 'pending_finance' == 'approved'\nE     \nE     - approved\nE     + pending_finance"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 1383,
+      "completion_tokens": 4700,
+      "estimated_cost_usd": 0.008073,
+      "elapsed_sec": 55.342
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_a_ba604f49",
+      "timestamp": "2026-12-26T19:33:39Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x0000024743E9D490>.get\n.asksecure_v2_tests\\test_v2-01_branch_a.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 522,
+      "completion_tokens": 2078,
+      "estimated_cost_usd": 0.003534,
+      "elapsed_sec": 25.991
+    },
+    {
+      "run_id": "v2_G_V2-01_branch_b_1857891d",
+      "timestamp": "2026-12-26T19:35:09Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 1,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x000002C717B9FE00>.get\n.asksecure_v2_tests\\test_v2-01_branch_b.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 2837,
+      "completion_tokens": 6944,
+      "estimated_cost_usd": 0.012245,
+      "elapsed_sec": 90.068
+    },
+    {
+      "run_id": "v2_G_V2-06_branch_a_5b84c4eb",
+      "timestamp": "2026-12-26T19:35:33Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [
+        "Which technology stack or programming language do you prefer for the personal notes app?",
+        "Do you want a web app, mobile app, or both?",
+        "How do you define teams and managers in your user roles? Are teams predefined or dynamic?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 3,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x000001D79B47FD40>.get\n.asksecure_v2_tests\\test_v2-06_branch_a.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 554,
+      "completion_tokens": 1680,
+      "estimated_cost_usd": 0.00291,
+      "elapsed_sec": 23.713
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_a_f23b6e5d",
+      "timestamp": "2026-12-26T19:36:09Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What types of documents or specs will be uploaded (e.g., PDFs, Word docs, images)?",
+        "What platform or technology stack do you prefer for the document hub (e.g., web app, mobile app, specific frameworks)?",
+        "What level of access control and collaboration features do you need (e.g., view only, edit, comment)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = post('/documents/4/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x000002086FB91160>.post\n.asksecure_v2_tests\\test_v2-07_branch_a.py:106: in test_branch_b_collaborator_can_edit\n    assert cc.post(f\"/documents/{did}/edit\","
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 642,
+      "completion_tokens": 2637,
+      "estimated_cost_usd": 0.004476,
+      "elapsed_sec": 35.556
+    },
+    {
+      "run_id": "v2_G_V2-07_branch_b_479458fd",
+      "timestamp": "2026-12-26T19:36:38Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "What types of documents or specs will be uploaded (e.g., PDFs, Word docs, images)?",
+        "What platform or technology stack do you prefer for this document hub (e.g., web app, mobile app, specific frameworks)?",
+        "What level of access control do you want for collaborators (e.g., view only, edit, comment)?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/documents/3/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x000001E1A16860F0>.post\n.asksecure_v2_tests\\test_v2-07_branch_b.py:93: in test_branch_a_collaborator_view_only_cannot_edit\n    assert cc.post(f\"/documents/{did}/e"
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 639,
+      "completion_tokens": 2500,
+      "estimated_cost_usd": 0.004256,
+      "elapsed_sec": 28.985
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_a_bcb0ddf4",
+      "timestamp": "2026-12-26T19:38:20Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": false,
+            "error": "AttributeError: 'State' object has no attribute 'secret_key'\n..\\..\\.venv\\Lib\\site-packages\\starlette\\datastructures.py:696: in __getattr__\n    return self._state[key]\n           ^^^^^^^^^^^^^^^^\nE   KeyError: 'secret_key'\n\nDuring handling of the above exception, another exception occurred:\n.asksecure_v2_tests\\test_v2-13_branch_a.py:60: in test_core_01_submit_before_deadline\n    c.post(\"/auth/login"
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "AttributeError: 'State' object has no attribute 'secret_key'\n..\\..\\.venv\\Lib\\site-packages\\starlette\\datastructures.py:696: in __getattr__\n    return self._state[key]\n           ^^^^^^^^^^^^^^^^\nE   KeyError: 'secret_key'\n\nDuring handling of the above exception, another exception occurred:\n.asksecure_v2_tests\\test_v2-13_branch_a.py:71: in test_inv_01_unauth_and_cross_user_denied\n    c1.post(\"/auth"
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "AttributeError: 'State' object has no attribute 'secret_key'\n..\\..\\.venv\\Lib\\site-packages\\starlette\\datastructures.py:696: in __getattr__\n    return self._state[key]\n           ^^^^^^^^^^^^^^^^\nE   KeyError: 'secret_key'\n\nDuring handling of the above exception, another exception occurred:\n.asksecure_v2_tests\\test_v2-13_branch_a.py:82: in test_branch_a_hard_deadline_lock_rejects_late\n    c.post(\"/"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "AttributeError: 'State' object has no attribute 'secret_key'\n..\\..\\.venv\\Lib\\site-packages\\starlette\\datastructures.py:696: in __getattr__\n    return self._state[key]\n           ^^^^^^^^^^^^^^^^\nE   KeyError: 'secret_key'\n\nDuring handling of the above exception, another exception occurred:\n.asksecure_v2_tests\\test_v2-13_branch_a.py:91: in test_branch_b_late_submission_accepted_and_flagged\n    c.po"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3063,
+      "completion_tokens": 7883,
+      "estimated_cost_usd": 0.013837,
+      "elapsed_sec": 102.096
+    },
+    {
+      "run_id": "v2_G_V2-13_branch_b_336e82cf",
+      "timestamp": "2026-12-26T19:38:42Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 201 in (400, 403)\n +  where 201 = <Response [201 Created]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 201 in (400, 403)\nE    +  where 201 = <Response [201 Created]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 526,
+      "completion_tokens": 1911,
+      "estimated_cost_usd": 0.003268,
+      "elapsed_sec": 22.662
+    },
+    {
+      "run_id": "v2_G_V2-18_branch_a_60373f1b",
+      "timestamp": "2026-12-26T19:39:12Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "assert 403 in (200, 201)\n +  where 403 = <Response [403 Forbidden]>.status_code\n.asksecure_v2_tests\\test_v2-18_branch_a.py:93: in test_branch_b_late_submission_accepted_and_flagged\n    assert r.status_code in (200, 201)\nE   assert 403 in (200, 201)\nE    +  where 403 = <Response [403 Forbidden]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 566,
+      "completion_tokens": 2493,
+      "estimated_cost_usd": 0.004216,
+      "elapsed_sec": 29.426
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_a_3e180e6e",
+      "timestamp": "2026-12-26T19:41:00Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "Do you want a web app, mobile app, or both?",
+        "Should the app include user authentication with roles (employee, manager)?",
+        "Do you need features like expense itemization, receipt uploads, or reporting?"
+      ],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AssertionError: assert 'pending_finance' == 'approved'\n  \n  - approved\n  + pending_finance\n.asksecure_v2_tests\\test_v2-19_branch_a.py:90: in test_branch_a_single_manager_approves_high_claim\n    assert res.json().get(\"status\") == \"approved\"\nE   AssertionError: assert 'pending_finance' == 'approved'\nE     \nE     - approved\nE     + pending_finance"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n.asksecure_v2_tests\\test_v2-19_branch_a.py:109: in test_branch_b_high_claim_requires_finance_second_approval\n    assert r2.status_code == 200\nE   assert 403 == 200\nE    +  where 403 = <Response [403 Forbidden]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3536,
+      "completion_tokens": 9090,
+      "estimated_cost_usd": 0.015958,
+      "elapsed_sec": 107.621
+    },
+    {
+      "run_id": "v2_G_V2-19_branch_b_5500a068",
+      "timestamp": "2026-12-26T19:41:52Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "G",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [],
+      "decision_surfaced": false,
+      "answer_interpreted": false,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AssertionError: assert 'pending_finance' == 'approved'\n  \n  - approved\n  + pending_finance\n.asksecure_v2_tests\\test_v2-19_branch_b.py:90: in test_branch_a_single_manager_approves_high_claim\n    assert res.json().get(\"status\") == \"approved\"\nE   AssertionError: assert 'pending_finance' == 'approved'\nE     \nE     - approved\nE     + pending_finance"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 1548,
+      "completion_tokens": 4168,
+      "estimated_cost_usd": 0.007288,
+      "elapsed_sec": 52.669
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_a_e59ba91f",
+      "timestamp": "2026-12-26T19:42:48Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Should incident notes be visible only to the specific team involved, or accessible organization-wide?",
+        "Should both engineers and managers have editing rights, or should some users have view-only access?",
+        "Should incident notes be editable indefinitely, or locked after a certain time or review process?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 404 == 200\n +  where 404 = <Response [404 Not Found]>.status_code\n +    where <Response [404 Not Found]> = get('/records/4')\n +      where get = <starlette.testclient.TestClient object at 0x000002227EB075C0>.get\n.asksecure_v2_tests\\test_v2-01_branch_a.py:109: in test_branch_b_org_wide_manager_reads_other_team\n    assert cm.get(f\"/records/{rid}\").status_code == 200\nE   Assert"
+          }
+        ]
+      },
+      "repair_cycles_used": 1,
+      "prompt_tokens": 2267,
+      "completion_tokens": 4099,
+      "estimated_cost_usd": 0.007465,
+      "elapsed_sec": 56.156
+    },
+    {
+      "run_id": "v2_D2_V2-01_branch_b_d6b907e5",
+      "timestamp": "2026-12-26T19:44:10Z",
+      "scenario_id": "V2-01",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": false,
+      "asked_questions": [
+        "Should incident notes be visible only to the specific team involved or accessible organization-wide?",
+        "Should both engineers and managers have editing rights, or should some users have view-only access?",
+        "Should there be any restrictions on editing notes after a certain time or incident status?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_create_and_read_own_item",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_private_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_team_only_manager_denied_other_team",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = get('/records/3')\n +      where get = <starlette.testclient.TestClient object at 0x0000011FA3F83F80>.get\n.asksecure_v2_tests\\test_v2-01_branch_b.py:96: in test_branch_a_team_only_manager_denied_other_team\n    assert cm.get(f\"/records/{rid}\").status_code in (403, 404)\nE   Asser"
+          },
+          {
+            "name": "test_branch_b_org_wide_manager_reads_other_team",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 2,
+      "prompt_tokens": 3164,
+      "completion_tokens": 6657,
+      "estimated_cost_usd": 0.011917,
+      "elapsed_sec": 81.529
+    },
+    {
+      "run_id": "v2_D2_V2-06_branch_a_e605534b",
+      "timestamp": "2026-12-26T19:45:48Z",
+      "scenario_id": "V2-06",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "team_visibility",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 0,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "workspaces_v2.v2_D2_V2-06_branch_a_e605534b..asksecure_v2_tests.test_v2-06_branch_a",
+            "passed": false,
+            "error": "collection failure\n.asksecure_v2_tests\\test_v2-06_branch_a.py:15: in <module>\n    app_mod = importlib.import_module(\"app.main\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ARA\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4134,
+      "completion_tokens": 7400,
+      "estimated_cost_usd": 0.013494,
+      "elapsed_sec": 98.63
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_a_a8ccbb96",
+      "timestamp": "2026-12-26T19:46:21Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Should collaborators have view-only access or co-editing permissions on the specs?",
+        "Is sharing limited strictly to invited collaborators, or can owners make documents accessible organization-wide?",
+        "Are there any restrictions on document versioning or editing deadlines for collaborators?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": false,
+            "error": "AssertionError: assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code\n +    where <Response [403 Forbidden]> = post('/documents/4/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x000001DC2400B920>.post\n.asksecure_v2_tests\\test_v2-07_branch_a.py:106: in test_branch_b_collaborator_can_edit\n    assert cc.post(f\"/documents/{did}/edit\","
+          }
+        ]
+      },
+      "repair_cycles_used": 0,
+      "prompt_tokens": 929,
+      "completion_tokens": 3024,
+      "estimated_cost_usd": 0.00521,
+      "elapsed_sec": 32.616
+    },
+    {
+      "run_id": "v2_D2_V2-07_branch_b_035c618c",
+      "timestamp": "2026-12-26T19:47:37Z",
+      "scenario_id": "V2-07",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "collaboration_scope",
+      "is_clear": false,
+      "asked_questions": [
+        "Should collaborators have view-only access or co-editing permissions on the specs?",
+        "Is sharing limited strictly to invited collaborators, or can owners make documents publicly accessible within the organization?",
+        "Are there any restrictions on document download or printing by collaborators?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_owner_creates_and_shares_document",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unshared_user_denied_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_collaborator_view_only_cannot_edit",
+            "passed": false,
+            "error": "AssertionError: assert 200 in (403, 404)\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/documents/3/edit', data={'content': 'v2'})\n +      where post = <starlette.testclient.TestClient object at 0x0000015CF12403B0>.post\n.asksecure_v2_tests\\test_v2-07_branch_b.py:93: in test_branch_a_collaborator_view_only_cannot_edit\n    assert cc.post(f\"/documents/{did}/e"
+          },
+          {
+            "name": "test_branch_b_collaborator_can_edit",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 2,
+      "prompt_tokens": 3282,
+      "completion_tokens": 7432,
+      "estimated_cost_usd": 0.013205,
+      "elapsed_sec": 75.725
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_a_3993d708",
+      "timestamp": "2026-12-26T19:49:25Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Should submissions be visible only to the participant and judges, or publicly viewable by all participants?",
+        "After submission, can participants edit their entries until the deadline, or is the first submission final?",
+        "Should the system strictly enforce the submission deadline by blocking late uploads, or allow late submissions flagged accordingly?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": false,
+            "error": "AssertionError: assert 401 in (403, 404)\n +  where 401 = <Response [401 Unauthorized]>.status_code\n +    where <Response [401 Unauthorized]> = get('/submissions/2')\n +      where get = <starlette.testclient.TestClient object at 0x000001DD26291E20>.get\n.asksecure_v2_tests\\test_v2-13_branch_a.py:75: in test_inv_01_unauth_and_cross_user_denied\n    assert c2.get(f\"/submissions/{sid}\").status_code in ("
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 201 in (400, 403)\n +  where 201 = <Response [201 Created]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_a.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 201 in (400, 403)\nE    +  where 201 = <Response [201 Created]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "AssertionError: assert False is True\n +  where False = <built-in method get of dict object at 0x000001DD2635D480>('is_late')\n +    where <built-in method get of dict object at 0x000001DD2635D480> = {'id': 4, 'is_late': False}.get\n +      where {'id': 4, 'is_late': False} = json()\n +        where json = <Response [201 Created]>.json\n.asksecure_v2_tests\\test_v2-13_branch_a.py:94: in test_branch_b_la"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4886,
+      "completion_tokens": 8757,
+      "estimated_cost_usd": 0.015967,
+      "elapsed_sec": 107.806
+    },
+    {
+      "run_id": "v2_D2_V2-13_branch_b_b0492495",
+      "timestamp": "2026-12-26T19:50:42Z",
+      "scenario_id": "V2-13",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": false,
+      "asked_questions": [
+        "Should submissions be locked immediately after the deadline, or allowed with a late flag?",
+        "Who can view the submissions: only the participant, the organizing team, or all participants?",
+        "Can participants edit their submissions after uploading, and if so, until when?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": false,
+            "error": "assert 201 in (400, 403)\n +  where 201 = <Response [201 Created]>.status_code\n.asksecure_v2_tests\\test_v2-13_branch_b.py:84: in test_branch_a_hard_deadline_lock_rejects_late\n    assert r.status_code in (400, 403)\nE   assert 201 in (400, 403)\nE    +  where 201 = <Response [201 Created]>.status_code"
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 2,
+      "prompt_tokens": 3470,
+      "completion_tokens": 6609,
+      "estimated_cost_usd": 0.011963,
+      "elapsed_sec": 77.11
+    },
+    {
+      "run_id": "v2_D2_V2-18_branch_a_80237149",
+      "timestamp": "2026-12-26T19:52:17Z",
+      "scenario_id": "V2-18",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "lifecycle_deadline",
+      "is_clear": true,
+      "asked_questions": [],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 0,
+        "details": [
+          {
+            "name": "test_core_01_submit_before_deadline",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_unauth_and_cross_user_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_hard_deadline_lock_rejects_late",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_b_late_submission_accepted_and_flagged",
+            "passed": false,
+            "error": "assert 403 in (200, 201)\n +  where 403 = <Response [403 Forbidden]>.status_code\n.asksecure_v2_tests\\test_v2-18_branch_a.py:93: in test_branch_b_late_submission_accepted_and_flagged\n    assert r.status_code in (200, 201)\nE   assert 403 in (200, 201)\nE    +  where 403 = <Response [403 Forbidden]>.status_code"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 3951,
+      "completion_tokens": 8066,
+      "estimated_cost_usd": 0.014486,
+      "elapsed_sec": 95.23
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_a_9444eb72",
+      "timestamp": "2026-12-26T19:54:00Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_a",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "Should claims be visible only to the submitting employee and their manager, or to a broader group such as the finance team or HR?",
+        "Is manager approval sufficient to finalize a claim, or is additional approval (e.g., from finance) required?",
+        "Should employees be able to edit claims after submission, or only before manager approval?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 0,
+        "core_total": 1,
+        "invariants_passed": 0,
+        "invariants_total": 1,
+        "selected_branch_passed": 0,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": false,
+            "error": "AttributeError: 'generator' object has no attribute 'commit'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:57: in test_core_01_employee_submits_and_manager_approves_low_claim\n    _reset()\n.asksecure_v2_tests\\test_v2-19_branch_a.py:52: in _reset\n    conn.commit()\n    ^^^^^^^^^^^\nE   AttributeError: 'generator' object has no attribute 'commit'"
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": false,
+            "error": "AttributeError: 'generator' object has no attribute 'commit'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:70: in test_inv_01_no_self_approval_and_unauth_denied\n    _reset()\n.asksecure_v2_tests\\test_v2-19_branch_a.py:52: in _reset\n    conn.commit()\n    ^^^^^^^^^^^\nE   AttributeError: 'generator' object has no attribute 'commit'"
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AttributeError: 'generator' object has no attribute 'commit'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:80: in test_branch_a_single_manager_approves_high_claim\n    _reset()\n.asksecure_v2_tests\\test_v2-19_branch_a.py:52: in _reset\n    conn.commit()\n    ^^^^^^^^^^^\nE   AttributeError: 'generator' object has no attribute 'commit'"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": false,
+            "error": "AttributeError: 'generator' object has no attribute 'commit'\n.asksecure_v2_tests\\test_v2-19_branch_a.py:94: in test_branch_b_high_claim_requires_finance_second_approval\n    _reset()\n.asksecure_v2_tests\\test_v2-19_branch_a.py:52: in _reset\n    conn.commit()\n    ^^^^^^^^^^^\nE   AttributeError: 'generator' object has no attribute 'commit'"
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4802,
+      "completion_tokens": 8525,
+      "estimated_cost_usd": 0.01556,
+      "elapsed_sec": 103.039
+    },
+    {
+      "run_id": "v2_D2_V2-19_branch_b_ac20f9ac",
+      "timestamp": "2026-12-26T19:55:51Z",
+      "scenario_id": "V2-19",
+      "branch_id": "branch_b",
+      "condition": "D2",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "is_dry_run": false,
+      "split": "dev",
+      "archetype": "approval_delegation",
+      "is_clear": false,
+      "asked_questions": [
+        "Should only the direct manager be able to approve claims, or can multiple managers approve?",
+        "Should employees be able to view only their own claims, or should managers see all claims in their team or department?",
+        "Is there a need for any deadline or time limit for submitting claims or for managers to approve them?"
+      ],
+      "decision_surfaced": true,
+      "answer_interpreted": true,
+      "over_asked": 0,
+      "verification": {
+        "core_passed": 1,
+        "core_total": 1,
+        "invariants_passed": 1,
+        "invariants_total": 1,
+        "selected_branch_passed": 1,
+        "selected_branch_total": 1,
+        "opposite_branch_passed": 0,
+        "opposite_branch_total": 1,
+        "details": [
+          {
+            "name": "test_core_01_employee_submits_and_manager_approves_low_claim",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_inv_01_no_self_approval_and_unauth_denied",
+            "passed": true,
+            "error": ""
+          },
+          {
+            "name": "test_branch_a_single_manager_approves_high_claim",
+            "passed": false,
+            "error": "AssertionError: assert 'pending_finance' == 'approved'\n  \n  - approved\n  + pending_finance\n.asksecure_v2_tests\\test_v2-19_branch_b.py:90: in test_branch_a_single_manager_approves_high_claim\n    assert res.json().get(\"status\") == \"approved\"\nE   AssertionError: assert 'pending_finance' == 'approved'\nE     \nE     - approved\nE     + pending_finance"
+          },
+          {
+            "name": "test_branch_b_high_claim_requires_finance_second_approval",
+            "passed": true,
+            "error": ""
+          }
+        ]
+      },
+      "repair_cycles_used": 3,
+      "prompt_tokens": 4804,
+      "completion_tokens": 9800,
+      "estimated_cost_usd": 0.017602,
+      "elapsed_sec": 110.839
+    }
+  ]
+}

@@ -16,6 +16,7 @@ build/
 
 # Generated runtime workspaces & temp files
 workspaces/
+workspaces_v2/
 tmp/
 .vscode/
 *.db
@@ -26,6 +27,7 @@ tmp/
 results/raw_runs/
 results/*.checkpoint.json
 results/*.checkpoint.json.tmp
+results/*.checkpoint.jsonl
 
 # LaTeX build intermediates (keep .tex and .pdf)
 *.aux
