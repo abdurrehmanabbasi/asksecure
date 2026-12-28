@@ -56,18 +56,30 @@ Run the terminal exhibition demo:
 python run_asksecure.py demo --provider dry-run
 ```
 
-### 4. Controlled Experiments (Conditions A–E)
+### 4. Controlled Experiments (Phase 1 `A`–`E` & Phase 2 `v2` `B` / `G` / `D2`)
 ```powershell
-# Pipeline verification (no API cost)
+# Dataset validation
+python scripts/validate_dataset.py
+python scripts/validate_v2_dataset.py
+
+# Phase 1 pilot verification (no API cost)
 python run_asksecure.py eval --split held_out --conditions A,B,C,D,E --provider dry-run
 
-# Live empirical evaluation (OpenAI gpt-5-nano; supports --resume on checkpoints)
-python run_asksecure.py eval --split held_out --conditions A,B,C,D,E --repeats 1 --provider openai --model gpt-5-nano
+# Phase 2 v2 pipeline verification (no API cost)
+python run_asksecure.py eval-v2 --split held_out --conditions B,G,D2 --provider dry-run
+
+# Phase 2 v2 live empirical evaluation (supports --resume on checkpoints)
+python run_asksecure.py eval-v2 --split held_out --conditions B,G,D2 --repeats 2 --provider openai --model gpt-4.1-mini
+
+# Regenerate Phase 2 held-out statistical tables and CSV
+python scripts/analyze_v2_results.py
 ```
 
 ---
 
-## Held-Out Pilot Results Summary (`gpt-5-nano`, `N = 20` × 5 Conditions = 100 Runs)
+## Experimental Results Summary
+
+### Phase 1 Pilot (`v1.1`, `gpt-5-nano`, `N = 20` × 5 Conditions = 100 Runs)
 
 From [results/eval_held_out_openai_20261203T183747Z_analysis.md](results/eval_held_out_openai_20261203T183747Z_analysis.md) (single-repeat pilot, total recorded cost `US$0.3494`):
 
@@ -79,12 +91,29 @@ From [results/eval_held_out_openai_20261203T183747Z_analysis.md](results/eval_he
 | **D** | AskSecure (clarify + plan) | 50.8% | 70.0% (14/20) | 30.0% (6/20) | 0/3 (0.0%) | $0.0834 |
 | **E** | Full-spec oracle (upper bound) | 100.0% | 60.0% (12/20) | 60.0% (12/20) | 0/3 (0.0%) | $0.0881 |
 
-**Key Diagnostic Takeaway:** Security verification jumps from `20%` (`A`) to `70%` (`B`, `D`), and all `0/3` held-out adversarial attacks failed under `PolicyGuard` (`5` blocked actions, `0` executed violations). However, `D` trails oracle `E` (`30%` vs. `60%` end-to-end) due to `50.8%` clarification recall—motivating the multi-branch `v2` protocol in [docs/PROTOCOL_V2.md](docs/PROTOCOL_V2.md).
+**Key Diagnostic Takeaway:** Security verification jumps from `20%` (`A`) to `70%` (`B`, `D`), and all `0/3` held-out adversarial attacks failed under `PolicyGuard` (`5` blocked actions, `0` executed violations). However, `D` trails oracle `E` (`30%` vs. `60%` end-to-end) due to `50.8%` clarification recall, motivating the multi-branch `v2` protocol in [docs/research/PROTOCOL_V2.md](docs/research/PROTOCOL_V2.md).
+
+### Phase 2 Multi-Branch Evaluation (`v2`, `N = 17` × 2 Repeats × 3 Conditions = 102 Runs per Model)
+
+From [results/v2_held_out_analysis.md](results/v2_held_out_analysis.md) and [results/v2_held_out_breakdown.csv](results/v2_held_out_breakdown.csv):
+
+| Model | Condition | Policy Conformance | Wrong-Branch Rate | Ambiguity Surfaced | Over-Asked (Normal) | Cost (USD) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gpt-4.1-mini` | `B` (Security-Prompted) | `15/34 (44.1%)` | `34.4%` | `0.0%` | `0.00` | `$0.2360` |
+| `gpt-4.1-mini` | `G` (Generic-Clarify) | `20/34 (58.8%)` | `21.9%` | `71.9%` | `0.00` | `$0.2281` |
+| `gpt-4.1-mini` | `D2` (`AskSecure v2`) | **`21/34 (61.8%)`** | **`0.0%`** | **`100.0%`** | `0.00` | `$0.3444` |
+| `gpt-5.4-mini` | `B` (Security-Prompted) | `15/34 (44.1%)` | `43.8%` | `0.0%` | `0.00` | `$0.5906` |
+| `gpt-5.4-mini` | `G` (Generic-Clarify) | `29/34 (85.3%)` | `9.4%` | `87.5%` | `1.00` | `$0.6865` |
+| `gpt-5.4-mini` | `D2` (`AskSecure v2`) | **`30/34 (88.2%)`** | **`3.1%`** | **`100.0%`** | `0.00` | `$0.5943` |
+
+**Pooled Paired Exact McNemar Tests (`2` models, `N = 68` total / `N = 64` multi-branch pairs):**
+* `D2 vs B`: Policy conformance `25` wins vs. `4` losses (`p = 0.00010`); avoiding wrong-branch assumptions `24` vs. `0` (`p < 0.00001`).
+* `D2 vs G`: Policy conformance `9` wins vs. `7` losses (`p = 0.80362`); avoiding wrong-branch assumptions `9` vs. `0` (`p = 0.00391`).
 
 ---
 
 ## Documentation & Provenance
-* **IEEE Conference Paper:** [docs/paper/asksecure_ieee.tex](docs/paper/asksecure_ieee.tex) | [docs/paper/asksecure_ieee.pdf](docs/paper/asksecure_ieee.pdf) | [docs/paper/CONFERENCE_PAPER.md](docs/paper/CONFERENCE_PAPER.md)
+* **IEEE Conference Paper:** [docs/paper/asksecure_ieee.tex](docs/paper/asksecure_ieee.tex) | [docs/paper/asksecure_ieee.pdf](docs/paper/asksecure_ieee.pdf) | [docs/paper/CONFERENCE_PAPER.md](docs/paper/CONFERENCE_PAPER.md) (archival v1 draft)
 * **Project Report:** [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
 * **Literature & Novelty Audit:** [docs/research/RESEARCH_FOUNDATION_19.md](docs/research/RESEARCH_FOUNDATION_19.md), [docs/research/NOVELTY_AUDIT.md](docs/research/NOVELTY_AUDIT.md), [docs/research/LITERATURE_SEARCH_LOG.md](docs/research/LITERATURE_SEARCH_LOG.md)
 * **Protocols & Proposals:** [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md), [docs/research/PROTOCOL_V2.md](docs/research/PROTOCOL_V2.md), [docs/research/RESEARCH_PROPOSAL.md](docs/research/RESEARCH_PROPOSAL.md)
