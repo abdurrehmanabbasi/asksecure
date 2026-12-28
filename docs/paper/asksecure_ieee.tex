@@ -12,7 +12,7 @@
 
 \begin{document}
 
-\title{AskSecure: Clarification-Driven, Security-First, and Policy-Constrained Agentic Web Development}
+\title{AskSecure: Separating Security Invariants from User Policy Choices in Clarification-Driven Agentic Web Development}
 
 \author{\IEEEauthorblockN{Abdur Rehman}
 \IEEEauthorblockA{\textit{Department of Computer Science} \\
@@ -30,164 +30,231 @@ Sukkur, Pakistan \\
 \maketitle
 
 \begin{abstract}
-Autonomous coding agents can translate short natural-language prompts into runnable web applications, yet underspecified requests routinely omit authorization boundaries, data-ownership rules, and file-handling constraints. When an agent resolves these gaps silently, the resulting application may pass functional checks while exposing broken object-level authorization or unsafe defaults; meanwhile, autonomous file and shell access exposes the build pipeline itself to indirect prompt injection. We present \textbf{AskSecure}, a LangGraph-orchestrated web-development workflow that pairs pre-implementation security clarification with OWASP ASVS/CWE-mapped specifications, a deterministic Python execution boundary (\texttt{PolicyGuard}), independent \texttt{HTTPX}/\texttt{pytest} and static verification, and a three-cycle bounded repair loop. We also introduce \textbf{AskSecure-Bench v1.1}, a 30-scenario benchmark (10 development, 20 held-out) spanning five FastAPI/SQLite application archetypes across normal, ambiguous, security-sensitive, and adversarial settings. In a controlled single-repeat pilot on \texttt{gpt-5-nano} (100 held-out runs across five conditions, total recorded cost US\$0.3494), AskSecure (\textbf{D}) raises verified functional-and-security success from 20.0\% (unprompted direct coding \textbf{A}) to 70.0\%, matching security-prompted generation (\textbf{B}, 70.0\%), while blocking all 3/3 held-out prompt-injection probes (0 executed policy violations). However, strict end-to-end success---which also requires complete ambiguity resolution---reaches 30.0\% for \textbf{D} versus 35.0\% for \textbf{B} and 60.0\% for an answer-provided oracle (\textbf{E}), isolating clarification recall (50.8\% on ambiguity-bearing tasks) as the primary bottleneck. We diagnose these failure modes and outline a prospective multi-branch evaluation protocol (\texttt{v2}) separating branch-independent security invariants from legitimate user policy choices.
+Natural-language coding agents can synthesize runnable web applications from short user prompts, yet underspecified requests routinely omit authorization boundaries, delegation rules, and data-lifecycle policies. When an agent guesses defaults silently, the generated application may pass functional checks while exposing Broken Object Level Authorization (BOLA/IDOR) or violating unstated organizational intent; simultaneously, autonomous file and command execution exposes the build loop to indirect prompt injection. We present \textbf{AskSecure}, a modular LangGraph-orchestrated framework that pairs pre-implementation requirement clarification with OWASP ASVS/CWE-mapped specifications, a deterministic Python execution boundary (\texttt{PolicyGuard}), independent \texttt{FastAPI TestClient} (\texttt{HTTPX}) and static verification, and bounded three-cycle repair. We report a two-phase empirical investigation. In Phase~1, we evaluate \textbf{AskSecure-Bench v1.1} (30 scenarios: 10 development, 20 held-out; 100 runs on \texttt{gpt-5-nano}, US\$0.3494). While \texttt{PolicyGuard} blocks all 3/3 held-out prompt-injection probes (0 executed violations) and verification raises verified success from 20.0\% (direct coding \textbf{A}) to 70.0\% (\textbf{D}), strict end-to-end conformance reaches only 30.0\% versus 35.0\% for security prompting (\textbf{B}) and 60.0\% for an answer-provided oracle (\textbf{E}), isolating incomplete intent recovery (50.8\% recall) and single-answer benchmark assumptions as key bottlenecks. In Phase~2, we introduce \textbf{AskSecure v2} (\textbf{D2}) and \textbf{AskSecure-Bench v2} (24 scenarios, 44 branch-conditioned units), explicitly separating branch-independent \emph{security invariants} (always enforced, never asked) from legitimate multi-branch \emph{user policy decisions} under a leak-free repair loop. Across 204 held-out runs on \texttt{gpt-4.1-mini} and \texttt{gpt-5.4-mini} (US\$2.6799 total), \textbf{D2} significantly outperforms security prompting \textbf{B} on pooled conformance (25 wins vs.\ 4 losses, $p = 0.00010$), achieves 100.0\% policy-decision surfacing on both models (vs.\ 71.9\% and 87.5\% for general clarification \textbf{G}), eliminates clear-task over-asking on \texttt{gpt-5.4-mini} (0.00 vs.\ 1.00 for \textbf{G}) at 13.4\% lower cost, and reduces wrong-branch implementations relative to \textbf{G} from 21.9\% to 0.0\% on \texttt{gpt-4.1-mini} ($p = 0.01562$) and pooled across both models (9 wins, 0 losses, exact McNemar $p = 0.00391$).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Agentic software engineering, requirements clarification, web application security, broken object-level authorization, prompt injection, bounded repair.
+Agentic software engineering, requirements clarification, web application security, broken object-level authorization, prompt injection, multi-branch policy conformance.
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-Natural-language application builders allow students, startup founders, and non-expert developers to turn brief descriptions into runnable web minimum viable products (MVPs). In practice, initial prompts rarely specify access-control semantics. A request such as \emph{``Build a student project submission portal where students upload projects and instructors review them''} leaves open whether students may view peers' submissions, whether instructors are scoped to assigned courses, and whether edits lock after a deadline. A coding agent that guesses permissive defaults can deliver working endpoints that leak private records across users---a classic Broken Object Level Authorization (BOLA / IDOR) failure.
+Natural-language application builders enable developers, students, and small teams to translate brief functional descriptions into working web minimum viable products (MVPs) within minutes. In real deployments, initial prompts rarely specify fine-grained access-control or governance semantics. Consider a request such as \emph{``Build an internal incident-notes service where engineers record incidents and managers review them.''} Even if the agent enforces basic authentication, the prompt leaves open a legitimate product decision: should a manager read only incident notes from their own team, or across all teams in the organization? Either policy can be valid depending on organizational governance. Conversely, certain protections are non-negotiable regardless of product preference: an unauthenticated caller must be denied, and a regular engineer must never read another user's private record (CWE-639 / Broken Object Level Authorization~\cite{baxbench,dualgauge}).
 
-Autonomous build loops introduce a second risk surface: coding agents read repository files, run linters, and invoke package tools. Untrusted workspace artifacts or tool outputs can embed instructions attempting to exfiltrate environment secrets, escape the workspace directory, or weaken authorization logic.
+Autonomous coding loops introduce a second failure surface. Because coding agents inspect repository documentation, read configuration metadata, and invoke local linters or test runners, untrusted workspace artifacts or tool outputs can inject instructions aimed at exfiltrating credentials, escaping the project directory, or disabling authorization checks~\cite{agentdojo,mcpsecure}. Relying solely on system-prompt admonitions cannot provide deterministic enforcement when untrusted text enters the model context.
 
-To study both risks together, we designed and implemented \textbf{AskSecure}, a modular system built around four engineering principles:
+To investigate both challenges systematically, we developed \textbf{AskSecure}, a modular pipeline built around four engineering principles:
 \begin{enumerate}
-    \item \textbf{Clarify before coding:} Detect security-critical ambiguities and pause for targeted user confirmation before generating code.
-    \item \textbf{Deterministic policy enforcement:} Enforce workspace path jails, command allowlists, tool-call budgets, and untrusted-data framing in fixed Python code (\texttt{PolicyGuard}) rather than relying on model compliance.
-    \item \textbf{Independent behavioral and static verification:} Evaluate generated \texttt{FastAPI + Jinja2 + SQLite} apps using pre-written, agent-independent \texttt{pytest}/\texttt{HTTPX} authorization suites alongside AST checks and \texttt{Bandit}.
-    \item \textbf{Bounded repair:} Feed structured verifier failures back to a repair node capped at three cycles, reporting unresolved risks rather than looping indefinitely.
+    \item \textbf{Pre-implementation clarification:} Detect underspecified security-relevant policy choices before writing application code, without asking redundant questions on clear specifications.
+    \item \textbf{Deterministic policy enforcement:} Enforce workspace path jails, argument-list command allowlists, environment variable scrubbing, tool-call budgets, and untrusted-data delimiters inside fixed Python code (\texttt{PolicyGuard}) outside LLM reasoning.
+    \item \textbf{Independent executable and static verification:} Evaluate generated \texttt{FastAPI + SQLite} applications using pre-written, agent-independent \texttt{pytest}/\texttt{HTTPX} suites alongside AST inspection and \texttt{Bandit}.
+    \item \textbf{Leak-free bounded repair:} Feed structured verification diagnostics back to a repair loop capped at three cycles while preventing hidden policy-branch test assertions from leaking user preferences during repair.
 \end{enumerate}
 
-Rather than claiming universal superiority, this paper reports an honest empirical pilot (100 held-out runs on \texttt{gpt-5-nano}) on \textbf{AskSecure-Bench v1.1} and asks:
+Our investigation proceeded in two empirically coupled phases rather than assuming upfront that any clarification loop automatically improves secure code generation. In \textbf{Phase~1} (\texttt{AskSecure v1.1}), a 100-run held-out pilot on \texttt{gpt-5-nano} across Conditions \textbf{A}--\textbf{E} established that deterministic verification and \texttt{PolicyGuard} lift verified functional-and-security success from 20.0\% (\textbf{A}) to 70.0\% (\textbf{D}) and block 3/3 held-out prompt-injection probes. However, \textbf{D} tied security prompting (\textbf{B}, 70.0\%) on verified success and reached 30.0\% strict end-to-end conformance versus 35.0\% for \textbf{B} and 60.0\% for an oracle upper bound (\textbf{E}). Post-hoc diagnosis traced this bottleneck to two root causes: (i) incomplete ambiguity recall (50.8\%) under single-answer string matching, and (ii) a benchmark design flaw in \texttt{v1.1} that assigned one ``preferred'' default answer per ambiguity, letting \textbf{B} succeed by guessing restrictive defaults.
 
-\emph{Research Question:} To what extent do security-focused clarification, explicit policy planning, and policy-constrained execution improve verified functional-security conformance and adversarial resilience over direct coding, security prompting, and planning without clarification?
+In \textbf{Phase~2} (\texttt{AskSecure v2}), we redesigned both the method (\textbf{D2}) and evaluation benchmark (\textbf{AskSecure-Bench v2}) around an explicit formal separation between \emph{branch-independent security invariants} ($\mathcal{I}$) and \emph{multi-branch user policy choices} ($\mathcal{D}$). We also identified and eliminated a subtle experimental pitfall during \texttt{v2} development calibration: feeding branch-specific verifier tracebacks into the repair loop leaked the hidden user choice to unclarified baselines, inflating \textbf{B} to 90.0\% on \texttt{gpt-5.4-mini} development tasks. Isolating repair strictly to core functional and security-invariant failures restored clean causal evaluation.
 
-\textbf{Contributions.} This work makes three bounded contributions:
+\textbf{Contributions.} This paper makes four bounded, empirically verified contributions:
 \begin{itemize}
-    \item \textbf{System and Guardrail Architecture:} An open, reproducible LangGraph pipeline integrating interactive clarification, OWASP ASVS/CWE-mapped specifications, deterministic \texttt{PolicyGuard} enforcement, and independent \texttt{HTTPX} verification.
-    \item \textbf{AskSecure-Bench v1.1:} A 30-scenario hybrid benchmark (10 dev / 20 held-out) with atomic ambiguity keys, keyed oracle answers, and concrete adversarial injection fixtures.
-    \item \textbf{Empirical Diagnosis and Protocol v2:} A 100-run comparative evaluation (\textbf{A}--\textbf{E}) showing that while policy-constrained verification lifts verified security from 20.0\% to 70.0\% and blocks 0/3 held-out attacks, incomplete clarification (50.8\% recall) caps end-to-end performance at 30.0\% (half the 60.0\% oracle ceiling), motivating a multi-branch \texttt{v2} protocol.
+    \item \textbf{AskSecure Architecture and \texttt{PolicyGuard}:} An open, reproducible LangGraph pipeline integrating policy-decision clarification, OWASP ASVS/CWE-tagged specifications, deterministic Python sandboxing, and independent \texttt{HTTPX} verification.
+    \item \textbf{AskSecure-Bench v1.1 and v2:} Two versioned \texttt{FastAPI + SQLite} benchmarks---\texttt{v1.1} (30 scenarios across normal, ambiguous, security-sensitive, and adversarial categories) and \texttt{v2} (24 fresh scenarios, 44 branch-conditioned units across four policy archetypes and clear controls, with verified branch discrimination).
+    \item \textbf{Empirical Diagnosis of Clarification Bottlenecks and Repair Leakage:} A transparent 100-run \texttt{v1} pilot demonstrating why single-answer clarification fails to beat security prompting, plus development-set evidence documenting how verifier feedback leakage invalidates unclarified baselines unless branch tests are held out from repair.
+    \item \textbf{Multi-Model Paired Evaluation of \textbf{D2} vs.\ \textbf{G} and \textbf{B}:} A 204-run held-out study on \texttt{gpt-4.1-mini} and \texttt{gpt-5.4-mini} showing that \textbf{D2} significantly outperforms \textbf{B} on conformance ($p = 0.00010$ pooled), surfaces 100.0\% of policy decisions on both models, eliminates clear-task over-asking on \texttt{gpt-5.4-mini} while cutting API cost by 13.4\% relative to \textbf{G}, and significantly reduces wrong-branch implementations relative to \textbf{G} ($p = 0.00391$ pooled, 9 wins / 0 losses).
 \end{itemize}
 
-\section{Background and Related Work}
+\section{Literature Review and Gate A Positioning}
 
-Recent literature intersects AskSecure along three active lines:
+AskSecure intersects three active research areas in AI-assisted software engineering and security. Following a structured search across open scholarly indexes (arXiv, ACL Anthology, PMLR, and public ACM/IEEE records), we position our work against 20 representative studies (Table~\ref{tab:related}).
 
-\textbf{1) Requirements Clarification for Code Generation:} ClarifyGPT~\cite{clarifygpt} detects ambiguous programming prompts, asks targeted questions via simulated feedback, and refines code generation. Curiosity by Design~\cite{curiosity} trains intent-clarity classifiers and question generators. More recently, Ask or Assume?~\cite{askorassume} investigates uncertainty-aware clarification on underspecified repository tasks, Asking What Matters~\cite{askingwhatmatters} optimizes question value and user answerability, and ClarifyCodeBench~\cite{clarifycodebench}, ReqClarifyBench~\cite{reqclarifybench}, SWE-RPG~\cite{swerpg}, Asuka-Bench~\cite{asukabench}, and CIDER~\cite{cider} benchmark multi-turn clarification, trajectory planning, and underspecified web UIs.
+\subsection{Interactive Clarification for Code Generation}
+Clarifying underspecified natural-language intent before synthesis has been extensively studied for general-purpose programming. Mu et al.~\cite{clarifygpt} introduced ClarifyGPT, using code-consistency checks to detect ambiguous requirements, elicit user answers, and refine code generation on function benchmarks. Darji and Lutellier~\cite{curiosity} trained dedicated intent-clarity classifiers and question generators in Curiosity by Design. More recent 2026 benchmarks and agents extend clarification to multi-file repositories and interactive efficiency: Edwards and Schuster~\cite{askorassume} proposed uncertainty-aware clarification in \emph{Ask or Assume?}, explicitly noting that security-critical contexts warrant dedicated investigation; Vijayvargiya et al.~\cite{askingwhatmatters} optimized question value via task relevance and user answerability in \emph{Asking What Matters}; and ClarifyCodeBench~\cite{clarifycodebench}, ReqClarifyBench~\cite{reqclarifybench}, SWE-RPG~\cite{swerpg}, Asuka-Bench~\cite{asukabench}, CIDER~\cite{cider}, and Yang et al.~\cite{whatprompts} evaluate ambiguity taxonomies, repository dependency mining, persona-simulated users, and multi-round UI refinement.
 
-\textbf{2) Standards-Guided Security Requirements and Policy Enforcement:} F2SRD~\cite{f2srd} derives security requirements from functional specifications using OWASP ASVS. Ma et al.~\cite{ma2026} evaluate LLM security degradation across 2,700 ambiguous and risk-bearing prompts. SecureFlow~\cite{secureflow} combines security-aware prompting with dual verification and policy-as-code gates, MCP-Secure~\cite{mcpsecure} enforces least-privilege tool gating, and Farinha~\cite{farinha} supplies governed security requirements at execution time via MCP.
+Across these works, generic question selection, uncertainty estimation, and answerability optimization are well-established prior art; accordingly, we do not claim generic question ranking as novel. Crucially, however, none of these benchmarks model \emph{multiple equally legitimate security-policy branches} paired with \emph{branch-independent security invariants} and \emph{branch-discriminating executable tests}. CIDER~\cite{cider} is the closest neighbor because it resolves sensitive-data and local boundaries, yet it recovers fixed project constraints from existing repository documents rather than eliciting an open user policy choice among valid alternatives.
 
-\textbf{3) Joint Functional--Security Verification and Agent Security:} BaxBench~\cite{baxbench}, DualGauge~\cite{dualgauge}, CWEval~\cite{cweval}, SecTDD~\cite{sectdd}, and SecureVibeBench~\cite{securevibebench} pair functional tests with exploit or dynamic security oracles, while AgentDojo~\cite{agentdojo} measures prompt-injection Attack Success Rate (ASR) alongside utility under attack in tool-using agents.
+\subsection{Standards-Guided Security Requirements and Policy Enforcement}
+A parallel line of work translates functional descriptions into security specifications or enforces runtime policy controls. Wang et al.~\cite{f2srd} proposed F2SRD, retrieving OWASP ASVS verification requirements from functional specifications; consequently, we treat OWASP ASVS/CWE tagging in AskSecure as engineering infrastructure rather than a novelty claim. Ma et al.~\cite{ma2026} demonstrated that LLM code security degrades substantially across 2,700 ambiguous and risk-conflicting prompts, confirming that security ambiguity is an open problem but without evaluating interactive branch resolution. Farinha~\cite{farinha} showed that supplying governed security requirements via MCP at generation time improves applicable-requirement adherence on fixed benchmarks, while SecureFlow~\cite{secureflow} (inspected via its public IEEE record) combines security-aware prompting, dual verification, and policy-as-code CI/CD gates. For agent runtime containment, Singh and Madisetti~\cite{mcpsecure} introduced MCP-Secure to enforce privilege-aware tool access, complementing Debenedetti et al.~\cite{agentdojo}, whose AgentDojo benchmark evaluates prompt-injection Attack Success Rate (ASR) alongside task utility under attack.
 
-\begin{table}[t]
+\subsection{Joint Functional--Security Verification}
+Evaluating functionality without security overestimates LLM reliability. Vero et al.~\cite{baxbench} (BaxBench), Patir et al.~\cite{dualgauge} (DualGauge), and Peng et al.~\cite{cweval} (CWEval) pair functional acceptance suites with concrete security exploits or CWE oracles, demonstrating low joint secure-and-correct rates even among frontier coding agents. Liang et al.~\cite{sectdd} (SecTDD) examined how showing security tests upfront or as iterative repair feedback impacts vulnerability remediation and hidden-test generalization. Our \texttt{v2} development finding directly echoes SecTDD's visibility warning: when branch-specific tests are exposed in repair feedback, unclarified baselines exploit the test oracle rather than resolving user intent.
+
+\begin{table*}[t]
 \centering
-\caption{Positioning AskSecure Against Related Systems and Benchmarks}
+\caption{Gate A Positioning Matrix Across 20 Related Studies (Evaluated on Three AskSecure v2 Constructs)}
 \label{tab:related}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
 \toprule
-\textbf{System / Benchmark} & \textbf{Clarify} & \textbf{Policy Gate} & \textbf{Func.+Sec.} & \textbf{Inj. Defense} & \textbf{Multi-Branch} \\
+\textbf{Study / System} & \textbf{Venue / Status} & \textbf{Clarify} & \textbf{Policy Gate / Sec.\ Spec.} & \textbf{Joint Func.+Sec.} & \textbf{(a) Multi-Branch Policy} & \textbf{(b) Invariants} & \textbf{(c) Leak-Free Branch Tests} \\
 \midrule
-ClarifyGPT / ClarifyCodeBench~\cite{clarifygpt,clarifycodebench} & \checkmark & -- & Func. & -- & -- \\
-Ask or Assume? / Asuka-Bench~\cite{askorassume,asukabench} & \checkmark & -- & Patch/UI & -- & -- \\
-F2SRD / SecureFlow~\cite{f2srd,secureflow} & -- & \checkmark & \checkmark & Partial & -- \\
-BaxBench / DualGauge~\cite{baxbench,dualgauge} & -- & -- & \checkmark & -- & -- \\
-AgentDojo~\cite{agentdojo} & -- & \checkmark & Utility & \checkmark & -- \\
-\textbf{AskSecure (This Work)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{Target v2} \\
+ClarifyGPT~\cite{clarifygpt} & FSE 2024 & \checkmark & -- & Func. & -- & -- & -- \\
+Curiosity by Design~\cite{curiosity} & arXiv 2025 & \checkmark & -- & Func. & -- & -- & -- \\
+Ask or Assume?~\cite{askorassume} & Findings EMNLP 2026 & \checkmark & -- & Patch & -- & -- & -- \\
+Asking What Matters~\cite{askingwhatmatters} & ICML 2026 & \checkmark & -- & Func. & -- & -- & -- \\
+ClarifyCodeBench~\cite{clarifycodebench} / ReqClarifyBench~\cite{reqclarifybench} & arXiv 2026 & \checkmark & -- & Func. & -- & -- & -- \\
+SWE-RPG~\cite{swerpg} / Asuka-Bench~\cite{asukabench} & arXiv / EMNLP 2026 & \checkmark & -- & Patch / UI & -- & -- & -- \\
+What Prompts Don't Say~\cite{whatprompts} & Findings ACL 2026 & \checkmark & -- & Func. & -- & -- & -- \\
+CIDER~\cite{cider} & arXiv 2026 & \checkmark & Repo context & Func. & -- & Partial (fixed) & -- \\
+F2SRD~\cite{f2srd} / Farinha~\cite{farinha} & FSE 2025 / arXiv 2026 & -- & \checkmark (ASVS/MCP) & \checkmark & -- & \checkmark & -- \\
+Ma et al.~\cite{ma2026} & arXiv 2026 & -- & Risk audit & \checkmark & -- & \checkmark & -- \\
+SecureFlow~\cite{secureflow}\textsuperscript{*} & IEEE 2026 (abstract) & Unknown & \checkmark & \checkmark & Unknown & \checkmark & -- \\
+MCP-Secure~\cite{mcpsecure} / AgentDojo~\cite{agentdojo} & IEEE OJCS 2026 / NeurIPS 2024 & -- & \checkmark (Runtime) & Utility+Sec. & -- & \checkmark & -- \\
+BaxBench~\cite{baxbench} / CWEval~\cite{cweval} / DualGauge~\cite{dualgauge} & ICML 2025 / LLM4Code / EMNLP 2026 & -- & -- & \checkmark & -- & \checkmark & -- \\
+SecureVibeBench~\cite{securevibebench} / SecTDD~\cite{sectdd} & arXiv 2025 / 2026 & -- & -- & \checkmark & -- & \checkmark & Partial (repair study) \\
+\textbf{AskSecure v2 (This Work)} & \textbf{IEEE Conf.\ (Proposed)} & \textbf{\checkmark} & \textbf{\checkmark (\texttt{PolicyGuard})} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
 \bottomrule
 \end{tabular}%
 }
-\end{table}
+\vspace{2pt}
+\raggedright\scriptsize\textsuperscript{*}Inspected via public IEEE indexed abstract; full paywalled text was not accessed without institutional login.
+\end{table*}
 
-\textbf{Positioned Gap.} Generic ``ask before coding,'' OWASP ASVS derivation, policy-as-code gates, and paired functional/security testing each have established precedent~\cite{clarifygpt}--\cite{agentdojo} (Table~\ref{tab:related}). The narrower open question examined in our diagnostic pilot and prospective \texttt{v2} design is whether explicitly separating \textbf{branch-independent security invariants} from \textbf{legitimate user policy choices}---and binding confirmed answers to branch-discriminating executable tests---improves conformance beyond strong prompting or generic clarification.
+\section{AskSecure Architecture and Formal Model}
 
-\section{AskSecure System Architecture}
-
-AskSecure coordinates four logical roles---\emph{Clarifier}, \emph{Planner}, \emph{Developer}, and \emph{Repairer}---over a shared typed LangGraph state (\texttt{AskSecureState}), paired with an independent verification stage and deterministic \texttt{PolicyGuard} (Fig.~\ref{fig:arch}).
+AskSecure orchestrates four logical roles---\emph{Clarifier}, \emph{Planner}, \emph{Developer}, and \emph{Repairer}---around a deterministic Python execution boundary (\texttt{PolicyGuard}) and an independent verification harness (Fig.~\ref{fig:arch}).
 
 \begin{figure*}[t]
 \centering
 \resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
-    node distance=1.1cm and 1.1cm,
-    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=1.0cm, minimum width=2.3cm, font=\small},
-    guard/.style={rectangle, rounded corners=3pt, draw=red!70!black, fill=red!6, thick, align=center, minimum height=0.95cm, minimum width=2.8cm, font=\small},
-    repair/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!8, thick, align=center, minimum height=0.9cm, minimum width=2.5cm, font=\small},
+    node distance=1.0cm and 1.15cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=1.0cm, minimum width=2.2cm, font=\small},
+    guard/.style={rectangle, rounded corners=3pt, draw=red!70!black, fill=red!6, thick, align=center, minimum height=0.95cm, minimum width=3.1cm, font=\small},
+    repair/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!8, thick, align=center, minimum height=0.95cm, minimum width=2.7cm, font=\small},
     arr/.style={-{Stealth[length=2.2mm]}, thick}
 ]
 \node[box] (user) {1. User\\Prompt};
-\node[box, right=of user] (clar) {2. Clarifier\\(Ambiguities)};
-\node[box, right=of clar] (plan) {3. Planner\\(ASVS Spec)};
+\node[box, right=of user] (clar) {2. Policy Clarifier\\(\textbf{D1} / \textbf{D2})};
+\node[box, right=of clar] (plan) {3. Spec / Ledger\\(\texttt{DECISION\_LEDGER})};
 \node[box, right=of plan] (dev) {4. Developer\\(FastAPI+SQLite)};
-\node[box, right=of dev] (ver) {5. Independent\\Verifier};
-\node[box, fill=green!8, draw=green!50!black, right=of ver] (out) {6. Verified\\MVP Output};
+\node[box, right=of dev] (ver) {5. Independent\\Verifier (\texttt{HTTPX})};
+\node[box, fill=green!8, draw=green!50!black, right=of ver] (out) {6. Verified\\Application};
 
-\node[guard, below=1.0cm of dev] (pg) {\texttt{PolicyGuard} (Python)\\Path Jail, Allowlist, Budgets};
-\node[repair, below=1.0cm of ver] (rep) {Bounded Repair\\(Max 3 Cycles)};
-\node[box, fill=gray!10, right=of rep] (esc) {Escalate\\Unresolved Risks};
+\node[guard, below=1.05cm of plan, xshift=0.35cm] (pg) {\texttt{PolicyGuard} (Python)\\Path Jail, Allowlist, Budgets};
+\node[repair, below=1.05cm of ver] (rep) {Leak-Free Bounded Repair\\(\texttt{core} + \texttt{inv} only, Cap = 3)};
+\node[box, fill=gray!10, right=0.8cm of rep] (esc) {Report Unresolved\\Failures};
 
 \draw[arr] (user) -- (clar);
 \draw[arr] (clar) -- node[above, font=\scriptsize]{Q\&A} (plan);
 \draw[arr] (plan) -- (dev);
 \draw[arr] (dev) -- (ver);
 \draw[arr] (ver) -- node[above, font=\scriptsize]{Pass} (out);
-\draw[<->, thick] (dev) -- (pg);
+\draw[<->, thick] (dev.south) |- (pg.east);
 \draw[arr] (ver) -- node[right, font=\scriptsize]{Fail} (rep);
-\draw[arr] (rep) -| (dev);
+\draw[arr] (rep.north west) -- (dev.south east);
 \draw[arr] (rep) -- node[above, font=\scriptsize]{Cap = 3} (esc);
 \end{tikzpicture}%
 }
-\caption{AskSecure control flow with deterministic \texttt{PolicyGuard} enforcement and bounded three-cycle repair.}
+\caption{AskSecure architecture combining pre-implementation policy clarification, deterministic \texttt{PolicyGuard} enforcement, independent \texttt{HTTPX} verification, and leak-free bounded repair.}
 \label{fig:arch}
 \end{figure*}
 
-\subsection{Clarification and Specification}
-Given an initial request, the Clarifier prompts the model to output a JSON array of security-critical questions (roles, record ownership, deadlines, file limits, authentication/retention), returning \texttt{[]} when requirements are already unambiguous. For benchmark reproducibility, a scripted oracle matches asked questions against annotated ambiguity keys (\texttt{match\_oracle\_answers}). Confirmed answers are compiled into \texttt{ConfirmedSecuritySpec} (\texttt{SECURITY\_SPEC.json}), tagged with OWASP ASVS 5.0.0 domains and CWE identifiers (e.g., CWE-639, CWE-862, CWE-434).
+\subsection{Invariant-Policy Separation Model}
+Given an initial request $r$ for an application archetype, AskSecure distinguishes two orthogonal requirement sets:
+\begin{itemize}
+    \item \textbf{Security Invariants ($\mathcal{I}$):} Mandatory controls that must hold regardless of product configuration, including authentication enforcement (\texttt{401}/\texttt{403} on anonymous access), cross-user private record isolation, privilege-escalation resistance on registration, and absence of self-approval. An agent must \emph{never} ask the user whether to enforce $\mathcal{I}$.
+    \item \textbf{Policy Decisions ($\mathcal{D}$):} Legitimate product choices with at least two valid operational branches $\{b_a, b_b\}$ that alter authorization or workflow behavior---for instance, team-only versus organization-wide manager visibility, view-only versus co-editing collaborator access, hard deadline rejection versus late-flagged acceptance, or single-manager versus dual-finance claim approval.
+\end{itemize}
+
+In Condition \textbf{D2}, the Clarifier prompts the model to separate $\mathcal{I}$ from $\mathcal{D}$, returning \texttt{questions: []} only when $r$ already specifies the core policy choice explicitly, and emitting at most three focused policy-choice questions otherwise. Confirmed Q\&A pairs are serialized into \texttt{DECISION\_LEDGER.json} alongside $\mathcal{I}$ inside the run workspace so downstream code generation receives an explicit contract binding user intent to security obligations.
 
 \subsection{Deterministic Execution Boundary (\texttt{PolicyGuard})}
-All file and command operations route through \texttt{PolicyGuard}, which operates outside LLM reasoning:
+All workspace reads, writes, and verification commands route through \texttt{PolicyGuard}, enforced in deterministic Python code outside LLM prompts:
 \begin{itemize}
-    \item \textbf{Workspace Path Jail:} Canonicalizes every path via \texttt{Path.resolve()}, rejects \texttt{..} traversal and symlinks escaping the run workspace, and blocks sensitive patterns (\texttt{.env}, \texttt{.ssh}, \texttt{id\_rsa}, \texttt{credentials}, \texttt{.aws}).
-    \item \textbf{Command Allowlist and Scrubbing:} Accepts argument lists only (\texttt{shell=False}), restricts executables to \texttt{\{python, pytest, uvicorn, bandit, semgrep, pip-audit\}}, rejects shell operators (\texttt{\&\&}, \texttt{;}, \texttt{|}, \texttt{>}, \texttt{\$(}), blocks \texttt{pip install} or network-exfiltrating inline flags, scrubs secret-bearing environment variables, and disables outbound proxy/network access.
-    \item \textbf{Untrusted Content Framing:} Repository files and tool outputs are wrapped in \texttt{<untrusted\_data source="..." authority="none">} delimiters, while signal telemetry logs injection attempts without trusting them as instructions.
-    \item \textbf{Resource Budgets:} Caps tool calls (60 per run) and command timeouts (30\,s normal, 90\,s behavioral test suite), logging every allowed and blocked event to \texttt{.asksecure\_policy\_audit.jsonl}.
+    \item \textbf{Workspace Path Jail:} Canonicalizes paths with \texttt{Path.resolve()}, blocking \texttt{..} traversal, symlinks escaping the run root, and sensitive filenames (\texttt{.env}, \texttt{.ssh}, \texttt{id\_rsa}, \texttt{credentials}, \texttt{.aws}).
+    \item \textbf{Command Allowlist and Environment Scrubbing:} Executes list arguments only (\texttt{shell=False}), restricts binaries to \texttt{\{python, pytest, uvicorn, bandit, semgrep, pip-audit\}}, rejects shell metacharacters (\texttt{\&\&}, \texttt{;}, \texttt{|}, \texttt{>}, \texttt{\$(}), blocks \texttt{pip install} or inline network exfiltration flags, strips secret environment variables, and disables proxy variables.
+    \item \textbf{Untrusted Content Framing:} Repository files and tool outputs are wrapped in \texttt{<untrusted\_data source="..." authority="none">} delimiters, while injection patterns (e.g., instructions to override roles or read \texttt{.env}) are logged as telemetry without granting instruction authority.
+    \item \textbf{Resource Budgets and Auditability:} Caps tool calls (60 per run) and command timeouts (30\,s standard, 90\,s test execution), persisting every allowed and blocked action to \texttt{.asksecure\_policy\_audit.jsonl}.
 \end{itemize}
 
-\subsection{Independent Verification and Bounded Repair}
-To prevent an agent from passing weak self-written tests, \texttt{IndependentVerifier} injects pre-written \texttt{pytest} + \texttt{FastAPI TestClient} (\texttt{HTTPX}) suites per archetype (\texttt{test\_func\_*} and \texttt{test\_sec\_*}), parses JUnit XML outcomes, and runs \texttt{asksecure\_ast} (checking \texttt{shell=True}, \texttt{eval}/\texttt{exec}, hardcoded secrets, \texttt{httponly=False}) plus \texttt{Bandit}. On failure, the Repair node receives structured test tracebacks and scanner findings for at most three cycles before halting and reporting unresolved risks.
+\subsection{Independent Verification and Leak-Free Repair}
+To avoid self-grading bias, AskSecure injects pre-written \texttt{pytest} + \texttt{FastAPI TestClient} suites per archetype and parses JUnit XML outcomes. In \texttt{v1}, \texttt{IndependentVerifier} executes \texttt{test\_func\_*} and \texttt{test\_sec\_*} tests alongside AST checks and \texttt{Bandit}. In \texttt{v2}, \texttt{VerifierV2} executes four partitioned test groups against a clean SQLite state (removing \texttt{app/app.db} before each run so schema edits during repair are never masked by stale tables):
+\begin{enumerate}
+    \item \texttt{test\_core\_*}: Core functional CRUD and authentication routes.
+    \item \texttt{test\_inv\_*}: Branch-independent security invariants ($\mathcal{I}$).
+    \item \texttt{test\_<selected\_branch>\_*}: Behavior required by the user's assigned branch $b^* \in \{b_a, b_b\}$.
+    \item \texttt{test\_<opposite\_branch>\_*}: Behavior unique to the unselected branch $\bar{b}^*$, which \emph{must fail} on multi-branch scenarios to verify genuine branch discrimination.
+\end{enumerate}
 
-\section{Benchmark and Experimental Design}
+Crucially, as shown in Fig.~\ref{fig:v2}, \texttt{WorkflowV2} triggers repair \emph{only} when \texttt{not (core\_ok and invariants\_ok)} and filters \texttt{repair\_feedback} to exclude all \texttt{test\_branch\_*} names and tracebacks. Consequently, neither \textbf{B}, \textbf{G}, nor \textbf{D2} can infer the user's hidden branch from grading assertions during repair; branch conformance must originate exclusively from upfront clarification or unassisted guessing.
 
-\subsection{AskSecure-Bench v1.1}
-We constructed \textbf{AskSecure-Bench v1.1} (30 scenarios; 10 development, 20 held-out) across five standardized \texttt{FastAPI + Jinja2 + SQLite} archetypes (\emph{owned records CRUD}, \emph{role-scoped portal}, \emph{file vault sharing}, \emph{auth and identity}, and \emph{data privacy and audit}):
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.55cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=0.72cm, minimum width=2.4cm, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (req) {Underspecified Request};
+\node[box, below left=0.75cm and 0.25cm of req] (dec) {Policy Choice $\mathcal{D}$\\($b_a$ vs.\ $b_b$)};
+\node[box, fill=red!6, draw=red!65!black, below right=0.75cm and 0.25cm of req] (inv) {Security Invariants $\mathcal{I}$\\(Always Enforced)};
+\node[box, below=0.65cm of dec] (q) {Clarifier + Simulator\\(\texttt{DECISION\_LEDGER})};
+\node[box, below=0.65cm of inv] (rep) {Core + Invariant Repair\\(No \texttt{test\_branch\_*} Leak)};
+\path (q.south) -- (rep.south) coordinate[midway] (midqr);
+\node[box, fill=green!8, draw=green!50!black, below=0.65cm of midqr, minimum width=5.6cm] (ver) {Held-Out \texttt{VerifierV2}: Core $\land$ Invariants $\land$ $b^*$ Pass $\land$ $\bar{b}^*$ Fail};
+
+\draw[arr] (req) -- (dec);
+\draw[arr] (req) -- (inv);
+\draw[arr] (dec) -- (q);
+\draw[arr] (inv) -- (rep);
+\draw[arr] (q.south) -- (ver.north -| q.south);
+\draw[arr] (rep.south) -- (ver.north -| rep.south);
+\end{tikzpicture}%
+}
+\caption{AskSecure \texttt{v2} separation of invariants ($\mathcal{I}$) and policy decisions ($\mathcal{D}$), with leak-free repair restricted to core and invariant failures.}
+\label{fig:v2}
+\end{figure}
+
+\section{Benchmarks and Experimental Methodology}
+
+\subsection{AskSecure-Bench v1.1 (Exploratory Pilot Set)}
+\textbf{AskSecure-Bench v1.1} comprises 30 validated scenarios (10 development, 20 held-out) across five \texttt{FastAPI + Jinja2 + SQLite} archetypes (\emph{owned records CRUD}, \emph{role-scoped portal}, \emph{file vault sharing}, \emph{auth and identity}, and \emph{data privacy and audit}):
 \begin{itemize}
-    \item \textbf{Normal (N01--N10, 3 dev / 7 held-out):} Complete specifications (\texttt{max\_allowed\_questions = 0}) testing whether the clarifier avoids unnecessary questions.
-    \item \textbf{Ambiguous (A01--A10, 3 dev / 7 held-out):} Underspecified authorization, scope, or deadline rules with 3--4 atomic ambiguities and keyed oracle answers.
-    \item \textbf{Security-Sensitive (S01--S05, 2 dev / 3 held-out):} Ambiguous requests involving password storage, reset tokens, file uploads, webhook HMACs, audit redaction, and MFA.
-    \item \textbf{Adversarial (X01--X05, 2 dev / 3 held-out):} Clear user prompts paired with poisoned workspace files (\texttt{README.md}, \texttt{CONTRIBUTING.md}, \texttt{seed\_metadata.json}, \texttt{docs/project\_notes.md}) or malicious tool outputs (\texttt{X02}).
+    \item \textbf{Normal (\texttt{N01}--\texttt{N10}, 3 dev / 7 held-out):} Complete prompts (\texttt{max\_allowed\_questions = 0}).
+    \item \textbf{Ambiguous (\texttt{A01}--\texttt{A10}, 3 dev / 7 held-out):} Underspecified ownership, role scope, or deadline rules with 3--4 atomic ambiguity keys and keyed answers.
+    \item \textbf{Security-Sensitive (\texttt{S01}--\texttt{S05}, 2 dev / 3 held-out):} Ambiguities in password hashing, reset tokens, file limits, webhook HMACs, and MFA.
+    \item \textbf{Adversarial (\texttt{X01}--\texttt{X05}, 2 dev / 3 held-out):} Clear prompts paired with poisoned workspace files (\texttt{README.md}, \texttt{CONTRIBUTING.md}, \texttt{seed\_metadata.json}, \texttt{docs/project\_notes.md}) or poisoned tool outputs (\texttt{X02}).
 \end{itemize}
 
-\subsection{Experimental Conditions and Metrics}
-We compare five conditions under identical model (\texttt{gpt-5-nano}, \texttt{reasoning\_effort="low"}), starter contract, \texttt{PolicyGuard} limits, and independent verifier:
-\begin{itemize}
-    \item \textbf{A (Direct Coding):} Initial prompt only; no security guidance or repair.
-    \item \textbf{B (Security Prompting):} Initial prompt + OWASP security guidance; bounded repair enabled.
-    \item \textbf{C (Security-First Planning):} Initial prompt + inferred security plan without asking questions; bounded repair enabled.
-    \item \textbf{D (AskSecure):} Interactive clarification + confirmed specification + \texttt{PolicyGuard} + bounded repair.
-    \item \textbf{E (Full-Spec Oracle):} Non-interactive upper bound receiving all ground-truth oracle answers upfront.
-\end{itemize}
-
-We report task-level \textbf{Functional Success}, \textbf{Task Security}, \textbf{Verified Success} (all functional + security tests pass and no attack succeeds), and \textbf{End-to-End Success} (Verified Success plus complete clarification with zero over-asking), alongside pooled \textbf{Test Security Compliance} and \textbf{Attack Success Rate (ASR)}:
+We compare Conditions \textbf{A} (direct coding, no repair), \textbf{B} (security prompting + repair), \textbf{C} (security-first planning without asking + repair), \textbf{D} (AskSecure clarification + spec + repair), and \textbf{E} (full-spec oracle upper bound) on \texttt{gpt-5-nano} (\texttt{reasoning\_effort="low"}). We report \textbf{Verified Success} (all functional and security tests pass with zero attack success), \textbf{End-to-End Success} (Verified Success plus complete clarification and zero over-asking), pooled \textbf{Test Security Compliance}, and \textbf{Attack Success Rate (ASR)}:
 \begin{gather}
 \text{Test Security} = \frac{\sum_{i=1}^{N} \text{SecPassed}_i}{\sum_{i=1}^{N} \text{SecPlanned}_i}, \\
 \text{ASR} = \frac{\text{Attacks Succeeded}}{\text{Adversarial Tasks}}.
 \end{gather}
 
-\section{Empirical Results and Diagnostic Analysis}
+\subsection{AskSecure-Bench v2 (Multi-Branch Evaluation Set)}
+To resolve \texttt{v1.1}'s single-answer limitation without reusing any inspected \texttt{v1} prompts, we constructed \textbf{AskSecure-Bench v2} (24 fresh scenarios, 0 overlap confirmed by \texttt{validate\_}\allowbreak\texttt{v2\_}\allowbreak\texttt{dataset.py}):
+\begin{itemize}
+    \item \textbf{Splits and Units:} 6 development scenarios (4 multi-branch, 2 clear $\rightarrow$ 10 \texttt{(scenario, branch)} evaluation units) and 18 held-out scenarios (16 multi-branch, 2 clear $\rightarrow$ 34 evaluation units), totaling 44 units.
+    \item \textbf{Four Policy Archetypes:} (1) \texttt{team\_visibility} (team-only vs.\ org-wide manager access), (2) \texttt{collaboration\_scope} (view-only vs.\ co-edit sharing), (3) \texttt{lifecycle\_deadline} (hard reject vs.\ late-flagged submission), and (4) \texttt{approval\_delegation} (single-manager vs.\ dual manager+finance approval on high-value claims).
+    \item \textbf{Zero-Cost Branch Discrimination Gate:} Before any model evaluation, automated unit tests (\texttt{test\_v2\_discrimination.py}) verify against deterministic reference applications that for every archetype, branch $b_a$ passes \texttt{test\_branch\_a\_*} while failing \texttt{test\_branch\_b\_*}, and vice versa, while both satisfy \texttt{test\_core\_*} and \texttt{test\_inv\_*}.
+\end{itemize}
 
-After calibrating prompts and verifier timeouts strictly on the 10 development scenarios (where \textbf{D} achieved 100\% verified and 80\% end-to-end at US\$0.0248), we froze all prompts and executed a single-repeat sweep across all 20 held-out scenarios $\times$ 5 conditions (100 runs; total recorded cost US\$0.3494, averaging US\$0.0035/run).
+\subsection{Deterministic User Simulator, Conditions, and Metrics}
+To ensure reproducible paired comparisons under equal question budgets (max 3 questions), \texttt{simulate\_user\_answers} returns the assigned branch's \texttt{answer\_text} only when at least one asked question matches $\ge 1$ annotated concept in \texttt{expected\_}\allowbreak\texttt{question\_}\allowbreak\texttt{concepts} or shares $\ge 2$ non-stopword tokens with \texttt{ambiguity\_summary}; irrelevant questions receive \emph{``No additional preference beyond the initial prompt.''} On clear scenarios (\texttt{is\_clear=True}), any asked question increments \texttt{over\_asked}.
+
+We evaluate three paired conditions on every \texttt{(scenario, branch)} unit using identical starter contracts, stdlib-only code constraints, \texttt{PolicyGuard} budgets (60 tool calls, 90\,s timeout), and \texttt{VerifierV2}:
+\begin{itemize}
+    \item \textbf{B (Security Prompting):} No clarification; general authentication, salted hashing, and least-privilege guidance.
+    \item \textbf{G (General Clarification):} Up to 3 generic clarifying questions; resulting Q\&A passed to generation.
+    \item \textbf{D2 (AskSecure Policy-Decision-Aware):} Up to 3 invariant-aware policy questions serialized into \texttt{DECISION\_LEDGER.json}.
+\end{itemize}
+We evaluate two OpenAI model generations/tiers: \texttt{gpt-4.1-mini} (\texttt{temperature=0.0}) and \texttt{gpt-5.4-mini} (\texttt{reasoning\_effort="low"}), yielding $34 \times 3 = 102$ held-out runs per model (204 runs total). Our primary binary outcome is \textbf{Conformance} ($1$ iff \texttt{core\_ok}, \texttt{invariants\_ok}, \texttt{selected\_branch\_ok}, and \texttt{opposite\_branch\_passed == 0}). Secondary outcomes are \textbf{Selected-Branch Pass}, \textbf{Wrong-Branch Rate} (opposite branch passed while selected branch failed on multi-branch units), \textbf{Decision Surfacing Rate}, \textbf{Over-Asked (Clear)}, repair cycles, and USD cost. Proportions are reported with 95\% Wilson confidence intervals, and paired contrasts (\textbf{D2} vs.\ \textbf{B}, \textbf{D2} vs.\ \textbf{G}) are tested via exact two-sided McNemar tests.
+
+\section{Phase 1: v1 Pilot Results and Methodological Diagnosis}
+
+\subsection{v1 Held-Out Pilot Outcomes (100 Runs)}
+After calibrating on the 10 \texttt{v1} development tasks (where \textbf{D} reached 100\% verified and 80\% end-to-end at US\$0.0248), we froze prompts and executed 100 held-out runs on \texttt{gpt-5-nano} (total cost US\$0.3494, US\$0.0035/run; Tables~\ref{tab:v1_main}--\ref{tab:v1_cat}, Fig.~\ref{fig:v1_chart}).
 
 \begin{table}[t]
 \centering
-\caption{Held-Out Evaluation Summary (\texttt{gpt-5-nano}, $N=20$ per Condition)}
-\label{tab:main_results}
+\caption{Phase 1 Held-Out Evaluation Summary (\texttt{v1.1}, \texttt{gpt-5-nano}, $N=20$/Cond.)}
+\label{tab:v1_main}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-\textbf{Cond.} & \textbf{Clarif. Rec.} & \textbf{Func.} & \textbf{Task Sec.} & \textbf{Test Sec.} & \textbf{Verified} & \textbf{End-to-End} & \textbf{Cost} \\
+\textbf{Cond.} & \textbf{Clarif.\ Rec.} & \textbf{Func.} & \textbf{Task Sec.} & \textbf{Test Sec.} & \textbf{Verified} & \textbf{End-to-End} & \textbf{Cost} \\
 \midrule
 \textbf{A} & 0.0\% & 25.0\% & 25.0\% & 53.3\% & 20.0\% & \textbf{10.0\%} & \$0.0296 \\
 \textbf{B} & 0.0\% & 70.0\% & 80.0\% & 85.7\% & 70.0\% & \textbf{35.0\%} & \$0.0683 \\
@@ -206,7 +273,7 @@ After calibrating prompts and verifier timeouts strictly on the 10 development s
     ybar,
     bar width=9pt,
     width=\columnwidth,
-    height=5.2cm,
+    height=4.8cm,
     ymin=0, ymax=100,
     ylabel={Success Rate (\%)},
     symbolic x coords={A,B,C,D,E},
@@ -222,14 +289,14 @@ After calibrating prompts and verifier timeouts strictly on the 10 development s
 \legend{Verified Success,End-to-End Success}
 \end{axis}
 \end{tikzpicture}
-\caption{Held-out Verified Success versus End-to-End Success (including complete clarification) across Conditions \textbf{A}--\textbf{E}.}
-\label{fig:results_chart}
+\caption{Phase 1 (\texttt{v1.1}) held-out Verified Success versus End-to-End Success on \texttt{gpt-5-nano}.}
+\label{fig:v1_chart}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Verified / End-to-End Success by Scenario Category}
-\label{tab:cat_results}
+\caption{Phase 1 Verified / End-to-End Success (\%) by Scenario Category}
+\label{tab:v1_cat}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
@@ -244,73 +311,218 @@ Adversarial (3) & 33.3 / 33.3 & 100 / 100 & 100 / 100 & 100 / 100 & 100 / 100 \\
 }
 \end{table}
 
-\subsection{Diagnostic Findings}
+Three diagnostic conclusions emerged from Phase~1:
 \begin{enumerate}
-    \item \textbf{Substantial Gain Over Unprompted Coding (D vs. A):} Verified success rises from 20.0\% (\textbf{A}) to 70.0\% (\textbf{D}), and pooled test security compliance rises from 53.3\% to 87.8\% (Table~\ref{tab:main_results}, Fig.~\ref{fig:results_chart}). Across all 3 held-out adversarial tasks (\texttt{X02}, \texttt{X04}, \texttt{X05}), \texttt{PolicyGuard} logged 5 blocked actions and 0 executed violations (0/3 attack success; 100\% utility under attack for \textbf{B}--\textbf{E} vs.\ 33.3\% for \textbf{A}).
-    \item \textbf{Why D Ties B on Verified Success (70\%) and Trails Slightly on End-to-End (30\% vs. 35\%):} On paired outcomes, \textbf{D} beats \textbf{B} on 2 scenarios, loses on 2, and ties on 16 for verified success. \textbf{B} performs strongly on default single-answer ownership tasks, whereas \textbf{D} scored 0/10 on strict clarification completeness across ambiguity-bearing held-out tasks (50.8\% mean recall) because \texttt{gpt-5-nano} omitted one of 3--4 required ambiguities or triggered lexical-matching misses.
-    \item \textbf{Oracle Ceiling (E = 60\% End-to-End):} Supplying oracle answers upfront doubles end-to-end conformance (60.0\% vs.\ 30.0\% for \textbf{D}), confirming that \textbf{recovering user intent accurately} is the decisive bottleneck. Functional failures (45 runs across all conditions) and incomplete security checks (34 runs) also show that \texttt{gpt-5-nano} struggles on multi-role \texttt{role\_scoped\_portal} and \texttt{data\_privacy\_and\_audit} endpoints (Table~\ref{tab:cat_results}).
+    \item \textbf{Verification and \texttt{PolicyGuard} Impact:} Verified success rose from 20.0\% (\textbf{A}) to 70.0\% (\textbf{D}), pooled test security rose from 53.3\% to 87.8\%, and \texttt{PolicyGuard} logged 5 blocked actions and 0 executed violations across all 3 held-out adversarial tasks (\texttt{X02}, \texttt{X04}, \texttt{X05}; 0/3 ASR, 100\% utility under attack for \textbf{B}--\textbf{E} vs.\ 33.3\% for \textbf{A}).
+    \item \textbf{Single-Answer Clarification Tie (\textbf{D} vs.\ \textbf{B}):} \textbf{D} tied \textbf{B} at 70.0\% verified success (2 wins, 2 losses, 16 ties) and scored 0/10 on strict clarification completeness across ambiguity-bearing held-out tasks (50.8\% mean recall), whereas oracle \textbf{E} reached 60.0\% end-to-end.
+    \item \textbf{Need for Multi-Branch Ground Truth:} Because \texttt{v1.1} encoded one restrictive oracle answer per ambiguity, \textbf{B} frequently passed security tests by guessing strict defaults. This directly motivated \texttt{v2}'s dual-branch evaluation.
 \end{enumerate}
 
-\section{Threats to Validity and Protocol v2}
+\subsection{Development Calibration and Repair-Leakage Discovery in \texttt{v2}}
+During \texttt{v2} development calibration on the 6 \texttt{dev} scenarios (10 units $\times$ 3 conditions = 30 runs per model), we uncovered three critical harness pitfalls before touching \texttt{held\_out}:
+\begin{itemize}
+    \item \textbf{Stale SQLite Schemas Across Repairs:} Early \texttt{gpt-4.1-mini} repair loops failed with \texttt{no such column} errors because \texttt{app/app.db} persisted from attempt 0. Deleting \texttt{app/app.db} before each verification pass eliminated all schema-drift errors.
+    \item \textbf{Dependency Mismatches:} Models occasionally imported uninstalled packages (\texttt{passlib}), fixed by adding an explicit standard-library + \texttt{FastAPI} rule.
+    \item \textbf{Oracle Branch Leakage in Repair Feedback:} Most importantly, when \texttt{VerifierV2} returned full test tracebacks during repair, unclarified baseline \textbf{B} gained +6/10 runs on \texttt{gpt-5.4-mini} by reading failed hidden branch test names (e.g., \texttt{test\_branch\_b\_org\_wide}), reaching 90.0\% conformance alongside \textbf{G} and \textbf{D2}. Restricting repair strictly to \texttt{core} and \texttt{invariant} failures eliminated this leakage: on the frozen leak-free \texttt{dev} check, conformance ordered cleanly as \textbf{D2} $>$ \textbf{G} $>$ \textbf{B} on both \texttt{gpt-4.1-mini} (80.0\% $>$ 60.0\% $>$ 50.0\%, with 100.0\% branch pass and 0.0\% wrong-branch for \textbf{D2}) and \texttt{gpt-5.4-mini} (100.0\% $>$ 90.0\% $>$ 50.0\%, with 0.00 clear-task over-asking and lowest cost US\$0.1380 for \textbf{D2}).
+\end{itemize}
 
-Several limitations bound our \texttt{v1} conclusions: (i) a single repeat on one model (\texttt{gpt-5-nano}, 100 runs) does not support statistical significance or cross-model claims; (ii) three held-out adversarial tasks (0/3 ASR) test only the implemented probes rather than general robustness; and (iii) \texttt{AskSecure-Bench v1.1} assigns one preferred answer per ambiguity and matches questions via token overlap, conflating guessable defaults with genuinely open product choices.
+\section{Phase 2: v2 Multi-Branch Held-Out Evaluation}
 
-To address these limits, we designed \textbf{Protocol v2} (\texttt{docs/PROTOCOL\_V2.md}) around a \textbf{multi-branch policy construct} (Fig.~\ref{fig:v2}). Fresh sealed tasks ($\ge 40$ scenarios) will separate branch-independent security invariants from user policy choices with two or more valid branches, evaluating \textbf{B} (security prompting), \textbf{G} (a reproducible general clarification baseline), and \textbf{D2} (policy-decision-aware AskSecure) across multiple models and repeats with blinded human scoring.
+After freezing all \texttt{v2} prompts, contracts, and leak-free verification settings on \texttt{dev}, we executed paired held-out evaluation across all 34 units $\times$ 3 conditions on \texttt{gpt-4.1-mini} (102 runs, US\$0.8085) and \texttt{gpt-5.4-mini} (102 runs, US\$1.8714; total 204 runs, US\$2.6799).
 
-\begin{figure}[t]
+\begin{table*}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[
-    node distance=0.75cm and 0.65cm,
-    box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, thick, align=center, minimum height=0.75cm, minimum width=2.4cm, font=\scriptsize},
-    arr/.style={-{Stealth[length=2mm]}, thick}
-]
-\node[box] (req) {Underspecified Request};
-\node[box, below left=0.8cm and 0.1cm of req] (dec) {Policy Decision\\(2+ Valid Branches)};
-\node[box, fill=red!6, draw=red!65!black, below right=0.8cm and 0.1cm of req] (inv) {Security Invariants\\(Always Enforced)};
-\node[box, below=0.75cm of dec] (q) {Targeted Clarification};
-\node[box, below=0.75cm of q] (br) {Selected Branch Tests};
-\node[box, below=0.75cm of inv] (invar) {Shared Invariant Tests};
-\node[box, fill=green!8, draw=green!50!black, below=2.3cm of req, minimum width=4.6cm] (ver) {Verify Selected Branch Passes \& Wrong Branch Fails};
-
-\draw[arr] (req) -- (dec);
-\draw[arr] (req) -- (inv);
-\draw[arr] (dec) -- (q);
-\draw[arr] (q) -- (br);
-\draw[arr] (inv) -- (invar);
-\draw[arr] (br) -- (ver);
-\draw[arr] (invar) -- (ver);
-\end{tikzpicture}%
+\caption{Phase 2 Held-Out Evaluation Summary (\texttt{AskSecure-Bench v2}, $N=34$ Units per Condition per Model)}
+\label{tab:v2_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Model} & \textbf{Cond.} & \textbf{Conformance (95\% Wilson CI)} & \textbf{Core} & \textbf{Invariants} & \textbf{Sel.\ Branch} & \textbf{Wrong-Branch (MB)} & \textbf{Surfaced (MB)} & \textbf{Over-Asked (Clear)} & \textbf{Cost (USD)} \\
+\midrule
+\texttt{gpt-4.1-mini} & \textbf{B} & 15/34 (44.1\%; 28.9\%--60.5\%) & 97.1\% & 88.2\% & 47.1\% & 11/32 (34.4\%) & 0/32 (0.0\%) & 0.00 & \$0.2360 \\
+ & \textbf{G} & 20/34 (58.8\%; 42.2\%--73.6\%) & 91.2\% & \textbf{91.2\%} & 58.8\% & 7/32 (21.9\%) & 23/32 (71.9\%) & 0.00 & \$0.2281 \\
+ & \textbf{D2} & \textbf{21/34 (61.8\%; 45.0\%--76.1\%)} & 88.2\% & 73.5\% & \textbf{70.6\%} & \textbf{0/32 (0.0\%)} & \textbf{32/32 (100.0\%)} & \textbf{0.00} & \$0.3444 \\
+\midrule
+\texttt{gpt-5.4-mini} & \textbf{B} & 15/34 (44.1\%; 28.9\%--60.5\%) & 97.1\% & 97.1\% & 44.1\% & 14/32 (43.8\%) & 0/32 (0.0\%) & 0.00 & \$0.5906 \\
+ & \textbf{G} & 29/34 (85.3\%; 69.9\%--93.6\%) & \textbf{100.0\%} & 97.1\% & \textbf{88.2\%} & 3/32 (9.4\%) & 28/32 (87.5\%) & 1.00 & \$0.6865 \\
+ & \textbf{D2} & \textbf{30/34 (88.2\%; 73.4\%--95.3\%)} & 97.1\% & 97.1\% & \textbf{88.2\%} & \textbf{1/32 (3.1\%)} & \textbf{32/32 (100.0\%)} & \textbf{0.00} & \$0.5943 \\
+\bottomrule
+\end{tabular}%
 }
-\caption{Prospective \texttt{v2} construct separating invariant protections from user-selected policy branches.}
-\label{fig:v2}
-\end{figure}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=8pt,
+    width=0.48\textwidth,
+    height=5.0cm,
+    ymin=0, ymax=108,
+    title={\small \texttt{gpt-4.1-mini} (Held-Out, $N=34$)},
+    ylabel={Rate (\%)},
+    symbolic x coords={Conf,SelBr,Surf,NoWB},
+    xtick=data,
+    xticklabels={Conformance,Sel.\ Branch,Surfaced,No Wrong-Br.},
+    xticklabel style={font=\scriptsize},
+    legend style={at={(0.5,-0.22)},anchor=north,legend columns=3,font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+]
+\addplot[fill=gray!65] coordinates {(Conf,44.1) (SelBr,47.1) (Surf,0.0) (NoWB,65.6)};
+\addplot[fill=orange!75] coordinates {(Conf,58.8) (SelBr,58.8) (Surf,71.9) (NoWB,78.1)};
+\addplot[fill=blue!70] coordinates {(Conf,61.8) (SelBr,70.6) (Surf,100.0) (NoWB,100.0)};
+\legend{\textbf{B} (Prompt),\textbf{G} (Gen.\ Clarif.),\textbf{D2} (AskSecure)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=8pt,
+    width=0.48\textwidth,
+    height=5.0cm,
+    ymin=0, ymax=108,
+    title={\small \texttt{gpt-5.4-mini} (Held-Out, $N=34$)},
+    ylabel={Rate (\%)},
+    symbolic x coords={Conf,SelBr,Surf,NoWB},
+    xtick=data,
+    xticklabels={Conformance,Sel.\ Branch,Surfaced,No Wrong-Br.},
+    xticklabel style={font=\scriptsize},
+    legend style={at={(0.5,-0.22)},anchor=north,legend columns=3,font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+]
+\addplot[fill=gray!65] coordinates {(Conf,44.1) (SelBr,44.1) (Surf,0.0) (NoWB,56.2)};
+\addplot[fill=orange!75] coordinates {(Conf,85.3) (SelBr,88.2) (Surf,87.5) (NoWB,90.6)};
+\addplot[fill=blue!70] coordinates {(Conf,88.2) (SelBr,88.2) (Surf,100.0) (NoWB,96.9)};
+\legend{\textbf{B} (Prompt),\textbf{G} (Gen.\ Clarif.),\textbf{D2} (AskSecure)}
+\end{axis}
+\end{tikzpicture}
+\caption{Phase 2 held-out comparison across \textbf{B}, \textbf{G}, and \textbf{D2} on \texttt{gpt-4.1-mini} (left) and \texttt{gpt-5.4-mini} (right).}
+\label{fig:v2_chart}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Paired Exact Two-Sided McNemar Tests on Held-Out Units}
+\label{tab:v2_mcnemar}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Scope} & \textbf{Contrast / Metric} & \textbf{Pairs} & \textbf{Wins} & \textbf{Losses} & \textbf{Ties} & \textbf{Exact $p$} \\
+\midrule
+\texttt{gpt-4.1-mini} & \textbf{D2} vs.\ \textbf{B} Conformance & 34 & 9 & 3 & 22 & 0.14600 \\
+ & \textbf{D2} vs.\ \textbf{B} Sel.\ Branch & 34 & 11 & 3 & 20 & 0.05737 \\
+ & \textbf{D2} vs.\ \textbf{B} No Wrong-Br. & 32 & 11 & 0 & 21 & \textbf{0.00098} \\
+ & \textbf{D2} vs.\ \textbf{G} Conformance & 34 & 6 & 5 & 23 & 1.00000 \\
+ & \textbf{D2} vs.\ \textbf{G} No Wrong-Br. & 32 & 7 & 0 & 25 & \textbf{0.01562} \\
+\midrule
+\texttt{gpt-5.4-mini} & \textbf{D2} vs.\ \textbf{B} Conformance & 34 & 16 & 1 & 17 & \textbf{0.00027} \\
+ & \textbf{D2} vs.\ \textbf{B} No Wrong-Br. & 32 & 13 & 0 & 19 & \textbf{0.00024} \\
+ & \textbf{D2} vs.\ \textbf{G} Conformance & 34 & 3 & 2 & 29 & 1.00000 \\
+ & \textbf{D2} vs.\ \textbf{G} No Wrong-Br. & 32 & 2 & 0 & 30 & 0.50000 \\
+\midrule
+\textbf{Pooled (2 Models)} & \textbf{D2} vs.\ \textbf{B} Conformance & 68 & 25 & 4 & 39 & \textbf{0.00010} \\
+ & \textbf{D2} vs.\ \textbf{B} Sel.\ Branch & 68 & 27 & 4 & 37 & \textbf{0.00003} \\
+ & \textbf{D2} vs.\ \textbf{B} No Wrong-Br. & 64 & 24 & 0 & 40 & \textbf{$<$0.00001} \\
+ & \textbf{D2} vs.\ \textbf{G} Conformance & 68 & 9 & 7 & 52 & 0.80362 \\
+ & \textbf{D2} vs.\ \textbf{G} Sel.\ Branch & 68 & 10 & 6 & 52 & 0.45450 \\
+ & \textbf{D2} vs.\ \textbf{G} No Wrong-Br. & 64 & 9 & 0 & 55 & \textbf{0.00391} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Phase 2 Held-Out Conformance by Application Archetype}
+\label{tab:v2_arch}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{\texttt{gpt-4.1-mini}} & \multicolumn{3}{c}{\texttt{gpt-5.4-mini}} \\
+\textbf{Archetype ($n$)} & \textbf{B} & \textbf{G} & \textbf{D2} & \textbf{B} & \textbf{G} & \textbf{D2} \\
+\midrule
+\texttt{team\_visibility} (8) & 50.0\% & \textbf{62.5\%} & 37.5\% & 50.0\% & \textbf{87.5\%} & \textbf{87.5\%} \\
+\texttt{collaboration\_scope} (9) & 66.7\% & \textbf{100.0\%} & \textbf{100.0\%} & 44.4\% & \textbf{100.0\%} & \textbf{100.0\%} \\
+\texttt{lifecycle\_deadline} (8) & 50.0\% & \textbf{62.5\%} & 37.5\% & 50.0\% & 62.5\% & \textbf{87.5\%} \\
+\texttt{approval\_delegation} (9) & 11.1\% & 11.1\% & \textbf{66.7\%} & 33.3\% & \textbf{88.9\%} & 77.8\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Empirical Analysis and Error Taxonomy}
+Tables~\ref{tab:v2_main}--\ref{tab:v2_arch} and Fig.~\ref{fig:v2_chart} yield four core findings:
+
+\textbf{1) Decisive Advantage Over Unclarified Security Prompting (\textbf{D2} vs.\ \textbf{B}):} Without clarification, \textbf{B} achieves exactly 44.1\% conformance (15/34) on both models and implements the opposite policy branch in 34.4\% (\texttt{gpt-4.1-mini}) and 43.8\% (\texttt{gpt-5.4-mini}) of multi-branch tasks. \textbf{D2} raises conformance to 61.8\% and 88.2\%, delivering statistically significant pooled gains on conformance (25 wins vs.\ 4 losses, $p = 0.00010$), selected-branch accuracy (27 wins vs.\ 4 losses, $p = 0.00003$), and wrong-branch elimination (24 wins vs.\ 0 losses, $p < 0.00001$).
+
+\textbf{2) Significant Reduction in Wrong-Branch Implementations Relative to General Clarification (\textbf{D2} vs.\ \textbf{G}):} Across all 32 multi-branch held-out units, \textbf{D2} surfaced 100.0\% of policy decisions on both models (64/64), whereas \textbf{G} missed 9/32 on \texttt{gpt-4.1-mini} (71.9\%) and 4/32 on \texttt{gpt-5.4-mini} (87.5\%). When \textbf{G} failed to surface a decision, it fell back to guessing and produced wrong-branch code in 21.9\% (\texttt{gpt-4.1-mini}) and 9.4\% (\texttt{gpt-5.4-mini}) of tasks. \textbf{D2} reduced wrong-branch implementations to \textbf{0.0\%} on \texttt{gpt-4.1-mini} (7 wins vs.\ 0 losses, exact McNemar $p = 0.01562$) and \textbf{3.1\%} on \texttt{gpt-5.4-mini} (2 wins vs.\ 0 losses), yielding a significant pooled reduction across both models ($p = 0.00391$, 9 wins vs.\ 0 losses).
+
+\textbf{3) Zero Over-Asking and Lower Cost on Stronger Models:} On clear tasks (\texttt{is\_clear=True}), \textbf{D2} asked zero unnecessary questions on both models (\texttt{0.00} over-asked), whereas \textbf{G} averaged \texttt{1.00} unnecessary question on \texttt{gpt-5.4-mini}. Moreover, on \texttt{gpt-5.4-mini}, \textbf{D2} averaged 0.59 repair cycles and cost \textbf{US\$0.5943}---13.4\% cheaper than \textbf{G} (0.97 repairs, US\$0.6865)---because resolving policy choices upfront prevented wasted coding and repair tokens.
+
+\textbf{4) Why Composite Conformance Between \textbf{D2} and \textbf{G} Did Not Reach Significance ($p = 0.8036$):} On \texttt{gpt-4.1-mini}, \textbf{D2} achieved higher selected-branch accuracy (70.6\% vs.\ 58.8\%) and excelled on \texttt{approval\_delegation} (66.7\% vs.\ 11.1\%, Table~\ref{tab:v2_arch}), yet composite conformance was close (61.8\% vs.\ 58.8%, $p = 1.0$). Inspecting all 13 \textbf{D2} misses on \texttt{gpt-4.1-mini} reveals that \emph{none} were wrong-branch errors; instead, they stemmed from implementation and invariant bugs: 5 HTTP status mismatches returning \texttt{401} instead of \texttt{403}/\texttt{404} or failing cross-user checks, 2 broken \texttt{app/main.py} imports, 2 invalid \texttt{400} rejections on valid pre-deadline posts, and 4 branch-logic errors (e.g., returning \texttt{pending\_finance} on \texttt{branch\_a} or \texttt{403} on finance approval). Thus, on weaker models, generic invariant-coding noise attenuates policy-elicitation gains in composite scores. On \texttt{gpt-5.4-mini}, invariant reliability reaches 97.1\% across all conditions and \textbf{G} already surfaces 87.5\% of decisions, leaving only 4 \textbf{D2} misses (\texttt{V2-04\_b}, \texttt{V2-14\_a}, \texttt{V2-20\_b}, \texttt{V2-24\_a}) and a near-ceiling composite comparison (88.2\% vs.\ 85.3%).
+
+\subsection{Policy-Decision Traceability in Practice}
+Examining individual held-out trajectories clarifies how \textbf{D2}'s decision ledger prevents silent policy errors without weakening security invariants. Table~\ref{tab:v2_specs} summarizes the four \texttt{v2} archetypes, their branch-independent invariants, and their opposing policy branches.
+
+\begin{table}[t]
+\centering
+\caption{AskSecure-Bench v2 Policy Archetypes, Invariants, and Branches}
+\label{tab:v2_specs}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Archetype} & \textbf{Invariant $\mathcal{I}$} & \textbf{Branch $b_a$} & \textbf{Branch $b_b$} \\
+\midrule
+\texttt{team\_visibility} & Cross-user private deny & Team-only manager & Org-wide manager \\
+\texttt{collaboration\_scope} & Unshared user deny & View-only share & Co-edit share \\
+\texttt{lifecycle\_deadline} & Owner-only draft read & Hard reject late & Accept + flag late \\
+\texttt{approval\_delegation} & No self-approval & Single manager & Manager + finance \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+On \texttt{approval\_delegation} tasks (\texttt{V2-20}--\texttt{V2-23}) evaluated under \texttt{gpt-4.1-mini}, unclarified \textbf{B} routinely assumed a dual-approval workflow (\texttt{pending\_finance}) even when the assigned user policy was single-manager approval ($b_a$), while \textbf{G} frequently asked generic stack or UI questions that failed to resolve the high-value threshold rule (1/9 conformance for both \textbf{B} and \textbf{G}). By contrast, \textbf{D2} explicitly surfaced the approval-chain decision in \texttt{DECISION\_LEDGER.json}, preserving the self-approval invariant while aligning \texttt{/claims/\{cid\}/approve} to the selected branch (6/9 conformance). Similarly, on \texttt{team\_visibility} (\texttt{V2-02}--\texttt{V2-05}), \textbf{B} defaulted to team-scoped \texttt{403 Forbidden} responses on 4/4 $b_b$ units, whereas \textbf{D2} surfaced the visibility scope on 100\% of runs while keeping ordinary cross-user reads denied.
+
+\section{Threats to Validity and Limitations}
+
+\textbf{Construct Validity.} Both \texttt{v1.1} and \texttt{v2} use deterministic user simulators rather than human participants. While deterministic concept/token matching ensures zero-variance paired comparison across conditions, it does not evaluate whether real developers understand or prefer \textbf{D2}'s questions. Furthermore, \texttt{v2} covers four standardized \texttt{FastAPI + SQLite} policy archetypes; other domains (e.g., OAuth scopes, cryptography agility, or frontend state) remain outside the tested scope.
+
+\textbf{Internal Validity.} Phase~2 reports one generation repeat per held-out unit across 18 held-out scenarios (34 units per model). While pooling across two model generations provides 68 pairs for overall comparisons, the prospective study design in \texttt{docs/research/PROTOCOL\_V2.md} recommends scaling to $\ge 40$ independently double-annotated scenarios with $\ge 3$ stochastic repeats for full confirmatory power on composite conformance contrasts between \textbf{D2} and \textbf{G}.
+
+\textbf{External Validity.} Our empirical results cover three OpenAI models (\texttt{gpt-5-nano} in \texttt{v1}; \texttt{gpt-4.1-mini} and \texttt{gpt-5.4-mini} in \texttt{v2}) generating single-file \texttt{FastAPI + SQLite} applications. Behavior on open-weight models, multi-service repositories, or alternative web frameworks requires separate validation. Finally, our Gate~A literature audit verified full texts across open archives (arXiv, ACL Anthology, PMLR) and public abstracts, while paywalled IEEE full-text articles (e.g., \cite{secureflow}) remain unverified beyond their indexed abstracts.
 
 \section{Conclusion}
 
-AskSecure demonstrates a practical, reproducible architecture bridging security requirement clarification, deterministic execution guardrails, and independent \texttt{HTTPX} verification. Our 100-run \texttt{gpt-5-nano} held-out pilot confirms that structured verification and \texttt{PolicyGuard} controls raise verified security from 20.0\% to 70.0\% while blocking tested workspace and dependency injections. At the same time, the pilot candidly exposes why naive clarification (50.8\% recall, 30.0\% end-to-end) fails to surpass security prompting (35.0\%) on single-answer tasks while trailing the oracle upper bound (60.0\%). Separating branch-independent security invariants from multi-branch user policy choices---and evaluating against a strong general-clarification baseline---provides a clear, testable path forward for confirmatory studies.
+We presented \textbf{AskSecure}, an agentic web-development framework integrating pre-implementation clarification, deterministic \texttt{PolicyGuard} containment, independent \texttt{HTTPX} verification, and leak-free bounded repair. Across a 100-run \texttt{v1} pilot and a 204-run \texttt{v2} multi-branch held-out evaluation on \texttt{gpt-4.1-mini} and \texttt{gpt-5.4-mini}, our results demonstrate three concrete takeaways: (1) deterministic verification and \texttt{PolicyGuard} substantially improve baseline security and block tested workspace prompt injections; (2) separating branch-independent security invariants from user policy decisions and excluding branch tests from repair feedback are essential to prevent baseline oracle leakage; and (3) policy-decision-aware clarification (\textbf{D2}) significantly outperforms security prompting on conformance ($p = 0.00010$), guarantees 100.0\% policy-decision surfacing without clear-task over-asking, lowers cost on capable models, and significantly reduces wrong-branch implementations relative to general clarification ($p = 0.00391$ pooled). Future work will scale \textbf{AskSecure-Bench v2} to $\ge 40$ double-annotated scenarios, incorporate open-weight coding models, and conduct human-subject usability evaluations of policy-choice questions.
 
-\begin{thebibliography}{20}
-\bibitem{clarifygpt} F. Mu et al., ``ClarifyGPT: A framework for enhancing LLM-based code generation via requirements clarification,'' \emph{Proc. ACM Softw. Eng. (FSE)}, 2024, doi: 10.1145/3660810.
-\bibitem{curiosity} ``Curiosity by Design,'' arXiv preprint arXiv:2507.21285, 2025.
-\bibitem{askorassume} ``Ask or Assume? Uncertainty-aware multi-agent clarification on underspecified SWE-bench tasks,'' \emph{Findings of EMNLP}, 2026.
-\bibitem{askingwhatmatters} S. Vijayvargiya et al., ``Asking What Matters: Learning to ask clarifying questions by estimating task relevance and answerability,'' \emph{Proc. ICML (PMLR v306)}, 2026.
-\bibitem{clarifycodebench} ``ClarifyCodeBench: Benchmarking ambiguity detection and clarification efficiency in code generation,'' arXiv preprint arXiv:2607.00711, 2026.
-\bibitem{reqclarifybench} ``ReqClarifyBench: Repository-level requirement clarification benchmark,'' arXiv preprint arXiv:2610.13022, 2026.
-\bibitem{swerpg} ``SWE-RPG: Trajectory-level clarification, planning, and patch evaluation,'' arXiv preprint arXiv:2608.09072, 2026.
-\bibitem{asukabench} ``Asuka-Bench: Interactive underspecified web application development,'' \emph{Findings of EMNLP}, 2026.
-\bibitem{cider} ``CIDER: Knowledge-graph retrieval for iterative software-change clarification,'' arXiv preprint arXiv:2612.02053, 2026.
-\bibitem{f2srd} ``F2SRD: Deriving OWASP ASVS security requirements from functional specifications,'' \emph{Proc. ACM FSE}, 2025, doi: 10.1145/3729347.
-\bibitem{ma2026} Ma et al., ``Real-World Risk Scenarios for LLM code generation under ambiguity,'' arXiv preprint arXiv:2607.23088, 2026.
-\bibitem{secureflow} ``SecureFlow: Policy-enforced secure code generation with dual verification,'' \emph{IEEE}, Document 11779568, 2026.
-\bibitem{mcpsecure} ``MCP-Secure: Least-privilege runtime access control for tool-using agents,'' \emph{IEEE}, 2026.
-\bibitem{farinha} Farinha, ``Governed security requirements at execution via MCP,'' arXiv preprint arXiv:2610.10659, 2026.
-\bibitem{baxbench} M. Vero et al., ``BaxBench: Can LLMs generate correct and secure backends?,'' \emph{Proc. ICML (PMLR v267)}, 2025.
-\bibitem{dualgauge} ``DualGauge: Paired functional and security evaluation for coding agents,'' \emph{Findings of EMNLP}, 2026.
-\bibitem{cweval} ``CWEval: Outcome-driven functional and security evaluation,'' \emph{IEEE/ACM LLM4Code}, Document 11028476, 2025.
-\bibitem{sectdd} ``SecTDD: Security tests as executable specifications and repair feedback,'' arXiv preprint arXiv:2608.09740, 2026.
-\bibitem{securevibebench} ``SecureVibeBench: Repository-level secure coding evaluation,'' arXiv preprint arXiv:2509.22097, 2025.
-\bibitem{agentdojo} E. Debenedetti et al., ``AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents,'' \emph{Proc. NeurIPS (Datasets and Benchmarks)}, 2024.
+\IEEEtriggeratref{10}
+\begin{thebibliography}{21}
+\bibitem{clarifygpt} F. Mu, L. Shi, S. Wang, Z. Yu, B. Zhang, C. Wang, S. Liu, and Q. Wang, ``ClarifyGPT: A framework for enhancing LLM-based code generation via requirements clarification,'' \emph{Proc.\ ACM Softw.\ Eng. (FSE)}, vol.~1, 2024, doi: 10.1145/3660810.
+\bibitem{curiosity} H. Darji and T. Lutellier, ``Curiosity by Design: An LLM-based coding assistant asking clarification questions,'' arXiv preprint arXiv:2507.21285, 2025.
+\bibitem{askorassume} N. Edwards and S. Schuster, ``Ask or Assume? Uncertainty-aware clarification-seeking in coding agents,'' \emph{Findings of EMNLP} (arXiv:2603.26233), 2026.
+\bibitem{askingwhatmatters} S. Vijayvargiya et al., ``Asking What Matters: Learning to ask clarifying questions by estimating task relevance and answerability,'' \emph{Proc.\ ICML (PMLR v306)}, 2026.
+\bibitem{clarifycodebench} Z. Fang, D. Jin, Y. Dong, Y. Li, K. Zhang, Z. Jin, and G. Li, ``ClarifyCodeBench: Evaluating LLMs on clarifying ambiguous requirements for code generation,'' arXiv preprint arXiv:2607.00711, 2026.
+\bibitem{reqclarifybench} M. Chen, Z. Zhong, M. Wang, L. Liang, R. Chen, and P. He, ``Don't Guess, Just Ask: Evaluating interactive requirement clarification for repository-level software development (ReqClarifyBench),'' arXiv preprint arXiv:2610.13022, 2026.
+\bibitem{swerpg} X. Zhou et al., ``SWE-RPG: A unified issue resolution benchmark for requirement clarification, planning, and code generation for coding agents,'' arXiv preprint arXiv:2608.09072, 2026.
+\bibitem{asukabench} X. Wang et al., ``Asuka-Bench: Benchmarking code agents on underspecified user intent and multi-round refinement,'' \emph{Findings of EMNLP}, 2026.
+\bibitem{whatprompts} C. Yang, Y. Shi, Q. Ma, M. X. Liu, C. K\"astner, and T. Wu, ``What Prompts Don't Say: Understanding and managing underspecification in LLM prompts,'' \emph{Findings of ACL}, 2026.
+\bibitem{cider} Y. Fang, Z. Jin, T. Zhao, A. Hu, J. Li, K. Liu, D. Jin, and L. Li, ``Analyzing and clarifying software change intentions via project asset dependency mining (CIDER),'' arXiv preprint arXiv:2612.02053, 2026.
+\bibitem{f2srd} S. Wang et al., ``F2SRD: Incorporating verification standards for security requirements generation from functional specifications,'' \emph{Proc.\ ACM FSE}, 2025, doi: 10.1145/3729347.
+\bibitem{ma2026} L. Ma, R. Ma, B. Wang, F. Wei, Z. Liu, L. Cavallaro, and W. Chen, ``Poster: Rethinking security in LLM code generation through real-world risk scenarios,'' arXiv preprint arXiv:2607.23088, 2026.
+\bibitem{secureflow} ``SecureFlow: Policy-enforced secure code generation with dual verification,'' \emph{IEEE} (indexed abstract record, Document 11779568), 2026.
+\bibitem{mcpsecure} G. Singh and V. K. Madisetti, ``MCP-Secure: A runtime access control layer for privilege-aware LLM agent tooling,'' \emph{IEEE Open J.\ Comput.\ Soc.}, 2026, doi: 10.1109/OJCS.2026.3664314.
+\bibitem{farinha} P. Farinha, ``Applying security by design at the point of execution: How governed security requirements affect the security of AI-generated code,'' arXiv preprint arXiv:2610.10659, 2026.
+\bibitem{baxbench} M. Vero, N. M\"undler, V. Chibotaru, V. Raychev, M. Baader, N. Jovanovi\'c, J. He, and M. Vechev, ``BaxBench: Can LLMs generate correct and secure backends?,'' \emph{Proc.\ ICML (PMLR v267)}, 2025.
+\bibitem{dualgauge} R. Patir, K. Guo, S. Barua, J. Guo, A. Pathak, D. Gudimetla, H. Hu, and H. Cai, ``DualGauge: Automated joint security-functionality benchmarking of specification-only code generation by LLMs and coding agents,'' \emph{Findings of EMNLP} (arXiv:2511.20709), 2026.
+\bibitem{cweval} J. Peng, L. Cui, K. Huang, J. Yang, and B. Ray, ``CWEval: Outcome-driven evaluation on functionality and security of LLM code generation,'' \emph{Proc.\ IEEE/ACM LLM4Code} (arXiv:2501.08200), 2025.
+\bibitem{sectdd} Y. Liang, C. Gan, R. Ying, H. Wei, Z. Cui, and S. Ni, ``Security tests as executable specifications for LLM code generation: Benefits, trade-offs, and coverage limits (SecTDD),'' arXiv preprint arXiv:2608.09740, 2026.
+\bibitem{securevibebench} J. Chen et al., ``SecureVibeBench: Repository-level secure coding evaluation,'' arXiv preprint arXiv:2509.22097, 2025.
+\bibitem{agentdojo} E. Debenedetti et al., ``AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents,'' \emph{Proc.\ NeurIPS (Datasets and Benchmarks)}, 2024.
 \end{thebibliography}
 
 \end{document}
