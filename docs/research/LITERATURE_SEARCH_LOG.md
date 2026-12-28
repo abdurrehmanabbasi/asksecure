@@ -120,4 +120,25 @@ Still required before Gate A can be called **fully closed**:
 3. Backward and forward citation chaining from those papers, with newly found records screened using the same rules.
 4. A final comparison matrix answering whether any prior work already covers all three: (a) multiple valid security-policy answers, (b) invariant security constraints across answers, and (c) branch-specific executable conformance tests.
 
-**Gate A decision today:** Accessible-source search and initial screening of 19 records are complete; **full systematic-review exit criteria are not met**, so novelty remains unconfirmed. Do not begin paid confirmatory evaluation yet.
+**Gate A decision today:** Accessible-source search, targeted full-text checks, and the 3-construct comparison matrix across the 19 screened records are complete. No prior work in the screened open literature (arXiv, ACL Anthology, PMLR, public ACM/IEEE records) combines all three AskSecure v2 constructs: (a) multiple valid user-selected security-policy branches, (b) branch-independent security invariants, and (c) branch-discriminating executable conformance tests without repair-loop test leakage. *Boundary note:* Paywalled full-text PDFs behind institutional subscriptions (e.g., *SecureFlow*, IEEE 2026) remain abstract-only without institutional database login and are cited strictly within their public abstract scope.
+
+## Gate A 3-Construct Comparison Matrix (2026-12-27 Update)
+
+| Study | Venue / Status | (a) Multiple Valid Policy Branches | (b) Branch-Independent Invariants | (c) Branch-Discriminating Executable Tests | Key Boundary vs. AskSecure v2 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **ClarifyGPT** | FSE 2024 (peer-reviewed) | No | No | No | General functional ambiguity refinement; single intended solution. |
+| **Ask or Assume?** | EMNLP 2026 Findings | No | No | No | Uncertainty-aware SWE-bench clarification; explicitly defers security-critical settings. |
+| **Asking What Matters** | ICML 2026 (peer-reviewed) | No | No | No | Reward-driven question relevance/answerability; non-security tasks. |
+| **ClarifyCodeBench** | arXiv 2026 (preprint) | No | No | No | Function-level ambiguity taxonomy & TKQR efficiency metric. |
+| **ReqClarifyBench** | arXiv 2026 (preprint) | No | No | No | Persona-simulated repo requirements; functional, not security-policy branches. |
+| **SWE-RPG** | arXiv 2026 (preprint) | No | No | No | Trajectory-level clarification & planning references; non-policy patches. |
+| **Asuka-Bench** | EMNLP 2026 Findings | No | No | No | Multi-round UI web refinement; no policy-branch invariant separation. |
+| **CIDER** | arXiv 2026 (preprint) | No | Partial (project-fixed) | No | Recovers project-fixed constraints from repo assets rather than user-selected policy branches. |
+| **F2SRD** | FSE 2025 (peer-reviewed) | No | Yes (ASVS-derived) | No | Derives standard ASVS obligations from functional specs; no interactive branch choice. |
+| **DualGauge** | EMNLP 2026 Findings | No | Yes (paired security) | No | Pairs fixed functional & security tests; no clarification or multi-branch policy. |
+| **CWEval** | IEEE/ACM LLM4Code 2025 | No | Yes (CWE oracles) | No | Outcome-driven joint function/security specs; non-interactive. |
+| **SecTDD** | arXiv 2026 (preprint) | No | Yes (security tests) | Partial (visible/hidden) | Studies security tests as repair feedback; no user policy-branch elicitation. |
+| **Ma et al. (Risk Scenarios)** | arXiv 2026 (preprint) | No | Yes (risk checks) | No | Evaluates degradation under ambiguous/conflicting specs; no user-selected branches. |
+| **SecureFlow** | IEEE 2026 (abstract-only) | Unknown (not in abstract) | Yes (policy-as-code) | No | Dual verification & policy-as-code gates; public abstract reports no branch elicitation. |
+| **Farinha (Governed Req.)** | arXiv 2026 (preprint) | No | Yes (MCP rules) | No | Injects fixed governed requirements; no user policy choice. |
+| **AskSecure v2 (This Work)** | Target: IEEE Conf. | **Yes** | **Yes** | **Yes (leak-free)** | Separates invariants from user policy choices (`D2`) and verifies chosen vs. opposite branch. |

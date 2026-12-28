@@ -1,3 +1,5 @@
+> **Archival Note (v1.1 Draft):** This Markdown document preserves the early Phase 1 (`v1.1`, `gpt-5-nano`) draft. The current full 8-page IEEE manuscript covering both Phase 1 (`v1.1`) and Phase 2 (`v2`, `gpt-4.1-mini` and `gpt-5.4-mini`) is maintained in [asksecure_ieee.tex](asksecure_ieee.tex) and [asksecure_ieee.pdf](asksecure_ieee.pdf).
+
 # AskSecure: Clarification-Driven, Security-First, and Policy-Constrained Agentic Web Development
 
 **Abdur Rehman** and **Ghulam Mujtaba Shaikh\***  
